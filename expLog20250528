@@ -1,0 +1,125 @@
+# Spring Boot Project Setup Recap
+
+Here's a summary of the steps taken to set up your Spring Boot project:
+
+## Project Structure
+1. Created a Spring Boot web application with MyBatis and MySQL integration
+2. Set up validation, JWT authentication, and password utilities
+
+## Dependencies
+- Spring Boot Starter Web 3.1.5
+- MyBatis Spring Boot Starter 3.0.2
+- Spring Boot Validation
+- MySQL Connector (mysql-connector-j)
+- Lombok for reducing boilerplate code
+- JWT libraries (jjwt-api, jjwt-impl, jjwt-jackson)
+- JAXB API for Java 21 compatibility
+
+## Key Components
+
+### Database Configuration
+```
+spring.datasource.url=jdbc:mysql://localhost:3306/practise?useSSL=false&serverTimezone=UTC
+spring.datasource.username=root
+spring.datasource.password=wuyujie
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+mybatis.mapper-locations=classpath:mapper/*.xml
+```
+
+### Authentication
+1. JWT token generation and validation (JwtUtil)
+2. Secure password hashing with SHA-256 (PasswordUtil)
+
+### Services
+- UserService with registration and login
+- EmailService for email verification
+- SmsService for SMS verification
+
+### Jakarta EE Migration
+- Changed from `javax.validation` to `jakarta.validation` imports
+- Updated validation annotations package names
+
+## Deployment Checklist
+1. Create MySQL database named "practise"
+2. Run `mvn clean package` to build the JAR file
+3. Deploy the JAR file with `java -jar practise-0.0.1-SNAPSHOT.jar`
+4. Access the application at http://localhost:8080
+
+## Common Issues Fixed
+1. Corrected Spring Boot version compatibility
+2. Fixed Java EE to Jakarta EE migration issues
+3. Added missing JWT dependencies
+4. Added JAXB API dependency for Java 21
+5. Created missing service classes and DTOs
+
+Remember to configure proper security measures and connection pooling before production deployment.
+
+当然，以下是该 Spring Boot 项目搭建回顾的中文版翻译：
+
+---
+
+# Spring Boot 项目搭建回顾
+
+以下是你搭建 Spring Boot 项目的主要步骤总结：
+
+## 项目结构
+
+1. 创建了一个基于 Spring Boot 的 Web 应用，集成了 MyBatis 和 MySQL；
+2. 配置了数据校验、JWT 身份验证，以及密码加密工具类。
+
+## 依赖项
+
+* Spring Boot Starter Web 3.1.5
+* MyBatis Spring Boot Starter 3.0.2
+* Spring Boot Validation
+* MySQL 驱动（mysql-connector-j）
+* Lombok（用于简化代码）
+* JWT 相关库（jjwt-api、jjwt-impl、jjwt-jackson）
+* JAXB API（用于兼容 Java 21）
+
+## 关键组件
+
+### 数据库配置
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/practise?useSSL=false&serverTimezone=UTC
+spring.datasource.username=root
+spring.datasource.password=wuyujie
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+mybatis.mapper-locations=classpath:mapper/*.xml
+```
+
+### 身份验证
+
+1. 使用 `JwtUtil` 实现 JWT Token 的生成与验证；
+2. 使用 SHA-256 实现密码加密（`PasswordUtil`）。
+
+### 业务服务
+
+* `UserService`：用户注册与登录功能；
+* `EmailService`：邮箱验证功能；
+* `SmsService`：短信验证码功能。
+
+### Jakarta EE 迁移
+
+* 将原来的 `javax.validation` 包迁移为 `jakarta.validation`；
+* 更新了所有验证注解的包名。
+
+## 部署清单
+
+1. 创建名为 `practise` 的 MySQL 数据库；
+2. 运行 `mvn clean package` 打包生成 JAR 文件；
+3. 使用命令 `java -jar practise-0.0.1-SNAPSHOT.jar` 启动项目；
+4. 在浏览器访问地址：[http://localhost:8080](http://localhost:8080)
+
+## 已解决的常见问题
+
+1. 修复了 Spring Boot 版本兼容问题；
+2. 解决了 Java EE 到 Jakarta EE 的迁移问题；
+3. 添加了缺失的 JWT 依赖；
+4. 为 Java 21 添加了 JAXB API 依赖；
+5. 创建了缺失的业务服务类和 DTO 类。
+
+---
+
+🔒 **提示**：在生产部署前，请确保配置好完善的安全机制和数据库连接池。

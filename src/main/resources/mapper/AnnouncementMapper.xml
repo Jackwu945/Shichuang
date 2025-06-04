@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cherrysigma.practise.dao.AnnouncementMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO announcements (
+            title, content, creator_id, creator_name, created_time, updated_time, active
+        ) VALUES (
+            #{title}, #{content}, #{creatorId}, #{creatorName}, #{createdTime}, #{updatedTime}, #{active}
+        )
+    </insert>
+
+    <select id="findById" resultType="com.cherrysigma.practise.entity.Announcement">
+        SELECT * FROM announcements WHERE id = #{id}
+    </select>
+
+    <select id="findAllActive" resultType="com.cherrysigma.practise.entity.Announcement">
+        SELECT * FROM announcements WHERE active = true ORDER BY created_time DESC
+    </select>
+
+    <select id="findAll" resultType="com.cherrysigma.practise.entity.Announcement">
+        SELECT * FROM announcements ORDER BY created_time DESC
+    </select>
+
+    <update id="update">
+        UPDATE announcements
+        SET title = #{title},
+            content = #{content},
+            updated_time = #{updatedTime},
+            active = #{active}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM announcements WHERE id = #{id}
+    </delete>
+
+</mapper>
