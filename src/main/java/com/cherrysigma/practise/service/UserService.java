@@ -1,0 +1,165 @@
+package com.cherrysigma.practise.service;
+
+import com.cherrysigma.practise.dao.UserMapper;
+import com.cherrysigma.practise.dto.LoginDTO;
+import com.cherrysigma.practise.dto.RegistrationDTO;
+import com.cherrysigma.practise.entity.User;
+import com.cherrysigma.practise.exception.BusinessException;
+import com.cherrysigma.practise.util.JwtUtil;
+import com.cherrysigma.practise.util.PasswordUtil;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Service
+public class UserService {
+    @Autowired
+    private UserMapper userMapper;
+
+    @Autowired
+    private EmailService emailService;
+
+    @Autowired
+    private SmsService smsService;
+
+    public User getUserById(Integer id) {
+        return userMapper.selectById(id);
+    }
+
+    @Transactional
+    public User register(RegistrationDTO registrationDTO) {
+        // Check if username already exists
+        if (userMapper.selectByUsername(registrationDTO.getUsername()) != null) {
+            throw new BusinessException("用户名已存在");
+        }
+
+        // Check if email already exists
+        if (userMapper.selectByEmail(registrationDTO.getEmail()) != null) {
+            throw new BusinessException("邮箱已被注册");
+        }
+
+        // Check if phone already exists
+        if (registrationDTO.getPhone() != null && userMapper.selectByPhone(registrationDTO.getPhone()) != null) {
+            throw new BusinessException("手机号已被注册");
+        }
+
+        // Create new user
+        User user = new User();
+        user.setUsername(registrationDTO.getUsername());
+        user.setEmail(registrationDTO.getEmail());
+        user.setPhone(registrationDTO.getPhone());
+        user.setIdentityCard(registrationDTO.getIdentityCard());
+        user.setRole(registrationDTO.getRole());
+        user.setEmailVerified(false);
+        user.setPhoneVerified(false);
+        user.setIdentityVerified(false);
+        user.setEnabled(true);
+        user.setCreatedAt(LocalDateTime.now());
+        user.setUpdatedAt(LocalDateTime.now());
+
+        // Generate salt and hash password
+        String salt = UUID.randomUUID().toString();
+        user.setSalt(salt);
+        user.setPassword(PasswordUtil.hash(registrationDTO.getPassword(), salt));
+
+        // Save user to database ！！！from here to check db
+        userMapper.insert(user);
+
+        // Send verification emails and SMS
+        sendVerificationEmail(user);
+        if (user.getPhone() != null) {
+            sendVerificationSms(user);
+        }
+
+        return user;
+    }
+
+    public String login(LoginDTO loginDTO) {
+        User user = null;
+
+        // Try to find user by username or email
+        if (loginDTO.getLoginName().contains("@")) {
+            user = userMapper.selectByEmail(loginDTO.getLoginName());
+        } else {
+            user = userMapper.selectByUsername(loginDTO.getLoginName());
+        }
+
+        // Check if user exists
+        if (user == null) {
+            throw new BusinessException("用户不存在");
+        }
+
+        // Check if user is enabled
+        if (!user.getEnabled()) {
+            throw new BusinessException("账号已被禁用");
+        }
+
+        // Verify password
+        if (!PasswordUtil.verify(loginDTO.getPassword(), user.getPassword(), user.getSalt())) {
+            throw new BusinessException("密码错误");
+        }
+
+        // Update last login time and updatedAt
+        LocalDateTime now = LocalDateTime.now();
+        user.setLastLogin(now);
+        user.setUpdatedAt(now);  // Add this line to update the updated_at field
+        userMapper.updateById(user);
+        user.setLastLogin(LocalDateTime.now());
+        userMapper.updateById(user);
+
+// Generate JWT token
+        long expirationMillis = loginDTO.getRememberMe() != null && loginDTO.getRememberMe()
+                ? 30L * 24 * 60 * 60 * 1000  // 30 days in milliseconds
+                : 24 * 60 * 60 * 1000;       // 1 day in milliseconds
+        return JwtUtil.generateToken(user.getId(), user.getUsername(), user.getRole(), expirationMillis);
+    }
+
+    public void verifyEmail(Integer userId, String code) {
+        // Verify email code
+        if (emailService.verifyCode(userId, code)) {
+            userMapper.updateEmailVerified(userId, true);
+        } else {
+            throw new BusinessException("验证码无效或已过期");
+        }
+    }
+
+    public void verifyPhone(Integer userId, String code) {
+        // Verify SMS code
+        if (smsService.verifyCode(userId, code)) {
+            userMapper.updatePhoneVerified(userId, true);
+        } else {
+            throw new BusinessException("验证码无效或已过期");
+        }
+    }
+
+    public void verifyIdentity(Integer userId, String identityCard, String name) {
+        // Call identity verification service
+        boolean verified = verifyIdentityCard(identityCard, name);
+        if (verified) {
+            userMapper.updateIdentityVerified(userId, true);
+        } else {
+            throw new BusinessException("身份验证失败");
+        }
+    }
+
+    private void sendVerificationEmail(User user) {
+        // Generate verification code and send email
+        String code = emailService.generateVerificationCode(user.getId());
+        emailService.sendVerificationEmail(user.getEmail(), code);
+    }
+
+    private void sendVerificationSms(User user) {
+        // Generate verification code and send SMS
+        String code = smsService.generateVerificationCode(user.getId());
+        smsService.sendVerificationSms(user.getPhone(), code);
+    }
+
+    private boolean verifyIdentityCard(String identityCard, String name) {
+        // Call external identity verification API
+        // This is a placeholder, implement actual verification
+        return true;
+    }
+}

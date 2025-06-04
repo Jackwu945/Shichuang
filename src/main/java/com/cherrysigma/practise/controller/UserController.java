@@ -1,0 +1,77 @@
+package com.cherrysigma.practise.controller;
+
+import com.cherrysigma.practise.dto.LoginDTO;
+import com.cherrysigma.practise.dto.RegistrationDTO;
+import com.cherrysigma.practise.entity.User;
+import com.cherrysigma.practise.service.UserService;
+import com.cherrysigma.practise.vo.ResultVO;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import jakarta.validation.Valid;
+import java.util.HashMap;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/users")
+public class UserController {
+
+    @Autowired
+    private UserService userService;
+
+    @PostMapping("/register")
+    public ResponseEntity<ResultVO<User>> register(@Valid @RequestBody RegistrationDTO registrationDTO) {
+        User user = userService.register(registrationDTO);
+        // Don't return sensitive information like password and salt
+        user.setPassword(null);
+        user.setSalt(null);
+        return ResponseEntity.ok(ResultVO.success(user));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<ResultVO<Map<String, String>>> login(@Valid @RequestBody LoginDTO loginDTO) {
+        String token = userService.login(loginDTO);
+        Map<String, String> result = new HashMap<>();
+        result.put("token", token);
+        return ResponseEntity.ok(ResultVO.success(result));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ResultVO<User>> getUserById(@PathVariable("id") Integer id) {
+        User user = userService.getUserById(id);
+        if (user != null) {
+            // Don't return sensitive information
+            user.setPassword(null);
+            user.setSalt(null);
+            return ResponseEntity.ok(ResultVO.success(user));
+        } else {
+            return ResponseEntity.ok(ResultVO.fail("用户不存在"));
+        }
+    }
+
+    @PostMapping("/verify/email")
+    public ResponseEntity<ResultVO<String>> verifyEmail(
+            @RequestParam("userId") Integer userId,
+            @RequestParam("code") String code) {
+        userService.verifyEmail(userId, code);
+        return ResponseEntity.ok(ResultVO.success("邮箱验证成功"));
+    }
+
+    @PostMapping("/verify/phone")
+    public ResponseEntity<ResultVO<String>> verifyPhone(
+            @RequestParam("userId") Integer userId,
+            @RequestParam("code") String code) {
+        userService.verifyPhone(userId, code);
+        return ResponseEntity.ok(ResultVO.success("手机号验证成功"));
+    }
+
+    @PostMapping("/verify/identity")
+    public ResponseEntity<ResultVO<String>> verifyIdentity(
+            @RequestParam("userId") Integer userId,
+            @RequestParam("identityCard") String identityCard,
+            @RequestParam("name") String name) {
+        userService.verifyIdentity(userId, identityCard, name);
+        return ResponseEntity.ok(ResultVO.success("身份验证成功"));
+    }
+}
