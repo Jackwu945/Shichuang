@@ -1,0 +1,55 @@
+import { createRouter, createWebHistory } from 'vue-router'
+import Home from '../views/Home.vue'
+import Login from '../views/Login.vue'
+import AnnouncementList from '../views/AnnouncementList.vue'
+import AnnouncementDetail from '../views/AnnouncementDetail.vue'
+import AnnouncementManagement from '../views/admin/AnnouncementManagement.vue'
+
+const routes = [
+  {
+    path: '/',
+    name: 'Home',
+    component: Home
+  },
+  {
+    path: '/login',
+    name: 'Login',
+    component: Login
+  },
+  {
+    path: '/announcements',
+    name: 'AnnouncementList',
+    component: AnnouncementList
+  },
+  {
+    path: '/announcements/:id',
+    name: 'AnnouncementDetail',
+    component: AnnouncementDetail,
+    props: true
+  },
+  {
+    path: '/admin/announcements',
+    name: 'AnnouncementManagement',
+    component: AnnouncementManagement,
+    meta: { requiresAdmin: true }
+  }
+]
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes
+})
+
+// Navigation guard for protected routes
+router.beforeEach((to, from, next) => {
+  const token = localStorage.getItem('token')
+  const userRole = localStorage.getItem('userRole')
+
+  if (to.meta.requiresAdmin && (!token || userRole !== 'ROLE_ADMIN')) {
+    next('/login')
+  } else {
+    next()
+  }
+})
+
+export default router
