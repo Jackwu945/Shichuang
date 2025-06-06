@@ -6,6 +6,7 @@ import AnnouncementDetail from '../views/AnnouncementDetail.vue'
 import AnnouncementManagement from '../views/admin/AnnouncementManagement.vue'
 import Register from "../views/register.vue";
 import UserManagement from "../views/admin/UserManagement.vue";
+import BookDetail from "../views/BookDetail.vue";
 
 const routes = [
   {
@@ -45,6 +46,12 @@ const routes = [
     path: '/register',
     name: 'Register',
     component: Register
+
+  },
+  {
+    path: '/books',
+    name: 'BookDetail',
+    component: BookDetail
 
   }
 ]
