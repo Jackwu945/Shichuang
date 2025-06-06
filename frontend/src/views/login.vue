@@ -54,10 +54,10 @@ const login = async () => {
 
     if (response.data.code === 200 || response.data.success) {
       const {token, user} = response.data.data;
-      localStorage.setItem('token', token);
-      // localStorage.setItem('userId', user.id);
-      // localStorage.setItem('username', user.username);
-      // localStorage.setItem('userRole', user.role);
+      document.cookie = `token=${token}; path=/; max-age=86400;`;
+      document.cookie = `userId=${user.id}; path=/; max-age=86400;`;
+      document.cookie = `username=${user.username}; path=/; max-age=86400;`;
+      document.cookie = `userRole=${user.role}; path=/; max-age=86400;`;
 
       await router.push('/');
       location.reload();

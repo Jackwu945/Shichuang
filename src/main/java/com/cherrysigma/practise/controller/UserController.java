@@ -4,6 +4,7 @@ import com.cherrysigma.practise.dto.LoginDTO;
 import com.cherrysigma.practise.dto.RegistrationDTO;
 import com.cherrysigma.practise.entity.User;
 import com.cherrysigma.practise.service.UserService;
+import com.cherrysigma.practise.util.JwtUtil;
 import com.cherrysigma.practise.vo.ResultVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -28,14 +29,39 @@ public class UserController {
         user.setSalt(null);
         return ResponseEntity.ok(ResultVO.success(user));
     }
+    @GetMapping("/role")
+    public ResponseEntity<ResultVO<String>> getUserRole(@RequestHeader("Authorization") String token) {
+        // Remove "Bearer " prefix if present
+        if (token.startsWith("Bearer ")) {
+            token = token.substring(7);
+        }
 
-    @PostMapping("/login")
-    public ResponseEntity<ResultVO<Map<String, String>>> login(@Valid @RequestBody LoginDTO loginDTO) {
-        String token = userService.login(loginDTO);
-        Map<String, String> result = new HashMap<>();
-        result.put("token", token);
-        return ResponseEntity.ok(ResultVO.success(result));
+        // Extract role from token
+        String role;
+        try {
+            role = JwtUtil.getRoleFromToken(token);
+        } catch (Exception e) {
+            return ResponseEntity.ok(ResultVO.fail("无效的Token"));
+        }
+
+        return ResponseEntity.ok(ResultVO.success(role));
     }
+@PostMapping("/login")
+public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody LoginDTO loginDTO) {
+    String token = userService.login(loginDTO);  // Login successful
+    User user = userService.getUserByName(loginDTO.getLoginName());
+
+    // Remove sensitive information
+    user.setPassword(null);
+    user.setSalt(null);
+
+    // Prepare response data
+    Map<String, Object> result = new HashMap<>();
+    result.put("token", token);
+    result.put("user", user); // User will be serialized to JSON automatically
+
+    return ResponseEntity.ok(ResultVO.success(result));
+}
 
     @GetMapping("/{id}")
     public ResponseEntity<ResultVO<User>> getUserById(@PathVariable("id") Integer id) {

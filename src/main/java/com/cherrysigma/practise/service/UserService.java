@@ -28,6 +28,9 @@ public class UserService {
     public User getUserById(Integer id) {
         return userMapper.selectById(id);
     }
+    public User getUserByName(String username) {
+        return userMapper.selectByUsername(username);
+    }
 
     @Transactional
     public User register(RegistrationDTO registrationDTO) {
