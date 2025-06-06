@@ -5,6 +5,7 @@ import AnnouncementList from '../views/AnnouncementList.vue'
 import AnnouncementDetail from '../views/AnnouncementDetail.vue'
 import AnnouncementManagement from '../views/admin/AnnouncementManagement.vue'
 import Register from "../views/register.vue";
+import UserManagement from "../views/admin/UserManagement.vue";
 
 const routes = [
   {
@@ -35,6 +36,12 @@ const routes = [
     meta: { requiresAdmin: true }
   },
   {
+    path: '/admin/UserManagement',
+    name: 'UserManagement',
+    component: UserManagement,
+    meta: { requiresAdmin: true }
+  },
+  {
     path: '/register',
     name: 'Register',
     component: Register
@@ -47,16 +54,16 @@ const router = createRouter({
   routes
 })
 
-// Navigation guard for protected routes
-router.beforeEach((to, from, next) => {
-  const token = localStorage.getItem('token')
-  const userRole = localStorage.getItem('userRole')
-
-  if (to.meta.requiresAdmin && (!token || userRole !== 'ROLE_ADMIN')) {
-    next('/login')
-  } else {
-    next()
-  }
-})
+// 暂不启用导航守卫
+// // Navigation guard for protected routes
+// router.beforeEach((to, from, next) => {
+//   const token = localStorage.getItem('token')
+//   const userRole = localStorage.getItem('userRole')
+//   if (to.meta.requiresAdmin && (!token || userRole !== 'admin')) {
+//     next('/login')
+//   } else {
+//     next()
+//   }
+// })
 
 export default router

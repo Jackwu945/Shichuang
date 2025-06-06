@@ -14,7 +14,8 @@ import java.util.Map;
 public class JwtUtil {
 
     // Using a secure key generation method
-    private static final SecretKey SECRET_KEY = Keys.secretKeyFor(SignatureAlgorithm.HS512);
+    private static final String SECRET = "this_is_a_very_secure_key_that_should_be_at_least_256_bits_long_1145141919810";
+    private static final SecretKey SECRET_KEY = Keys.hmacShaKeyFor(SECRET.getBytes());
     private static final long DEFAULT_EXPIRATION = 24 * 60 * 60 * 1000; // 24 hours
 
     public static String generateToken(Integer userId, String username, String role, Long expiration) {
@@ -53,7 +54,20 @@ public class JwtUtil {
             throw new BusinessException("Invalid or expired token");
         }
     }
-
+    public static String getRoleFromToken(String token) {
+        try {
+            // Parse the token and extract the "role" claim
+            return Jwts.parserBuilder()
+                    .setSigningKey(SECRET_KEY)
+                    .build()
+                    .parseClaimsJws(token)
+                    .getBody()
+                    .get("role", String.class);
+        } catch (Exception e) {
+            System.out.println(e);
+            throw new BusinessException("Invalid or expired token");
+        }
+    }
     // Custom claims class for easier access to token information
     public static class Claims {
         private Integer userId;
