@@ -4,6 +4,7 @@ import Login from '../views/Login.vue'
 import AnnouncementList from '../views/AnnouncementList.vue'
 import AnnouncementDetail from '../views/AnnouncementDetail.vue'
 import AnnouncementManagement from '../views/admin/AnnouncementManagement.vue'
+import Register from "../views/register.vue";
 
 const routes = [
   {
@@ -32,6 +33,12 @@ const routes = [
     name: 'AnnouncementManagement',
     component: AnnouncementManagement,
     meta: { requiresAdmin: true }
+  },
+  {
+    path: '/register',
+    name: 'Register',
+    component: Register
+
   }
 ]
 

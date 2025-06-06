@@ -1,17 +1,36 @@
 <template>
-  <div class="login">
-    <h1>Login</h1>
-    <div class="login-form">
-      <div class="form-group">
-        <label for="username">Username</label>
-        <input id="username" v-model="username" type="text" placeholder="Username" />
+  <div class="flex items-center justify-center min-h-screen bg-cover bg-center" style="background-image: url('https://cherrysigma.com/bg.jpg')">
+    <div class="w-full max-w-md p-8 space-y-6 bg-white/80 backdrop-blur-sm rounded-xl shadow-lg">
+      <h1 class="text-3xl font-bold text-center text-gray-800">Login</h1>
+      <div class="space-y-4">
+        <div>
+          <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+          <input
+              id="username"
+              v-model="username"
+              type="text"
+              placeholder="Enter your username"
+              class="w-full mt-1 px-4 py-2 text-sm border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          />
+        </div>
+        <div>
+          <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+          <input
+              id="password"
+              v-model="password"
+              type="password"
+              placeholder="Enter your password"
+              class="w-full mt-1 px-4 py-2 text-sm border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          />
+        </div>
+        <div v-if="error" class="text-sm text-red-600">{{ error }}</div>
+        <button
+            @click="login"
+            class="w-full py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition"
+        >
+          Login
+        </button>
       </div>
-      <div class="form-group">
-        <label for="password">Password</label>
-        <input id="password" v-model="password" type="password" placeholder="Password" />
-      </div>
-      <div class="error" v-if="error">{{ error }}</div>
-      <button @click="login">Login</button>
     </div>
   </div>
 </template>
@@ -28,74 +47,26 @@ const router = useRouter();
 
 const login = async () => {
   try {
-    const response = await axios.post('/api/users/login', {
-      username: username.value,
+    const response = await axios.post('http://localhost:8080/api/users/login', {
+      loginName: username.value,
       password: password.value
     });
 
-    if (response.data.code === 200) {
-      const { token, user } = response.data.data;
+    if (response.data.code === 200 || response.data.success) {
+      const {token, user} = response.data.data;
       localStorage.setItem('token', token);
-      localStorage.setItem('userId', user.id);
-      localStorage.setItem('username', user.username);
-      localStorage.setItem('userRole', user.role);
+      // localStorage.setItem('userId', user.id);
+      // localStorage.setItem('username', user.username);
+      // localStorage.setItem('userRole', user.role);
 
-      router.push('/');
-      location.reload(); // To refresh nav bar with role information
+      await router.push('/');
+      location.reload();
     } else {
-      error.value = response.data.message || 'Login failed';
+      error.value = response.data.message || '登陆失败';
     }
   } catch (err) {
-    error.value = err.response?.data?.message || 'Login failed';
+    alert(err)
+    error.value = err.response?.data?.message || '网络故障，请稍后再试';
   }
 };
 </script>
-
-<style scoped>
-.login {
-  max-width: 400px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
-.login-form {
-  background-color: #f9f9f9;
-  padding: 20px;
-  border-radius: 5px;
-}
-
-.form-group {
-  margin-bottom: 15px;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 5px;
-}
-
-.form-group input {
-  width: 100%;
-  padding: 8px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-}
-
-.error {
-  color: red;
-  margin: 10px 0;
-}
-
-button {
-  width: 100%;
-  padding: 10px;
-  background-color: #42b983;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-button:hover {
-  background-color: #3aa876;
-}
-</style>
