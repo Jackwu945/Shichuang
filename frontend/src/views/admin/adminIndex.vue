@@ -1,15 +1,17 @@
 <script setup>
-
+import AdminLayout from './AdminLayout.vue'
 </script>
 
 <template>
-  <h1>Welcome to Student's space</h1>
-  <p>This is the home page for student.</p>
+  <AdminLayout />
+  <div class="flex-1 p-8">
+    <h1 class="text-3xl font-bold text-gray-900">Welcome to Admin's space</h1>
+    <p class="mt-4 text-gray-600">This is the home page for admin.</p>
+  </div>
 </template>
 
-<style scoped>
+<style scoped></style>
 
-</style>
 <script setup>
 import { ref, onMounted } from 'vue';
 import axios from 'axios';

@@ -1,16 +1,6 @@
 <script setup>
+import StudentLayout from './StudentLayout.vue'
 
-</script>
-
-<template>
-  <h1>Welcome to Student's space</h1>
-  <p>This is the home page for student.</p>
-</template>
-
-<style scoped>
-
-</style>
-<script setup>
 import { ref, onMounted } from 'vue';
 import axios from 'axios';
 import { useRouter } from 'vue-router';
@@ -45,3 +35,13 @@ onMounted(async () => {
   }
 });
 </script>
+
+<template>
+  <div class="flex h-screen">
+    <StudentLayout />
+    <div class="flex-1 p-8">
+      <h1 class="text-3xl font-bold text-gray-900">Welcome to Student's space</h1>
+      <p class="mt-4 text-gray-600">This is the home page for student.</p>
+    </div>
+  </div>
+</template>
