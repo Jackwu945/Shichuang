@@ -9,6 +9,7 @@ import UserManagement from "../views/admin/UserManagement.vue";
 import BookDetail from "../views/BookDetail.vue";
 import studentIndex from "../views/student/studentIndex.vue";
 import adminIndex from "../views/admin/adminIndex.vue";
+import NotFound from "../views/NotFound.vue";
 
 
 const routes = [
@@ -65,6 +66,12 @@ const routes = [
     path: '/student/center',
     name: 'studentcenter',
     component: studentIndex
+  },
+  // 404 页面
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'NotFound',
+    component: NotFound
   }
 ]
 
