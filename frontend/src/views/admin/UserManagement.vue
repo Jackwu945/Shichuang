@@ -31,7 +31,6 @@ onMounted(async () => {
     if (res.data.success === true && res.data.data === "admin") {
       isAdmin.value = true;
     } else {
-      alert(res.data)
       await router.push('/');
     }
   } catch (err) {

@@ -1,25 +1,37 @@
+<style>
+.animated-bg {
+  background: linear-gradient(-45deg, #1e3a8a, #3b82f6, #06b6d4, #9333ea);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+}
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+</style>
 <template>
-  <div class="flex items-center justify-center min-h-screen bg-cover bg-center" style="background-image: url('https://cherrysigma.com/bg.jpg')">
-    <div class="w-full max-w-md p-8 space-y-6 bg-white/80 backdrop-blur-sm rounded-xl shadow-lg">
-      <h1 class="text-3xl font-bold text-center text-gray-800">Login</h1>
+  <main class="animated-bg flex items-center justify-center min-h-screen px-4">
+    <div class="w-full max-w-md p-8 space-y-6 bg-white/90 backdrop-blur-sm rounded-xl shadow-lg">
+      <h1 class="text-3xl font-bold text-center text-gray-800">登录</h1>
       <div class="space-y-4">
         <div>
-          <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+          <label for="username" class="block text-sm font-medium text-gray-700">用户名</label>
           <input
               id="username"
               v-model="username"
               type="text"
-              placeholder="Enter your username"
+              placeholder="请输入用户名"
               class="w-full mt-1 px-4 py-2 text-sm border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
           />
         </div>
         <div>
-          <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+          <label for="password" class="block text-sm font-medium text-gray-700">密码</label>
           <input
               id="password"
               v-model="password"
               type="password"
-              placeholder="Enter your password"
+              placeholder="请输入密码"
               class="w-full mt-1 px-4 py-2 text-sm border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
           />
         </div>
@@ -28,11 +40,16 @@
             @click="login"
             class="w-full py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition"
         >
-          Login
+          登录
         </button>
       </div>
+
+      <div class="text-center text-sm text-gray-600">
+        还没有实训平台账号？
+        <router-link to="/register" class="text-blue-600 hover:underline">立即注册</router-link>
+      </div>
     </div>
-  </div>
+  </main>
 </template>
 
 <script setup>

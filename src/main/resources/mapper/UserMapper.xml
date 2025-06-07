@@ -13,6 +13,10 @@
         SELECT * FROM users WHERE email = #{email}
     </select>
 
+    <select id="selectByIdentityCard" parameterType="string" resultType="com.cherrysigma.practise.entity.User">
+        SELECT * FROM user_identity WHERE identity_card = #{identityCard}
+    </select>
+
     <select id="selectByPhone" parameterType="string" resultType="com.cherrysigma.practise.entity.User">
         SELECT * FROM users WHERE phone = #{phone}
     </select>
