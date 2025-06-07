@@ -17,4 +17,5 @@ public interface UserMapper {
     Integer updateEmailVerified(@Param("userId") Integer userId, @Param("verified") Boolean verified);
     Integer updatePhoneVerified(@Param("userId") Integer userId, @Param("verified") Boolean verified);
     Integer updateIdentityVerified(@Param("userId") Integer userId, @Param("verified") Boolean verified);
+    User selectByIdentityCard(String identityCard);
 }

@@ -7,6 +7,9 @@ import AnnouncementManagement from '../views/admin/AnnouncementManagement.vue'
 import Register from "../views/register.vue";
 import UserManagement from "../views/admin/UserManagement.vue";
 import BookDetail from "../views/BookDetail.vue";
+import studentIndex from "../views/student/studentIndex.vue";
+import adminIndex from "../views/admin/adminIndex.vue";
+
 
 const routes = [
   {
@@ -37,6 +40,11 @@ const routes = [
     meta: { requiresAdmin: true }
   },
   {
+    path: '/admin/center',
+    name: 'admincenter',
+    component: adminIndex
+  },
+  {
     path: '/admin/UserManagement',
     name: 'UserManagement',
     component: UserManagement,
@@ -52,7 +60,11 @@ const routes = [
     path: '/books',
     name: 'BookDetail',
     component: BookDetail
-
+  },
+  {
+    path: '/student/center',
+    name: 'studentcenter',
+    component: studentIndex
   }
 ]
 

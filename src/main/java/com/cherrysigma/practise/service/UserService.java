@@ -39,10 +39,12 @@ public class UserService {
             throw new BusinessException("用户名已存在");
         }
 
-        // Check if email already exists
-        if (userMapper.selectByEmail(registrationDTO.getEmail()) != null) {
-            throw new BusinessException("邮箱已被注册");
+        // 学生/老师身份验证
+        User user_stat = userMapper.selectByIdentityCard(registrationDTO.getIdentityCard());
+        if (user_stat == null) {
+            throw new BusinessException("认证失败，请联系管理员");
         }
+
 
         // Check if phone already exists
         if (registrationDTO.getPhone() != null && userMapper.selectByPhone(registrationDTO.getPhone()) != null) {
@@ -55,10 +57,10 @@ public class UserService {
         user.setEmail(registrationDTO.getEmail());
         user.setPhone(registrationDTO.getPhone());
         user.setIdentityCard(registrationDTO.getIdentityCard());
-        user.setRole(registrationDTO.getRole());
+        user.setRole(user_stat.getRole());
         user.setEmailVerified(false);
         user.setPhoneVerified(false);
-        user.setIdentityVerified(false);
+        user.setIdentityVerified(true); // Identity is already verified for registration above
         user.setEnabled(true);
         user.setCreatedAt(LocalDateTime.now());
         user.setUpdatedAt(LocalDateTime.now());
