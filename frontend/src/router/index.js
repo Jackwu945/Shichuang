@@ -13,6 +13,7 @@ import myInfoAdmin from "../views/admin/myInfo.vue";
 import myInfoSt from "../views/student/myInfo.vue";
 import CenterHomePage from "../views/admin/CenterHome.vue";
 import CenterHomePageSt from "../views/student/CenterHome.vue";
+import upload from "../views/UploadView.vue"
 import NotFound from "../views/NotFound.vue";
 
 
@@ -104,6 +105,11 @@ const routes = [
     name: 'studentInfo',
     component: myInfoSt
   },
+  {
+    path: '/upload',
+    name: 'upload',
+    component: upload
+  }
 ]
 
 const router = createRouter({

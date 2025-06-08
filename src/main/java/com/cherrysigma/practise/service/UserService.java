@@ -133,6 +133,24 @@ public class UserService {
         }
     }
 
+    public User updateUserAvatar(Integer userId, String avatarUrl) {
+        // Get current user data
+        User existingUser = userMapper.selectById(userId);
+
+        if (existingUser == null) {
+            throw new BusinessException("用户不存在");
+        }
+
+        // Update avatar
+        existingUser.setAvatarUrl(avatarUrl);
+        existingUser.setUpdatedAt(LocalDateTime.now());
+
+        // Save to database
+        userMapper.updateById(existingUser);
+
+        return existingUser;
+    }
+
     @Transactional
     public User updateUser(Integer userId, User updatedUser) {
         // Get current user data
