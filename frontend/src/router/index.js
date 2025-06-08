@@ -9,6 +9,10 @@ import UserManagement from "../views/admin/UserManagement.vue";
 import BookDetail from "../views/BookDetail.vue";
 import studentIndex from "../views/student/studentIndex.vue";
 import adminIndex from "../views/admin/adminIndex.vue";
+import myInfoAdmin from "../views/admin/myInfo.vue";
+import myInfoSt from "../views/student/myInfo.vue";
+import CenterHomePage from "../views/admin/CenterHome.vue";
+import CenterHomePageSt from "../views/student/CenterHome.vue";
 import NotFound from "../views/NotFound.vue";
 
 
@@ -43,7 +47,18 @@ const routes = [
   {
     path: '/admin/center',
     name: 'admincenter',
-    component: adminIndex
+    component: adminIndex,
+    children: [
+      {
+        path: '',              // 空路径，匹配 /admin/center
+        component: CenterHomePage,  // 概览页组件
+      },
+      {
+        path: 'myinfo',
+        name: 'adminInfo',
+        component: myInfoAdmin
+      }
+    ]
   },
   {
     path: '/admin/UserManagement',
@@ -65,14 +80,30 @@ const routes = [
   {
     path: '/student/center',
     name: 'studentcenter',
-    component: studentIndex
+    component: studentIndex,
+    children: [
+      {
+        path: '',              // 空路径，匹配 /student/center
+        component: CenterHomePageSt,  // 概览页组件
+      },
+      {
+        path: 'myinfo',
+        name: 'StudentInfo',
+        component: myInfoSt
+      }
+    ]
   },
   // 404 页面
   {
     path: '/:pathMatch(.*)*',
     name: 'NotFound',
     component: NotFound
-  }
+  },
+  {
+    path: '/student/center/myinfo',
+    name: 'studentInfo',
+    component: myInfoSt
+  },
 ]
 
 const router = createRouter({

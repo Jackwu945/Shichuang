@@ -14,7 +14,7 @@
     </select>
 
     <select id="selectByIdentityCard" parameterType="string" resultType="com.cherrysigma.practise.entity.User">
-        SELECT * FROM user_identity WHERE identity_card = #{identityCard}
+        SELECT * FROM user_identity WHERE identityCard = #{identityCard}
     </select>
 
     <select id="selectByPhone" parameterType="string" resultType="com.cherrysigma.practise.entity.User">
@@ -22,7 +22,7 @@
     </select>
 
     <insert id="insert" parameterType="com.cherrysigma.practise.entity.User" useGeneratedKeys="true" keyProperty="id">
-        INSERT INTO users (username, email, phone, password, salt, identity_card, email_verified,
+        INSERT INTO users (username, email, phone, password, salt, identityCard, email_verified,
                            phone_verified, identity_verified, role, created_at, updated_at, enabled)
         VALUES (#{username}, #{email}, #{phone}, #{password}, #{salt}, #{identityCard}, #{emailVerified},
                 #{phoneVerified}, #{identityVerified}, #{role}, #{createdAt}, #{updatedAt}, #{enabled})
@@ -35,7 +35,7 @@
             phone = #{phone},
             password = #{password},
             salt = #{salt},
-            identity_card = #{identityCard},
+            identitycard = #{identityCard},
             email_verified = #{emailVerified},
             phone_verified = #{phoneVerified},
             identity_verified = #{identityVerified},

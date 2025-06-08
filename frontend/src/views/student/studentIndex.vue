@@ -1,6 +1,5 @@
 <script setup>
-import StudentLayout from './StudentLayout.vue'
-
+import Sidebar from './Sidebar.vue'
 import { ref, onMounted } from 'vue';
 import axios from 'axios';
 import { useRouter } from 'vue-router';
@@ -26,6 +25,7 @@ onMounted(async () => {
     if (res.data.success === true && res.data.data === "student") {
       isAdmin.value = true;
     } else {
+      alert("您没有权限访问此页面");
       await router.push('/');
     }
   } catch (err) {
@@ -38,10 +38,11 @@ onMounted(async () => {
 
 <template>
   <div class="flex h-screen">
-    <StudentLayout />
-    <div class="flex-1 p-8">
-      <h1 class="text-3xl font-bold text-gray-900">Welcome to Student's space</h1>
-      <p class="mt-4 text-gray-600">This is the home page for student.</p>
-    </div>
+    <Sidebar/>
+    <main class="flex-1 overflow-y-auto p-6 bg-gray-50">
+      <router-view/>
+    </main>
   </div>
 </template>
+
+<style scoped></style>

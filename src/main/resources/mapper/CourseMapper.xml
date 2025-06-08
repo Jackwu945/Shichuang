@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cherrysigma.practise.dao.CourseMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="BaseResultMap" type="com.cherrysigma.practise.entity.Course">
+        <id column="id" property="id" />
+        <result column="course_code" property="courseCode" />
+        <result column="course_name" property="courseName" />
+        <result column="teacher_id" property="teacherId" />
+        <result column="credit" property="credit" />
+        <result column="capacity" property="capacity" />
+        <result column="schedule" property="schedule" />
+        <result column="location" property="location" />
+        <result column="semester" property="semester" />
+        <result column="description" property="description" />
+        <result column="is_active" property="isActive" />
+    </resultMap>
+
+    <!-- 基础列 -->
+    <sql id="Base_Column_List">
+        id, course_code, course_name, teacher_id, credit, capacity, schedule, location, semester, description, is_active
+    </sql>
+
+    <!-- 新增课程 -->
+    <insert id="insert" parameterType="com.cherrysigma.practise.entity.Course" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO course (
+            course_code, course_name, teacher_id, credit, capacity, schedule, location, semester, description, is_active
+        ) VALUES (
+            #{courseCode}, #{courseName}, #{teacherId}, #{credit}, #{capacity}, #{schedule}, #{location}, #{semester},
+            #{description}, #{isActive}
+        )
+    </insert>
+
+    <!-- 更新课程 -->
+    <update id="update" parameterType="com.cherrysigma.practise.entity.Course">
+        UPDATE course
+        SET course_code = #{courseCode},
+            course_name = #{courseName},
+            teacher_id = #{teacherId},
+            credit = #{credit},
+            capacity = #{capacity},
+            schedule = #{schedule},
+            location = #{location},
+            semester = #{semester},
+            description = #{description},
+            is_active = #{isActive}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除课程 -->
+    <delete id="delete" parameterType="java.lang.Integer">
+        DELETE FROM course WHERE id = #{id}
+    </delete>
+
+    <!-- 根据ID查询 -->
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List" />
+        FROM course
+        WHERE id = #{id}
+    </select>
+
+    <!-- 查询所有课程 -->
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List" />
+        FROM course
+        ORDER BY semester DESC, course_code ASC
+    </select>
+
+    <!-- 根据课程编号查询 -->
+    <select id="selectByCourseCode" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List" />
+        FROM course
+        WHERE course_code = #{courseCode}
+    </select>
+
+    <!-- 根据教师ID查询 -->
+    <select id="selectByTeacherId" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List" />
+        FROM course
+        WHERE teacher_id = #{teacherId}
+        ORDER BY semester DESC, course_code ASC
+    </select>
+
+    <!-- 查询所有活跃的课程 -->
+    <select id="selectActiveOnly" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List" />
+        FROM course
+        WHERE is_active = true
+        ORDER BY semester DESC, course_code ASC
+    </select>
+
+    <!-- 根据学期查询 -->
+    <select id="selectBySemester" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List" />
+        FROM course
+        WHERE semester = #{semester}
+        ORDER BY course_code ASC
+    </select>
+
+    <!-- 搜索课程 -->
+    <select id="search" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List" />
+        FROM course
+        WHERE course_name LIKE CONCAT('%', #{keyword}, '%')
+           OR description LIKE CONCAT('%', #{keyword}, '%')
+        ORDER BY semester DESC, course_code ASC
+    </select>
+</mapper>

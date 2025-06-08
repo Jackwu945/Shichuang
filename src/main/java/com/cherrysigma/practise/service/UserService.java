@@ -51,6 +51,8 @@ public class UserService {
             throw new BusinessException("手机号已被注册");
         }
 
+        System.out.println(registrationDTO.getIdentityCard());
+
         // Create new user
         User user = new User();
         user.setUsername(registrationDTO.getUsername());
@@ -129,6 +131,69 @@ public class UserService {
         } else {
             throw new BusinessException("验证码无效或已过期");
         }
+    }
+
+    @Transactional
+    public User updateUser(Integer userId, User updatedUser) {
+        // Get current user data
+        User existingUser = userMapper.selectById(userId);
+
+        if (existingUser == null) {
+            throw new BusinessException("用户不存在");
+        }
+
+        boolean changed = false;
+
+        // Update username if provided
+        if (updatedUser.getUsername() != null && !updatedUser.getUsername().equals(existingUser.getUsername())) {
+            // Check if username is already taken by another user
+            User userWithSameUsername = userMapper.selectByUsername(updatedUser.getUsername());
+            if (userWithSameUsername != null && !userWithSameUsername.getId().equals(userId)) {
+                throw new BusinessException("用户名已被使用");
+            }
+            existingUser.setUsername(updatedUser.getUsername());
+            changed = true;
+        }
+
+        // Update email if provided
+        if (updatedUser.getEmail() != null && !updatedUser.getEmail().equals(existingUser.getEmail())) {
+            // Check if email is already taken by another user
+            User userWithSameEmail = userMapper.selectByEmail(updatedUser.getEmail());
+            if (userWithSameEmail != null && !userWithSameEmail.getId().equals(userId)) {
+                throw new BusinessException("邮箱已被使用");
+            }
+            existingUser.setEmail(updatedUser.getEmail());
+            existingUser.setEmailVerified(false); // Reset verification status
+            changed = true;
+
+            // Send verification email for the new address
+            sendVerificationEmail(existingUser);
+        }
+
+        // Update phone if provided
+        if (updatedUser.getPhone() != null && !updatedUser.getPhone().equals(existingUser.getPhone())) {
+            // Check if phone is already taken by another user
+            User userWithSamePhone = userMapper.selectByPhone(updatedUser.getPhone());
+            if (userWithSamePhone != null && !userWithSamePhone.getId().equals(userId)) {
+                throw new BusinessException("电话号码已被使用");
+            }
+            existingUser.setPhone(updatedUser.getPhone());
+            existingUser.setPhoneVerified(false); // Reset verification status
+            changed = true;
+
+            // Send verification SMS for the new number
+            if (existingUser.getPhone() != null) {
+                sendVerificationSms(existingUser);
+            }
+        }
+
+        // Update the database if changes were made
+        if (changed) {
+            existingUser.setUpdatedAt(LocalDateTime.now());
+            userMapper.updateById(existingUser);
+        }
+
+        return existingUser;
     }
 
     public void verifyPhone(Integer userId, String code) {
