@@ -75,6 +75,53 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
             return ResponseEntity.ok(ResultVO.fail("用户不存在"));
         }
     }
+    @GetMapping("/my")
+    public ResponseEntity<ResultVO<User>> getCurrentUser(@RequestHeader("Authorization") String token) {
+        // Remove "Bearer " prefix if present
+        if (token.startsWith("Bearer ")) {
+            token = token.substring(7);
+        }
+
+        // Extract user ID from token
+        Integer userId;
+        try {
+            userId = JwtUtil.validateToken(token).getUserId();
+        } catch (Exception e) {
+            return ResponseEntity.ok(ResultVO.fail("无效的Token"));
+        }
+
+        User user = userService.getUserById(userId);
+
+        if (user != null) {
+            // Don't return sensitive information
+            user.setPassword(null);
+            user.setSalt(null);
+            return ResponseEntity.ok(ResultVO.success(user));
+        } else {
+            return ResponseEntity.ok(ResultVO.fail("用户不存在"));
+        }
+    }
+    @PostMapping("/update")
+    public ResponseEntity<ResultVO<String>> updateUser(
+            @RequestHeader("Authorization") String token,
+            @Valid @RequestBody User user) {
+        // Remove "Bearer " prefix if present
+        if (token.startsWith("Bearer ")) {
+            token = token.substring(7);
+        }
+
+        // Extract user ID from token
+        Integer userId;
+        try {
+            userId = JwtUtil.validateToken(token).getUserId();
+        } catch (Exception e) {
+            return ResponseEntity.ok(ResultVO.fail("无效的Token"));
+        }
+
+        // Update user information
+        userService.updateUser(userId, user);
+        return ResponseEntity.ok(ResultVO.success("用户信息更新成功"));
+    }
 
     @PostMapping("/verify/email")
     public ResponseEntity<ResultVO<String>> verifyEmail(

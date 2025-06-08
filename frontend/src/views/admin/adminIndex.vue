@@ -1,21 +1,5 @@
-<script>
-import AdminLayout from './AdminLayout.vue'
-</script>
-
-<template>
-  <div class="flex h-screen">
-    <AdminLayout />
-    <div class="flex-1 p-8">
-      <h1 class="text-3xl font-bold text-gray-900">Welcome to Admin's space</h1>
-      <p class="mt-4 text-gray-600">This is the home page for admin.</p>
-    </div>
-  </div>
-</template>
-
-<style scoped></style>
-
 <script setup>
-/*
+import Sidebar from './Sidebar.vue'
 import { ref, onMounted } from 'vue';
 import axios from 'axios';
 import { useRouter } from 'vue-router';
@@ -50,5 +34,16 @@ onMounted(async () => {
     router.push('/');
   }
 });
-*/
+
 </script>
+
+<template>
+  <div class="flex h-screen">
+    <Sidebar />
+    <main class="flex-1 overflow-y-auto p-6 bg-gray-50">
+      <router-view />
+    </main>
+  </div>
+</template>
+
+<style scoped></style>

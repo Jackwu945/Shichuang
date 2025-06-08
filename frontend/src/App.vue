@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen">
+  <div class="h-16">
     <nav class="bg-white shadow-md px-6 py-4">
       <div class="container mx-auto flex flex-wrap items-center justify-between">
         <div class="flex items-center">

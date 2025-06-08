@@ -1,0 +1,137 @@
+package com.cherrysigma.practise.controller;
+
+        import com.cherrysigma.practise.dto.CourseDTO;
+        import com.cherrysigma.practise.vo.ResultVO;
+        import com.cherrysigma.practise.service.CourseService;
+        import org.springframework.beans.factory.annotation.Autowired;
+        import org.springframework.http.ResponseEntity;
+        import org.springframework.validation.annotation.Validated;
+        import org.springframework.web.bind.annotation.*;
+
+        import java.util.List;
+        import java.util.Optional;
+
+        @RestController
+        @RequestMapping("/api/courses")
+        public class CourseController {
+
+            private final CourseService courseService;
+
+            @Autowired
+            public CourseController(CourseService courseService) {
+                this.courseService = courseService;
+            }
+
+            @GetMapping("/all")
+            public ResponseEntity<ResultVO<List<CourseDTO>>> getAllCourses() {
+                List<CourseDTO> courses = courseService.getAllCourses();
+                return ResponseEntity.ok(ResultVO.success(courses));
+            }
+
+            @GetMapping("/active")
+            public ResponseEntity<ResultVO<List<CourseDTO>>> getActiveCourses() {
+                List<CourseDTO> courses = courseService.getActiveCourses();
+                return ResponseEntity.ok(ResultVO.success(courses));
+            }
+
+            @GetMapping("/detail")
+            public ResponseEntity<ResultVO<CourseDTO>> getCourseById(@RequestParam Integer id) {
+                Optional<CourseDTO> course = courseService.getCourseById(id);
+                if (course.isPresent()) {
+                    return ResponseEntity.ok(ResultVO.success(course.get()));
+                } else {
+                    return ResponseEntity.ok(ResultVO.fail("课程不存在"));
+                }
+            }
+
+            @GetMapping("/by-code")
+            public ResponseEntity<ResultVO<CourseDTO>> getCourseByCourseCode(@RequestParam String courseCode) {
+                Optional<CourseDTO> course = courseService.getCourseByCourseCode(courseCode);
+                if (course.isPresent()) {
+                    return ResponseEntity.ok(ResultVO.success(course.get()));
+                } else {
+                    return ResponseEntity.ok(ResultVO.fail("课程不存在"));
+                }
+            }
+
+            @GetMapping("/by-teacher")
+            public ResponseEntity<ResultVO<List<CourseDTO>>> getCoursesByTeacher(@RequestParam Integer teacherId) {
+                List<CourseDTO> courses = courseService.getCoursesByTeacher(teacherId);
+                return ResponseEntity.ok(ResultVO.success(courses));
+            }
+
+            @GetMapping("/by-semester")
+            public ResponseEntity<ResultVO<List<CourseDTO>>> getCoursesBySemester(@RequestParam String semester) {
+                List<CourseDTO> courses = courseService.getCoursesBySemester(semester);
+                return ResponseEntity.ok(ResultVO.success(courses));
+            }
+
+            @GetMapping("/search")
+            public ResponseEntity<ResultVO<List<CourseDTO>>> searchCourses(@RequestParam String keyword) {
+                List<CourseDTO> courses = courseService.searchCourses(keyword);
+                return ResponseEntity.ok(ResultVO.success(courses));
+            }
+
+            @GetMapping("/count")
+            public ResponseEntity<ResultVO<Integer>> getCourseCount() {
+                List<CourseDTO> courses = courseService.getAllCourses();
+                return ResponseEntity.ok(ResultVO.success(courses.size()));
+            }
+
+            @PostMapping("/add")
+            public ResponseEntity<ResultVO<CourseDTO>> addCourse(@RequestBody @Validated CourseDTO courseDTO) {
+                // 检查课程编号是否已存在
+                if (courseService.isCourseCodeExists(courseDTO.getCourseCode())) {
+                    return ResponseEntity.ok(ResultVO.fail("课程编号已存在"));
+                }
+
+                CourseDTO createdCourse = courseService.createCourse(courseDTO);
+                return ResponseEntity.ok(ResultVO.success(createdCourse));
+            }
+
+            @PostMapping("/update")
+            public ResponseEntity<ResultVO<CourseDTO>> updateCourse(@RequestBody @Validated CourseDTO courseDTO) {
+                // 检查要更新的课程是否与其他课程的编号冲突
+                Optional<CourseDTO> existingCourse = courseService.getCourseByCourseCode(courseDTO.getCourseCode());
+                if (existingCourse.isPresent() && !existingCourse.get().getId().equals(courseDTO.getId())) {
+                    return ResponseEntity.ok(ResultVO.fail("课程编号已被其他课程使用"));
+                }
+
+                Optional<CourseDTO> updatedCourse = courseService.updateCourse(courseDTO.getId(), courseDTO);
+                if (updatedCourse.isPresent()) {
+                    return ResponseEntity.ok(ResultVO.success(updatedCourse.get()));
+                } else {
+                    return ResponseEntity.ok(ResultVO.fail("课程不存在"));
+                }
+            }
+
+            @PostMapping("/delete")
+            public ResponseEntity<ResultVO<Integer>> deleteCourse(@RequestParam Integer id) {
+                boolean deleted = courseService.deleteCourse(id);
+                if (deleted) {
+                    return ResponseEntity.ok(ResultVO.success(id));
+                } else {
+                    return ResponseEntity.ok(ResultVO.fail("课程不存在"));
+                }
+            }
+
+            @PostMapping("/deactivate")
+            public ResponseEntity<ResultVO<CourseDTO>> deactivateCourse(@RequestParam Integer id) {
+                Optional<CourseDTO> deactivatedCourse = courseService.deactivateCourse(id);
+                if (deactivatedCourse.isPresent()) {
+                    return ResponseEntity.ok(ResultVO.success(deactivatedCourse.get()));
+                } else {
+                    return ResponseEntity.ok(ResultVO.fail("课程不存在"));
+                }
+            }
+
+            @PostMapping("/activate")
+            public ResponseEntity<ResultVO<CourseDTO>> activateCourse(@RequestParam Integer id) {
+                Optional<CourseDTO> activatedCourse = courseService.activateCourse(id);
+                if (activatedCourse.isPresent()) {
+                    return ResponseEntity.ok(ResultVO.success(activatedCourse.get()));
+                } else {
+                    return ResponseEntity.ok(ResultVO.fail("课程不存在"));
+                }
+            }
+        }
