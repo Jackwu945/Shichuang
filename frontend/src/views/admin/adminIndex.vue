@@ -34,6 +34,7 @@ onMounted(async () => {
     router.push('/');
   }
 });
+
 </script>
 
 <template>
