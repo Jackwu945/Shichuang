@@ -21,9 +21,17 @@ public class User {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private Boolean enabled;
+    private String avatar_Url; // Optional field for user avatar
 
     public Integer getId() {
         return id;
+    }
+
+    public String getAvatarUrl() {
+        return avatar_Url;
+    }
+    public void setAvatarUrl(String avatarUrl) {
+        this.avatar_Url = avatarUrl;
     }
 
     public void setId(Integer id) {

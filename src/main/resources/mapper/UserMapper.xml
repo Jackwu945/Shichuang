@@ -42,7 +42,8 @@
             role = #{role},
             last_login = #{lastLogin},
             updated_at = #{updatedAt},
-            enabled = #{enabled}
+            enabled = #{enabled},
+            avatar_url = #{avatar_Url}
         WHERE id = #{id}
     </update>
 
