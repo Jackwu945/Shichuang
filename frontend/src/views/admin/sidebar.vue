@@ -48,7 +48,7 @@
 
 <script setup>
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue'
-import { ChevronRightIcon } from '@heroicons/vue/20/solid'
+import {BookOpenIcon, ChevronRightIcon, ShieldCheckIcon} from '@heroicons/vue/20/solid'
 import {
   CalendarIcon,
   ChartPieIcon,
@@ -62,39 +62,36 @@ import {
 const navigation = [
   { name: '个人信息', href: '/admin/center/myInfo', icon: HomeIcon, current: true },
   {
-    name: 'Teams',
-    icon: UsersIcon,
-    current: false,
-    children: [
-      { name: 'Engineering', href: '/teams/engineering', current: false },
-      { name: 'Human Resources', href: '/teams/hr', current: false },
-      { name: 'Customer Success', href: '/teams/success', current: false },
-    ],
-  },
-  {
-    name: 'Projects',
-    icon: FolderIcon,
-    current: false,
-    children: [
-      { name: 'GraphQL API', href: '/projects/graphql', current: false },
-      { name: 'iOS App', href: '/projects/ios', current: false },
-      { name: 'Android App', href: '/projects/android', current: false },
-      { name: 'New Customer Portal', href: '/projects/portal', current: false },
-    ],
-  },
-  {
-    name: 'Learning',
+    name: '实训课程',
     icon: AcademicCapIcon,
     current: false,
     children: [
-      { name: 'Courses', href: '/learning/courses', current: false },
-      { name: 'Assignments', href: '/learning/assignments', current: false },
-      { name: 'Grades', href: '/learning/grades', current: false },
-      { name: 'Resources', href: '/learning/resources', current: false },
+      { name: '我的课程', href: '/teams/engineering', current: false },
+      { name: '学生提问', href: '/teams/hr', current: false },
     ],
   },
-  { name: 'Calendar', href: '/calendar', icon: CalendarIcon, current: false },
-  { name: 'Documents', href: '/documents', icon: DocumentDuplicateIcon, current: false },
-  { name: 'Reports', href: '/reports', icon: ChartPieIcon, current: false },
+  {
+    name: '实训案例',
+    icon: FolderIcon,
+    current: false,
+    children: [
+      { name: '页面A', href: '#', current: false },
+      { name: '页面B', href: '#', current: false },
+    ],
+  },
+  // {
+  //   name: 'Learning',
+  //   icon: AcademicCapIcon,
+  //   current: false,
+  //   children: [
+  //     { name: 'Courses', href: '/learning/courses', current: false },
+  //     { name: 'Assignments', href: '/learning/assignments', current: false },
+  //     { name: 'Grades', href: '/learning/grades', current: false },
+  //     { name: 'Resources', href: '/learning/resources', current: false },
+  //   ],
+  // },
+  { name: '实训课本管理', href: '/calendar', icon: BookOpenIcon, current: false },
+  { name: '文件库管理', href: '/documents', icon: DocumentDuplicateIcon, current: false },
+  { name: '修改密码', href: '/reports', icon: ShieldCheckIcon, current: false },
 ]
 </script>
