@@ -23,7 +23,7 @@ package com.cherrysigma.practise.service;
             }
 
             // Remove a course from favorites
-            public boolean removeFavorite(Long studentId, Long courseId) {
+            public boolean removeFavorite(Long studentId, Integer courseId) {
                 int result = studentFavoriteMapper.deleteByStudentAndCourse(studentId, courseId);
                 return result > 0;
             }
