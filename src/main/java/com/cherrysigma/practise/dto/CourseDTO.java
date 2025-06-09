@@ -22,4 +22,5 @@ public class CourseDTO implements Serializable {
     private String semester;
     private String description;
     private Boolean isActive;
+    private String imageUrl; // URL for course image
 }

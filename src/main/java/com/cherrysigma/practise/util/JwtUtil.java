@@ -35,7 +35,16 @@ public class JwtUtil {
                 .signWith(SECRET_KEY)
                 .compact();
     }
-
+    public static Integer getUserIdFromToken(String token) {
+        try {
+            // Use the existing validateToken method to parse the token
+            Claims claims = validateToken(token);
+            return claims.getUserId();
+        } catch (Exception e) {
+            // Return null or throw exception based on your error handling strategy
+            return null;
+        }
+    }
     public static Claims validateToken(String token) {
         try {
             io.jsonwebtoken.Claims jwtClaims = Jwts.parserBuilder()

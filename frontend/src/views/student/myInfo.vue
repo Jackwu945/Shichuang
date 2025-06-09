@@ -56,7 +56,7 @@ const updateAvatar = async () => {
     const formData = new FormData();
     formData.append('file', avatarFile.value);
 
-    const uploadResponse = await axios.post('http://localhost:8080/api/files/upload', formData, {
+    const uploadResponse = await axios.post('http://localhost:8080/api/files/upload/image', formData, {
       headers: {
         'Authorization': token,
         'Content-Type': 'multipart/form-data'
@@ -83,10 +83,12 @@ const updateAvatar = async () => {
       closeAvatarModal();
     } else {
       error.value = updateResponse.data?.message || '头像更新失败';
+      closeAvatarModal()
     }
   } catch (err) {
-    error.value = '头像上传或更新失败，请稍后再试';
+    error.value = err.message;
     console.error('Failed to update avatar:', err);
+    closeAvatarModal()
   }
 };
 

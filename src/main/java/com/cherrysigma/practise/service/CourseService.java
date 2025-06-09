@@ -200,5 +200,6 @@ package com.cherrysigma.practise.service;
                 course.setSemester(dto.getSemester());
                 course.setDescription(dto.getDescription());
                 course.setIsActive(dto.getIsActive() != null ? dto.getIsActive() : true);
+                course.setImageUrl(dto.getImageUrl()); // Make sure this is called
             }
         }

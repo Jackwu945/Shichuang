@@ -13,6 +13,15 @@ public class Course {
     private String description;
     private Boolean isActive = true;
     private User teacher;
+    private String imageUrl;
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
 
     public Integer getId() {
         return id;
