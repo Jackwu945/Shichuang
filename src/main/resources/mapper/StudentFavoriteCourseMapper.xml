@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- In StudentFavoriteCourseMapper.xml -->
+<mapper namespace="com.cherrysigma.practise.dao.StudentFavoriteCourseMapper">
+
+    <insert id="insert" parameterType="com.cherrysigma.practise.entity.StudentFavoriteCourse">
+        INSERT INTO student_favorite_course (student_id, course_id, favorite_time)
+        VALUES (#{studentId}, #{courseId}, #{favoriteTime})
+    </insert>
+
+    <select id="selectByStudentId" resultType="com.cherrysigma.practise.entity.StudentFavoriteCourse">
+        SELECT * FROM student_favorite_course WHERE student_id = #{studentId}
+    </select>
+
+    <delete id="deleteByStudentAndCourse">
+        DELETE FROM student_favorite_course
+        WHERE student_id = #{studentId} AND course_id = #{courseId}
+    </delete>
+
+    <select id="countFavoritesByCourseId" resultType="int">
+        SELECT COUNT(*) FROM student_favorite_course WHERE course_id = #{courseId}
+    </select>
+
+</mapper>

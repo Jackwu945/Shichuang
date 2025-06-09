@@ -14,6 +14,7 @@ import myInfoSt from "../views/student/myInfo.vue";
 import CenterHomePage from "../views/admin/CenterHome.vue";
 import CenterHomePageSt from "../views/student/CenterHome.vue";
 import Courses_teacher from "../views/admin/courses.vue";
+import CourseDetail from "../views/course/CourseDetail.vue";
 import NotFound from "../views/NotFound.vue";
 
 
@@ -110,6 +111,11 @@ const routes = [
     name: 'studentInfo',
     component: myInfoSt
   },
+  {
+    path:"/course/detail/:courseId",
+    name:"CourseDetail",
+    component: CourseDetail
+  }
 ]
 
 const router = createRouter({
