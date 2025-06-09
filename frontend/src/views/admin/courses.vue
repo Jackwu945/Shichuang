@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import axios from 'axios';
+import router from "../../router/index.js";
 
 // Data
 const courses = ref([]);
@@ -24,6 +25,11 @@ const newCourse = ref({
 
 const showDeleteModal = ref(false);
 const courseToDelete = ref(null);
+
+// Add this function to handle navigation
+const navigateToCourseDetail = (courseCode) => {
+  router.push(`/course/detail/${courseCode}`);
+};
 
 // Add this new function to handle delete course
 const deleteCourse = async () => {
@@ -232,14 +238,14 @@ onMounted(() => {
       </button>
     </div>
 
-    <!-- Course grid -->
+    <!-- 课程grid -->
     <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       <div
         v-for="course in courses"
         :key="course.id"
         class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 hover:shadow-lg transition-shadow duration-300"
       >
-        <!-- Course image -->
+        <!-- 课程图片 -->
         <div class="w-full h-40 overflow-hidden">
           <img
               :src="course.imageUrl ? `http://localhost:8080/uploads/${course.imageUrl}` : '/images/default-course.png'"
@@ -267,7 +273,7 @@ onMounted(() => {
           </div>
 
           <div class="flex justify-between mt-4 pt-4 border-t border-gray-100">
-            <button class="text-blue-600 hover:text-blue-800">
+            <button @click="navigateToCourseDetail(course.id)" class="text-blue-600 hover:text-blue-800">
               查看详情
             </button>
             <div class="space-x-2">
