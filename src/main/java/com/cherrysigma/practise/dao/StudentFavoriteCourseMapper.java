@@ -12,8 +12,8 @@ public interface StudentFavoriteCourseMapper {
 
     List<StudentFavoriteCourse> selectByStudentId(Long studentId);
 
-    int deleteByStudentAndCourse(Long studentId, Long courseId);
+    int deleteByStudentAndCourse(Long studentId, Integer courseId);
 
-    int countFavoritesByCourseId(@Param("courseId") Long courseId);
+    int countFavoritesByCourseId(@Param("courseId") Integer courseId);
 
 }

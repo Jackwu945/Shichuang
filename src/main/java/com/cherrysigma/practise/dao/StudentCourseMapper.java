@@ -15,5 +15,5 @@ public interface StudentCourseMapper {
     List<StudentCourse> selectByStudentId(Long studentId);
 
     int deleteById(Long id);
-    int countStudentsByCourseId(@Param("courseId") Long courseId);
+    int countStudentsByCourseId(@Param("courseId") Integer courseId);
 }
