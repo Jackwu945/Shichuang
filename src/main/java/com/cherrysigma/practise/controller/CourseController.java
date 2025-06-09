@@ -36,9 +36,9 @@ package com.cherrysigma.practise.controller;
                 return ResponseEntity.ok(ResultVO.success(courses));
             }
 
-            @GetMapping("/detail")
-            public ResponseEntity<ResultVO<CourseDTO>> getCourseById(@RequestParam Integer id) {
-                Optional<CourseDTO> course = courseService.getCourseById(id);
+            @GetMapping("/detail/{courseId}")
+            public ResponseEntity<ResultVO<CourseDTO>> getCourseById(@PathVariable Integer courseId) {
+                Optional<CourseDTO> course = courseService.getCourseById(courseId);
                 if (course.isPresent()) {
                     return ResponseEntity.ok(ResultVO.success(course.get()));
                 } else {
