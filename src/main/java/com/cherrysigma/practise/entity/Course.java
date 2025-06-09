@@ -1,7 +1,7 @@
 package com.cherrysigma.practise.entity;
 
     public class Course {
-        private Long id; // Change type from Integer to Long
+        private Integer id; // Change type from Integer to Long
         private String courseCode;
         private String courseName;
         private Integer teacherId;
@@ -23,11 +23,11 @@ package com.cherrysigma.practise.entity;
             this.imageUrl = imageUrl;
         }
 
-        public Long getId() {
+        public Integer getId() {
             return id;
         }
 
-        public void setId(Long id) { // Update setter to accept Long
+        public void setId(Integer id) { // Update setter to accept Long
             this.id = id;
         }
 
