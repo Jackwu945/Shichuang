@@ -66,8 +66,8 @@ const navigation = [
     icon: AcademicCapIcon,
     current: false,
     children: [
-      { name: '我的课程', href: '/teams/engineering', current: false },
-      { name: '学生提问', href: '/teams/hr', current: false },
+      { name: '我的课程', href: '/admin/center/courses', current: false },
+      { name: '学生提问', href: '/admin/courses/qa', current: false },
     ],
   },
   {

@@ -13,6 +13,7 @@ import myInfoAdmin from "../views/admin/myInfo.vue";
 import myInfoSt from "../views/student/myInfo.vue";
 import CenterHomePage from "../views/admin/CenterHome.vue";
 import CenterHomePageSt from "../views/student/CenterHome.vue";
+import Courses_teacher from "../views/admin/courses.vue";
 import NotFound from "../views/NotFound.vue";
 
 
@@ -57,6 +58,11 @@ const routes = [
         path: 'myinfo',
         name: 'adminInfo',
         component: myInfoAdmin
+      },
+      {
+        path: 'courses',
+        name: 'teacher_courses',
+        component: Courses_teacher
       }
     ]
   },

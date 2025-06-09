@@ -11,7 +11,9 @@ package com.cherrysigma.practise.controller;
         import java.util.List;
         import java.util.Optional;
 
-        @RestController
+        import static com.cherrysigma.practise.util.JwtUtil.getUserIdFromToken;
+
+@RestController
         @RequestMapping("/api/courses")
         public class CourseController {
 
@@ -54,11 +56,20 @@ package com.cherrysigma.practise.controller;
                 }
             }
 
-            @GetMapping("/by-teacher")
-            public ResponseEntity<ResultVO<List<CourseDTO>>> getCoursesByTeacher(@RequestParam Integer teacherId) {
+            @GetMapping("/taught")
+            public ResponseEntity<ResultVO<List<CourseDTO>>> getCoursesTaughtByCurrentUser(
+                    @RequestHeader("Authorization") String token) {
+                // Extract user/teacher ID from token
+                Integer teacherId = getUserIdFromToken(token);
+
+                if (teacherId == null) {
+                    return ResponseEntity.status(401).body(ResultVO.fail("未授权访问"));
+                }
+
                 List<CourseDTO> courses = courseService.getCoursesByTeacher(teacherId);
                 return ResponseEntity.ok(ResultVO.success(courses));
             }
+
 
             @GetMapping("/by-semester")
             public ResponseEntity<ResultVO<List<CourseDTO>>> getCoursesBySemester(@RequestParam String semester) {
@@ -78,16 +89,31 @@ package com.cherrysigma.practise.controller;
                 return ResponseEntity.ok(ResultVO.success(courses.size()));
             }
 
-            @PostMapping("/add")
-            public ResponseEntity<ResultVO<CourseDTO>> addCourse(@RequestBody @Validated CourseDTO courseDTO) {
-                // 检查课程编号是否已存在
-                if (courseService.isCourseCodeExists(courseDTO.getCourseCode())) {
-                    return ResponseEntity.ok(ResultVO.fail("课程编号已存在"));
-                }
+    @PostMapping("/add-by-teacher")
+    public ResponseEntity<ResultVO<CourseDTO>> addCourseByTeacher(
+            @RequestBody @Validated CourseDTO courseDTO,
+            @RequestHeader("Authorization") String token) {
 
-                CourseDTO createdCourse = courseService.createCourse(courseDTO);
-                return ResponseEntity.ok(ResultVO.success(createdCourse));
-            }
+        // Extract teacher ID from token
+        Integer teacherId = getUserIdFromToken(token);
+        if (teacherId == null) {
+            return ResponseEntity.status(401).body(ResultVO.fail("未授权访问"));
+        }
+
+        // Set the teacher ID from the token
+        courseDTO.setTeacherId(teacherId);
+
+        // Generate a unique course code if not provided
+        if (courseDTO.getCourseCode() == null || courseDTO.getCourseCode().isEmpty()) {
+            courseDTO.setCourseCode("C" + System.currentTimeMillis());
+        }
+        // Check if course code already exists
+        else if (courseService.isCourseCodeExists(courseDTO.getCourseCode())) {
+            return ResponseEntity.ok(ResultVO.fail("课程编号已存在"));
+        }
+        CourseDTO createdCourse = courseService.createCourse(courseDTO);
+        return ResponseEntity.ok(ResultVO.success(createdCourse));
+    }
 
             @PostMapping("/update")
             public ResponseEntity<ResultVO<CourseDTO>> updateCourse(@RequestBody @Validated CourseDTO courseDTO) {
@@ -106,7 +132,12 @@ package com.cherrysigma.practise.controller;
             }
 
             @PostMapping("/delete")
-            public ResponseEntity<ResultVO<Integer>> deleteCourse(@RequestParam Integer id) {
+            public ResponseEntity<ResultVO<Integer>> deleteCourse(@RequestParam String token) {
+                // Extract user/teacher ID from token
+                Integer id = getUserIdFromToken(token);
+                if (id == null) {
+                    return ResponseEntity.status(401).body(ResultVO.fail("未授权访问"));
+                }
                 boolean deleted = courseService.deleteCourse(id);
                 if (deleted) {
                     return ResponseEntity.ok(ResultVO.success(id));
