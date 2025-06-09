@@ -210,6 +210,8 @@ public class CourseService {
     private CourseDTO convertToDTO(Course course) {
         CourseDTO dto = new CourseDTO();
         BeanUtils.copyProperties(course, dto);
+        dto.setId(course.getId());  // Make sure this is included
+        dto.setCourseCode(course.getCourseCode());
 
         // 获取教师姓名
         if (course.getTeacherId() != null) {
