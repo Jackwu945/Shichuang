@@ -1,5 +1,6 @@
 package com.cherrysigma.practise.dao;
 
+import com.cherrysigma.practise.dto.CourseDTO;
 import com.cherrysigma.practise.entity.StudentCourse;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
@@ -16,4 +17,5 @@ public interface StudentCourseMapper {
 
     int deleteById(Long id);
     int countStudentsByCourseId(@Param("courseId") Integer courseId);
+    List<CourseDTO> selectCoursesWithDetailsByStudentId(@Param("studentId") Long studentId);
 }

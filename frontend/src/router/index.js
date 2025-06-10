@@ -15,7 +15,9 @@ import CenterHomePage from "../views/admin/CenterHome.vue";
 import CenterHomePageSt from "../views/student/CenterHome.vue";
 import Courses_teacher from "../views/admin/courses.vue";
 import CourseDetail from "../views/course/CourseDetail.vue";
+import myCoursesSt from "../views/student/courses.vue";
 import NotFound from "../views/NotFound.vue";
+import CoursesCenter from "../views/course/CoursesCenter.vue";
 
 
 const routes = [
@@ -97,7 +99,12 @@ const routes = [
         path: 'myinfo',
         name: 'StudentInfo',
         component: myInfoSt
-      }
+      },
+      {
+        path: 'courses',
+        name: 'StudentCourses',
+        component: myCoursesSt
+      },
     ]
   },
   // 404 页面
@@ -115,6 +122,11 @@ const routes = [
     path:"/course/detail/:courseId",
     name:"CourseDetail",
     component: CourseDetail
+  },
+  {
+    path:"/course",
+    name:"CoursesCenter",
+    component: CoursesCenter
   }
 ]
 

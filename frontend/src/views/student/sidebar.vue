@@ -66,8 +66,8 @@ const navigation = [
     icon: AcademicCapIcon,
     current: false,
     children: [
-      {name: '我的课程', href: '/teams/engineering', current: false},
-      {name: '学生提问', href: '/teams/hr', current: false},
+      {name: '我的课程', href: '/student/center/courses', current: false},
+      {name: '向老师提问', href: '/student/courses/qa', current: false},
     ],
   },
   {
@@ -90,8 +90,8 @@ const navigation = [
   //     { name: 'Resources', href: '/learning/resources', current: false },
   //   ],
   // },
-  {name: '实训课本管理', href: '/calendar', icon: BookOpenIcon, current: false},
-  {name: '文件库管理', href: '/documents', icon: DocumentDuplicateIcon, current: false},
+  // {name: '实训课本管理', href: '/calendar', icon: BookOpenIcon, current: false},
+  // {name: '文件库管理', href: '/documents', icon: DocumentDuplicateIcon, current: false},
   {name: '修改密码', href: '/reports', icon: ShieldCheckIcon, current: false},
 ]
 </script>

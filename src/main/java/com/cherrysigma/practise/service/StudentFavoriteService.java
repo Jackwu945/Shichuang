@@ -1,6 +1,7 @@
 package com.cherrysigma.practise.service;
 
         import com.cherrysigma.practise.dao.StudentFavoriteCourseMapper;
+        import com.cherrysigma.practise.dto.CourseDTO;
         import com.cherrysigma.practise.entity.StudentFavoriteCourse;
         import org.springframework.beans.factory.annotation.Autowired;
         import org.springframework.stereotype.Service;
@@ -20,6 +21,10 @@ package com.cherrysigma.practise.service;
                 favorite.setCourse_id(courseId);
                 int result = studentFavoriteMapper.insert(favorite);
                 return result > 0;
+            }
+
+            public List<CourseDTO> getFavoriteCoursesWithDetails(Long studentId) {
+                return studentFavoriteMapper.selectFavoriteCoursesWithDetailsByStudentId(studentId);
             }
 
             public boolean isCourseFavorited(Long studentId, Long courseId) {
