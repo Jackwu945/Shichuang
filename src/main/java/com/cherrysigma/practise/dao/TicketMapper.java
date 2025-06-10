@@ -12,9 +12,17 @@ public interface TicketMapper {
 
     Ticket selectById(Integer id);
 
+    List<Ticket> selectByStudentId(Integer studentId);
+
     List<Ticket> selectByCondition(@Param("status") Integer status, @Param("studentId") Integer studentId);
 
     int update(Ticket ticket);
 
     int deleteById(Integer id);
+
+    //update by id
+    int updateById(Ticket ticket);
+
+    // In TicketMapper
+    List<Ticket> getTicketsByCourseIds(List<Integer> courseIds);
 }

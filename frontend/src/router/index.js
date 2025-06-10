@@ -70,7 +70,7 @@ const routes = [
         component: Courses_teacher
       },
       {
-        path:"/qa",
+        path:"qa",
         name:"ticket",
         component: ticket
       },
@@ -114,7 +114,7 @@ const routes = [
       },
       {
         path:"qa",
-        name:"ticket",
+        name:"ticketst",
         component: ticketSt
       },
     ]

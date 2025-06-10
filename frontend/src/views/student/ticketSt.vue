@@ -8,11 +8,21 @@ const loading = ref(false);
 const courses = ref([]);
 const showNewTicketForm = ref(false);
 
-// Get user info from localStorage
+// Helper function to get a specific cookie value
+const getCookie = (name) => {
+  const value = `; ${document.cookie}`;
+  const parts = value.split(`; ${name}=`);
+  if (parts.length === 2) return parts.pop().split(';').shift();
+  return null;
+};
+
+// Get user info from cookies
 const getUserInfo = () => {
+  const token = getCookie('token');
+  const userId = getCookie('userId');
   return {
-    userId: localStorage.getItem('userId'),
-    token: localStorage.getItem('token')
+    userId,
+    token
   };
 };
 
@@ -63,13 +73,11 @@ const fetchTickets = async () => {
       params: { studentId: userInfo.userId }
     });
 
-    if (response.data.code === 0) {
+    if (response.data.success === true) {
       tickets.value = response.data.data;
     } else {
-      alert('获取问题列表失败: ' + response.data.message);
     }
   } catch (error) {
-    alert('获取问题列表失败: ' + error.message);
   } finally {
     loading.value = false;
   }
@@ -83,11 +91,11 @@ const fetchCourses = async () => {
       return;
     }
 
-    const response = await axios.get('/api/students/courses', {
+    const response = await axios.get('http://localhost:8080/api/enrollments/student/courses', {
       headers: { 'Authorization': userInfo.token }
     });
 
-    if (response.data.code === 0) {
+    if (response.data.success === true) {
       courses.value = response.data.data;
     } else {
       alert('获取课程列表失败: ' + response.data.message);
@@ -139,7 +147,7 @@ const submitTicket = async () => {
       return;
     }
 
-    const response = await axios.post('/api/tickets', {
+    const response = await axios.post('http://localhost:8080/api/tickets', {
       title: title.value,
       content: content.value,
       courseId: selectedCourseId.value,

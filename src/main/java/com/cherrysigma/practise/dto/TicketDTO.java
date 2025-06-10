@@ -46,4 +46,10 @@ public class TicketDTO {
     public Integer getUserId() {
         return this.studentId;
     }
+
+    public void setStudentName(String nameById) {
+    }
+
+    public void setCourseName(String nameById) {
+    }
 }

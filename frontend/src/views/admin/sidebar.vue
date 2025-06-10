@@ -67,7 +67,7 @@ const navigation = [
     current: false,
     children: [
       { name: '我的课程', href: '/admin/center/courses', current: false },
-      { name: '学生提问', href: '/admin/courses/qa', current: false },
+      { name: '学生提问', href: '/admin/center/qa', current: false },
     ],
   },
   {

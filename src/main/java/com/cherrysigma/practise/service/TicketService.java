@@ -1,21 +1,33 @@
 package com.cherrysigma.practise.service;
 
+    import com.cherrysigma.practise.dao.CourseMapper;
     import com.cherrysigma.practise.dao.TicketMapper;
+    import com.cherrysigma.practise.dao.TicketReplyMapper;
+    import com.cherrysigma.practise.dao.UserMapper;
     import com.cherrysigma.practise.dto.TicketDTO;
     import com.cherrysigma.practise.entity.Ticket;
+    import com.cherrysigma.practise.entity.TicketReply;
     import org.springframework.beans.factory.annotation.Autowired;
     import org.springframework.stereotype.Service;
     import org.springframework.transaction.annotation.Transactional;
 
+    import java.util.Date;
     import java.time.LocalDateTime;
     import java.util.ArrayList;
     import java.util.List;
     import java.util.Arrays;
+    import java.util.stream.Collectors;
 
-    @Service
+@Service
     public class TicketService {
     @Autowired
     private TicketMapper ticketMapper;
+    @Autowired
+    private CourseMapper courseMapper;
+    @Autowired
+    private UserMapper userMapper;
+    @Autowired
+    private TicketReplyMapper ticketReplyMapper;
 
     @Transactional
     public Ticket createTicket(TicketDTO dto) {
@@ -100,6 +112,18 @@ package com.cherrysigma.practise.service;
     }
 
     @Transactional
+    public List<TicketDTO> getTicketsByStudentId(Integer studentId) {
+        List<Ticket> tickets = ticketMapper.selectByCondition(null, studentId);
+        List<TicketDTO> ticketDTOs = new ArrayList<>();
+
+        for (Ticket ticket : tickets) {
+            ticketDTOs.add(convertToDTO(ticket));
+        }
+
+        return ticketDTOs;
+    }
+
+    @Transactional
     public boolean deleteTicket(Integer id, Integer userId, String role) {
         Ticket ticket = ticketMapper.selectById(id);
         if (ticket == null) {
@@ -113,6 +137,53 @@ package com.cherrysigma.practise.service;
 
         int rows = ticketMapper.deleteById(id);
         return rows > 0;
+    }
+
+    @Transactional
+    public boolean replyToTicket(Integer ticketId, Integer teacherId, String content, String status) {
+        Ticket ticket = ticketMapper.selectById(ticketId);
+        if (ticket == null) {
+            return false;
+        }
+
+        // Verify teacher has access to this course
+        List<Integer> courseIds = courseMapper.findCourseIdsByTeacherId(teacherId);
+        if (!courseIds.contains(ticket.getCourseId())) {
+            return false;
+        }
+
+        // Add reply to ticket_replies table
+        TicketReply reply = new TicketReply();
+        reply.setTicketId(ticketId);
+        reply.setUserId(teacherId);
+        reply.setContent(content);
+        reply.setCreateTime(new Date());
+        ticketReplyMapper.insert(reply);
+
+        // Update ticket status
+        ticket.setStatus(Integer.parseInt(status));
+        ticket.setUpdateTime(LocalDateTime.now()); // Changed to LocalDateTime
+        int result = ticketMapper.update(ticket); // Note: method should be update, not updateById
+
+        return result > 0;
+    }
+
+    @Transactional
+    public List<TicketDTO> getTicketsByTeacherId(Integer teacherId) {
+        // Get all courses taught by this teacher
+        List<Integer> courseIds = courseMapper.findCourseIdsByTeacherId(teacherId);
+
+        // Get all tickets from these courses
+        List<Ticket> tickets = ticketMapper.getTicketsByCourseIds(courseIds);
+
+        // Convert to DTOs and enrich with additional info
+        return tickets.stream().map(ticket -> {
+            TicketDTO dto = convertToDTO(ticket);
+            // Enrich with student and course names
+            dto.setStudentName(userMapper.findNameById(ticket.getStudentId()));
+            dto.setCourseName(courseMapper.findNameById(ticket.getCourseId()));
+            return dto;
+        }).collect(Collectors.toList());
     }
 
     @Transactional

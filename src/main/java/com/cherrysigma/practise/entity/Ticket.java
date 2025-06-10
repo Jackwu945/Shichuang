@@ -33,4 +33,7 @@ public class Ticket {
 
     private Integer priority; // 新增优先级字段 0: 普通 1: 重要 2: 紧急
 
+    private String studentName; // 新增学生姓名
+    private String courseName; // 新增课程名称
+
 }
