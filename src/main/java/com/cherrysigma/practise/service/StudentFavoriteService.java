@@ -16,10 +16,16 @@ package com.cherrysigma.practise.service;
             // Add a course to favorites
             public boolean addFavorite(Long studentId, Long courseId) {
                 StudentFavoriteCourse favorite = new StudentFavoriteCourse();
-                favorite.setStudentId(studentId);
-                favorite.setCourseId(courseId);
+                favorite.setStudent_id(studentId);
+                favorite.setCourse_id(courseId);
                 int result = studentFavoriteMapper.insert(favorite);
                 return result > 0;
+            }
+
+            public boolean isCourseFavorited(Long studentId, Long courseId) {
+                List<StudentFavoriteCourse> favorites = studentFavoriteMapper.selectByStudentId(studentId);
+                return favorites.stream()
+                        .anyMatch(favorite -> favorite.getCourse_id().equals(courseId));
             }
 
             // Remove a course from favorites

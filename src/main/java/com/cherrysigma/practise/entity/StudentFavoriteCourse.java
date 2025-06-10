@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 @Data
 public class StudentFavoriteCourse {
     private Long id;
-    private Long studentId;
-    private Long courseId;
+    private Long student_id;
+    private Long course_id;
     private LocalDateTime favoriteTime;
 }

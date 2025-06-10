@@ -14,10 +14,10 @@ package com.cherrysigma.practise.service;
         private StudentCourseMapper studentCourseMapper;
 
         // Add a course for a student
-        public boolean addStudentCourse(Long studentId, Long courseId) {
+        public boolean enrollStudent(Long studentId, Long courseId) {
             StudentCourse studentCourse = new StudentCourse();
-            studentCourse.setStudentId(studentId);
-            studentCourse.setCourseId(courseId);
+            studentCourse.setStudent_id(studentId);
+            studentCourse.setCourse_id(courseId);
             studentCourse.setStatus("active"); // Example status
             int result = studentCourseMapper.insert(studentCourse);
             return result > 0;
@@ -27,7 +27,7 @@ package com.cherrysigma.practise.service;
         public boolean removeStudentCourse(Long studentId, Long courseId) {
             List<StudentCourse> courses = studentCourseMapper.selectByStudentId(studentId);
             for (StudentCourse course : courses) {
-                if (course.getCourseId().equals(courseId)) {
+                if (course.getCourse_id().equals(courseId)) {
                     int result = studentCourseMapper.deleteById(course.getId());
                     return result > 0;
                 }
@@ -44,7 +44,7 @@ package com.cherrysigma.practise.service;
         public boolean isStudentEnrolled(Long studentId, Long courseId) {
             List<StudentCourse> courses = studentCourseMapper.selectByStudentId(studentId);
             for (StudentCourse course : courses) {
-                if (course.getCourseId().equals(courseId)) {
+                if (course.getCourse_id() != null && course.getCourse_id().equals(courseId)) {
                     return true;
                 }
             }
