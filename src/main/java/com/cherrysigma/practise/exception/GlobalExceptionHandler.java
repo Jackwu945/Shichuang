@@ -1,5 +1,6 @@
 package com.cherrysigma.practise.exception;
 
+import com.cherrysigma.practise.vo.ResultVO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -44,4 +45,5 @@ public class GlobalExceptionHandler {
         body.put("message", "服务器内部错误：" + ex.getMessage());
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(body);
     }
+
 }

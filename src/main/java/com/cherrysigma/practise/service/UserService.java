@@ -7,6 +7,7 @@ import com.cherrysigma.practise.entity.User;
 import com.cherrysigma.practise.exception.BusinessException;
 import com.cherrysigma.practise.util.JwtUtil;
 import com.cherrysigma.practise.util.PasswordUtil;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -250,4 +251,5 @@ public class UserService {
         // This is a placeholder, implement actual verification
         return true;
     }
+
 }

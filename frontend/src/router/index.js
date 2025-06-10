@@ -18,6 +18,8 @@ import CourseDetail from "../views/course/CourseDetail.vue";
 import myCoursesSt from "../views/student/courses.vue";
 import NotFound from "../views/NotFound.vue";
 import CoursesCenter from "../views/course/CoursesCenter.vue";
+import ticket from "../views/admin/ticket.vue";
+import ticketSt from "../views/student/ticketSt.vue";
 
 
 const routes = [
@@ -66,7 +68,12 @@ const routes = [
         path: 'courses',
         name: 'teacher_courses',
         component: Courses_teacher
-      }
+      },
+      {
+        path:"/qa",
+        name:"ticket",
+        component: ticket
+      },
     ]
   },
   {
@@ -105,6 +112,11 @@ const routes = [
         name: 'StudentCourses',
         component: myCoursesSt
       },
+      {
+        path:"qa",
+        name:"ticket",
+        component: ticketSt
+      },
     ]
   },
   // 404 页面
@@ -127,7 +139,8 @@ const routes = [
     path:"/course",
     name:"CoursesCenter",
     component: CoursesCenter
-  }
+  },
+
 ]
 
 const router = createRouter({
