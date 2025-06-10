@@ -1,14 +1,17 @@
 package com.cherrysigma.practise.dto;
 
-// TicketCreateDTO.java
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
+
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Data
-public class TicketCreateDTO {
+public class TicketDTO {
+    private Integer id; // 添加ID字段
+
     @NotNull(message = "学生ID不能为空")
     private Integer studentId;
 
@@ -23,5 +26,24 @@ public class TicketCreateDTO {
     @Size(min = 10, message = "问题描述至少需要10个字符")
     private String content;
 
-    private List<String> attachments; // 新增附件数组
+    private List<String> attachments; // 附件数组
+
+    private Integer status; // 工单状态
+
+    private LocalDateTime createTime; // 创建时间
+
+    private LocalDateTime updateTime; // 更新时间
+
+    private LocalDateTime closedTime; // 关闭时间
+
+    private Integer priority; // 优先级
+
+    // 兼容性方法，用于处理controller中的userId使用
+    public void setUserId(Integer userId) {
+        this.studentId = userId;
+    }
+
+    public Integer getUserId() {
+        return this.studentId;
+    }
 }
