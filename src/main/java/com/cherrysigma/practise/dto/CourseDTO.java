@@ -24,6 +24,8 @@ package com.cherrysigma.practise.dto;
         private Boolean isActive;
         private String imageUrl; // URL for course image
 
+        private String book;
+
         // New fields for favorite count and enrolled count
         private Integer favoriteCount; // Number of students who favorited the course
         private Integer enrolledCount; // Number of students enrolled in the course

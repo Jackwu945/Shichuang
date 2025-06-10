@@ -61,7 +61,6 @@ public class CourseService {
         if (course == null) {
             return Optional.empty();
         }
-
         CourseDTO courseDTO = convertToDTO(course);
 
         // Get enrollment count
@@ -159,6 +158,7 @@ public class CourseService {
      */
     @Transactional
     public boolean deleteCourse(Integer id) {
+        System.out.println(id);
         Course course = courseMapper.selectById(id);
         if (course == null) {
             return false;
@@ -239,5 +239,6 @@ public class CourseService {
         course.setDescription(dto.getDescription());
         course.setIsActive(dto.getIsActive() != null ? dto.getIsActive() : true);
         course.setImageUrl(dto.getImageUrl()); // Make sure this is called
+        course.setBook(dto.getBook());
     }
 }

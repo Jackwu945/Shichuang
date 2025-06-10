@@ -14,6 +14,15 @@ package com.cherrysigma.practise.entity;
         private Boolean isActive = true;
         private User teacher;
         private String imageUrl;
+        private String book;
+
+        public String getBook() {
+            return book;
+        }
+
+        public void setBook(String book) {
+            this.book = book;
+        }
 
         public String getImageUrl() {
             return imageUrl;

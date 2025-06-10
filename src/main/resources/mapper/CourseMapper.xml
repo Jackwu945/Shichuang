@@ -16,20 +16,21 @@
         <result column="description" property="description" />
         <result column="is_active" property="isActive" />
         <result column="imageUrl" property="imageUrl" />
+        <result column="book" property="book" />
     </resultMap>
 
     <!-- 基础列 -->
     <sql id="Base_Column_List">
-        id, course_code, course_name, teacher_id, credit, capacity, schedule, location, semester, description, is_active, imageUrl
+        id, course_code, course_name, teacher_id, credit, capacity, schedule, location, semester, description, is_active, imageUrl, book
     </sql>
 
     <!-- 新增课程 -->
     <insert id="insert" parameterType="com.cherrysigma.practise.entity.Course" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO course (
-            course_code, course_name, teacher_id, credit, capacity, schedule, location, semester, description, is_active, imageUrl
+            course_code, course_name, teacher_id, credit, capacity, schedule, location, semester, description, is_active, imageUrl, book
         ) VALUES (
             #{courseCode}, #{courseName}, #{teacherId}, #{credit}, #{capacity}, #{schedule}, #{location}, #{semester},
-            #{description}, #{isActive}, #{imageUrl}
+            #{description}, #{isActive}, #{imageUrl}, #{book}
         )
     </insert>
 
@@ -46,7 +47,8 @@
             semester = #{semester},
             description = #{description},
             is_active = #{isActive},
-            imageUrl = #{imageUrl}
+            imageUrl = #{imageUrl},
+            book = #{book}
         WHERE id = #{id}
     </update>
 

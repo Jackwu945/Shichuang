@@ -69,13 +69,23 @@
         </div>
       </div>
       <!-- Recommended Books -->
-      <div class="bg-white shadow rounded-lg p-6 mb-6">
+      <div class="bg-white shadow rounded-lg p-6 mb-6" v-if="course.book">
         <h2 class="text-xl font-bold text-gray-800 mb-4">课程实训书籍</h2>
-        <ul class="list-disc pl-6">
-          <li v-for="book in course.recommendedBooks" :key="book.id" class="text-gray-700">
-            {{ book.title }} by {{ book.author }}
-          </li>
-        </ul>
+        <div class="flex items-start">
+          <div class="mr-4">
+            <img v-if="course.book.coverUrl" :src="course.book.coverUrl" alt="Book cover"
+                 class="w-32 h-auto shadow-lg rounded">
+            <div v-else class="w-32 h-48 bg-gray-200 flex items-center justify-center rounded">
+              <span class="text-gray-500">无封面</span>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-gray-800">{{ course.book.title }}</h3>
+            <p class="text-gray-700">作者: {{ course.book.author || '未知' }}</p>
+            <p class="text-gray-700">出版社: {{ course.book.publisher || '未知' }}</p>
+            <p class="text-gray-700 mt-2">{{ course.book.description || '暂无描述' }}</p>
+          </div>
+        </div>
       </div>
 
       <!-- Tabs Section -->
@@ -181,6 +191,21 @@ const checkAuthStatus = async () => {
   }
 };
 
+const fetchBookDetails = async (bookId) => {
+  try {
+    const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
+    const response = await axios.get(`http://localhost:8080/api/books/detail/${bookId}`, {
+      headers: { Authorization: token }
+    });
+
+    if (response.data.success) {
+      course.value.book = response.data.data;
+    }
+  } catch (err) {
+    console.error('Error fetching book details:', err);
+  }
+};
+
 // Function to check if student is enrolled
 const checkEnrollmentStatus = async (courseId, token) => {
   try {
@@ -247,7 +272,7 @@ const fetchCourse = async () => {
   error.value = null;
 
   try {
-    const courseCode = route.params.courseId; // Changed from courseId to courseCode
+    const courseCode = route.params.courseId;
     if (!courseCode) {
       alert("调试信息：错误的课程代码");
       await router.push('/course');
@@ -256,13 +281,14 @@ const fetchCourse = async () => {
 
     const response = await axios.get(`http://localhost:8080/api/courses/detail/${courseCode}`);
 
-    // Handle the nested response structure
     if (response.data.success && response.data.data) {
       const courseData = response.data.data;
+
+      // Add book information to the course object
       course.value = {
         id: courseData.id,
         courseCode: courseData.courseCode,
-        name: courseData.courseName, // Map courseName to name
+        name: courseData.courseName,
         teacherName: courseData.teacherName,
         credit: courseData.credit,
         capacity: courseData.capacity,
@@ -273,9 +299,13 @@ const fetchCourse = async () => {
         enrolledCount: courseData.enrolledCount,
         favoriteCount: courseData.favoriteCount,
         imageUrl: courseData.imageUrl ? `http://localhost:8080/uploads/${courseData.imageUrl}` : 'https://http.cat/404',
-        recommendedBooks: [], // This field isn't in the API response
-        outline: [] // This field isn't in the API response
+        book: null, // Include the book field
+        recommendedBooks: [],
+        outline: []
       };
+      if (courseData.book) {
+        await fetchBookDetails(courseData.book);
+      }
     } else {
       throw new Error(response.data.message || 'Failed to load course details');
     }
