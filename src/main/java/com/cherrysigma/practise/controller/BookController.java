@@ -47,8 +47,8 @@ public class BookController {
         }
     }
 
-    @GetMapping("/detail")
-    public ResponseEntity<ResultVO<BookDTO>> getBookById(@RequestParam Integer id) {
+    @GetMapping("/detail/{id}")
+    public ResponseEntity<ResultVO<BookDTO>> getBookById(@PathVariable Integer id) {
         BookDTO book = bookService.getBookById(id);
         if (book != null) {
             return ResponseEntity.ok(ResultVO.success(book));

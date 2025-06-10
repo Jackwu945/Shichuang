@@ -132,10 +132,11 @@ package com.cherrysigma.practise.controller;
             }
 
             @PostMapping("/delete")
-            public ResponseEntity<ResultVO<Integer>> deleteCourse(@RequestParam String token) {
+            public ResponseEntity<ResultVO<Integer>> deleteCourse(@RequestParam String token,
+                                                                 @RequestParam Integer id) {
                 // Extract user/teacher ID from token
-                Integer id = getUserIdFromToken(token);
-                if (id == null) {
+                Integer uid = getUserIdFromToken(token);
+                if (uid == null) {
                     return ResponseEntity.status(401).body(ResultVO.fail("未授权访问"));
                 }
                 boolean deleted = courseService.deleteCourse(id);
