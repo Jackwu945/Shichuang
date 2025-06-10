@@ -1,6 +1,7 @@
 package com.cherrysigma.practise.service;
 
     import com.cherrysigma.practise.dao.StudentCourseMapper;
+    import com.cherrysigma.practise.dto.CourseDTO;
     import com.cherrysigma.practise.entity.StudentCourse;
     import org.springframework.beans.factory.annotation.Autowired;
     import org.springframework.stereotype.Service;
@@ -21,6 +22,10 @@ package com.cherrysigma.practise.service;
             studentCourse.setStatus("active"); // Example status
             int result = studentCourseMapper.insert(studentCourse);
             return result > 0;
+        }
+
+        public List<CourseDTO> getEnrolledCoursesWithDetails(Long studentId) {
+            return studentCourseMapper.selectCoursesWithDetailsByStudentId(studentId);
         }
 
         // Remove a course for a student

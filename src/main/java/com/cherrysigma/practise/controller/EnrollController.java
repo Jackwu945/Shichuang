@@ -1,5 +1,7 @@
 package com.cherrysigma.practise.controller;
 
+import com.cherrysigma.practise.dto.CourseDTO;
+import com.cherrysigma.practise.entity.StudentCourse;
 import com.cherrysigma.practise.entity.StudentFavoriteCourse;
 import com.cherrysigma.practise.service.StudentCourseService;
 import com.cherrysigma.practise.service.StudentFavoriteService;
@@ -103,5 +105,32 @@ public class EnrollController {
         } else {
             return ResultVO.fail("添加收藏失败");
         }
+    }
+    /**
+     * Get all favorite courses for a student
+     */
+    @GetMapping("/student/fav")
+    public ResultVO<List<CourseDTO>> getFavoritesByStudent(
+            @RequestHeader("Authorization") String token) {
+        Integer userId = JwtUtil.getUserIdFromToken(token);
+        if (userId == null) {
+            return ResultVO.fail("未授权访问");
+        }
+        List<CourseDTO> favorites = studentFavoriteService.getFavoriteCoursesWithDetails(userId.longValue());
+        return ResultVO.success(favorites);
+    }
+    /**
+     * Get all courses for a student
+     */
+    @GetMapping("/student/courses")
+    public ResultVO<List<CourseDTO>> getStudentCourses(
+            @RequestHeader("Authorization") String token) {
+        Integer userId = JwtUtil.getUserIdFromToken(token);
+        if (userId == null) {
+            return ResultVO.fail("未授权访问");
+        }
+
+        List<CourseDTO> coursesWithDetails = studentCourseService.getEnrolledCoursesWithDetails(userId.longValue());
+        return ResultVO.success(coursesWithDetails);
     }
 }

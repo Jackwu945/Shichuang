@@ -24,4 +24,15 @@
         SELECT COUNT(*) FROM student_favorite_course WHERE course_id = #{courseId}
     </select>
 
+    <select id="selectFavoriteCoursesWithDetailsByStudentId" resultType="com.cherrysigma.practise.dto.CourseDTO">
+        SELECT  c.id, c.course_name as courseName, c.description, c.teacher_id as teacherId,
+                c.capacity as maxStudents,
+                c.imageUrl as imageUrl, u.username as teacherName,
+                true as enrolled
+        FROM student_favorite_course sfc
+                 JOIN course c ON sfc.course_id = c.id
+                 LEFT JOIN users u ON c.teacher_id = u.id
+        WHERE sfc.student_id = #{studentId}
+    </select>
+
 </mapper>

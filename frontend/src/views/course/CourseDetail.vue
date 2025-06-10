@@ -250,7 +250,7 @@ const fetchCourse = async () => {
     const courseCode = route.params.courseId; // Changed from courseId to courseCode
     if (!courseCode) {
       alert("调试信息：错误的课程代码");
-      router.push('/404');
+      await router.push('/course');
       return;
     }
 
@@ -281,7 +281,7 @@ const fetchCourse = async () => {
     }
   } catch (err) {
     console.error('Error loading course:', err);
-    router.push('/404');
+    await router.push('/course');
   } finally {
     loading.value = false;
   }

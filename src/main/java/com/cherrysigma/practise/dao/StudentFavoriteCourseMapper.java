@@ -1,5 +1,6 @@
 package com.cherrysigma.practise.dao;
 
+import com.cherrysigma.practise.dto.CourseDTO;
 import com.cherrysigma.practise.entity.StudentFavoriteCourse;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
@@ -15,5 +16,5 @@ public interface StudentFavoriteCourseMapper {
     int deleteByStudentAndCourse(Long studentId, Integer courseId);
 
     int countFavoritesByCourseId(@Param("courseId") Integer courseId);
-
+    List<CourseDTO> selectFavoriteCoursesWithDetailsByStudentId(@Param("studentId") Long studentId);
 }
