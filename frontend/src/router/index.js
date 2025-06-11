@@ -20,6 +20,7 @@ import NotFound from "../views/NotFound.vue";
 import CoursesCenter from "../views/course/CoursesCenter.vue";
 import ticket from "../views/admin/ticket.vue";
 import ticketSt from "../views/student/ticketSt.vue";
+import filelib from "../views/admin/filelib.vue";
 
 
 const routes = [
@@ -73,6 +74,11 @@ const routes = [
         path:"qa",
         name:"ticket",
         component: ticket
+      },
+      {
+        path:"filelib",
+        name:"filelib",
+        component: filelib
       },
     ]
   },

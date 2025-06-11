@@ -66,7 +66,7 @@ onMounted(() => {
   setInterval(() => {
     currentIndex = (currentIndex + 1) % backgrounds.value.length;
     currentBackground.value = backgrounds.value[currentIndex];
-  }, 2000); // Change background every 5 seconds
+  }, 2000); // Change background every 2 seconds
 });
 </script>
 

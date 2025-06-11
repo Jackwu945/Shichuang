@@ -46,6 +46,23 @@ package com.cherrysigma.practise.controller;
                 }
             }
 
+        @GetMapping("/is-teacher/{courseId}")
+        public ResponseEntity<ResultVO<Boolean>> isCurrentUserTeacherOfCourse(
+                @PathVariable Integer courseId,
+                @RequestHeader("Authorization") String token) {
+
+            // Extract user ID from token
+            Integer userId = getUserIdFromToken(token);
+            if (userId == null) {
+                return ResponseEntity.status(401).body(ResultVO.fail("未授权访问"));
+            }
+
+            // Check if this user is the teacher of the specified course
+            boolean isTeacher = courseService.isUserTeacherOfCourse(userId, courseId);
+
+            return ResponseEntity.ok(ResultVO.success(isTeacher));
+        }
+
             @GetMapping("/by-code")
             public ResponseEntity<ResultVO<CourseDTO>> getCourseByCourseCode(@RequestParam String courseCode) {
                 Optional<CourseDTO> course = courseService.getCourseByCourseCode(courseCode);

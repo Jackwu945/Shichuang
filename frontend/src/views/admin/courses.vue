@@ -10,6 +10,202 @@ const error = ref('');
 const showModal = ref(false);
 const books = ref([]);
 const selectedBook = ref(null);
+const showMaterialsModal = ref(false);
+const currentCourseId = ref(null);
+const currentCourseName = ref('');
+const courseMaterials = ref([]);
+const materialLoading = ref(false);
+const materialError = ref('');
+const materialFile = ref(null);
+const showDeleteModal = ref(false);
+const courseToDelete = ref(null);
+const newMaterial = ref({
+  title: '',
+  description: '',
+  isVisible: true,
+  sortOrder: 0
+});
+
+// Function to open materials modal
+const navigateToCourseMaterials = (courseId) => {
+  currentCourseId.value = courseId;
+  // Find the course to display its name
+  const course = courses.value.find(c => c.id === courseId);
+  if (course) {
+    currentCourseName.value = course.courseName;
+  }
+  showMaterialsModal.value = true;
+  fetchCourseMaterials(courseId);
+};
+
+// Function to close materials modal
+const closeMaterialsModal = () => {
+  showMaterialsModal.value = false;
+  courseMaterials.value = [];
+  materialFile.value = null;
+  newMaterial.value = {
+    title: '',
+    description: '',
+    isVisible: true,
+    sortOrder: 0
+  };
+  materialError.value = '';
+};
+
+// Fetch course materials
+const fetchCourseMaterials = async (courseId) => {
+  try {
+    materialLoading.value = true;
+    materialError.value = '';
+    const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
+    const response = await axios.get(`http://localhost:8080/api/course-materials/admin/list/${courseId}`, {
+      headers: {
+        'Authorization': token
+      }
+    });
+    courseMaterials.value = response.data.data;
+  } catch (err) {
+    console.error('Error fetching course materials:', err);
+    materialError.value = '获取课程资料失败';
+  } finally {
+    materialLoading.value = false;
+  }
+};
+
+// Handle material file selection
+const handleMaterialFileChange = (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  materialFile.value = file;
+};
+
+// Upload course material
+const uploadCourseMaterial = async () => {
+  if (!materialFile.value) {
+    materialError.value = '请选择文件';
+    return;
+  }
+
+  if (!newMaterial.value.title.trim()) {
+    materialError.value = '请输入标题';
+    return;
+  }
+
+  try {
+    materialError.value = '';
+
+    // Step 1: Upload the file and get the file path
+    const formData = new FormData();
+    formData.append('file', materialFile.value);
+
+    const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
+    const uploadResponse = await axios.post('http://localhost:8080/api/files/upload/file', formData, {
+      headers: {
+        'Authorization': token,
+        'Content-Type': 'multipart/form-data'
+      }
+    });
+
+    const filePath = uploadResponse.data.data || uploadResponse.data;
+
+    // Step 2: Add a new endpoint in your controller - since there's no create endpoint yet
+    // For now, you need to implement this endpoint in your CourseMaterialController
+    const materialData = new FormData();
+    materialData.append('courseId', currentCourseId.value);
+    materialData.append('title', newMaterial.value.title);
+    materialData.append('description', newMaterial.value.description || '');
+    materialData.append('filePath', filePath);
+    materialData.append('fileName', materialFile.value.name);
+    materialData.append('fileType', materialFile.value.type);
+    materialData.append('fileSize', materialFile.value.size);
+    materialData.append('isVisible', newMaterial.value.isVisible);
+    materialData.append('sortOrder', newMaterial.value.sortOrder || 0);
+
+    // This endpoint needs to be created in your CourseMaterialController
+    const materialResponse = await axios.post('http://localhost:8080/api/course-materials/upload',
+        materialData,
+        {
+          headers: {
+            'Authorization': token
+          }
+        }
+    );
+
+    // Refresh materials list
+    await fetchCourseMaterials(currentCourseId.value);
+
+    // Reset form
+    materialFile.value = null;
+    newMaterial.value = {
+      title: '',
+      description: '',
+      isVisible: true,
+      sortOrder: 0
+    };
+
+    // Close upload form
+    showUploadForm.value = false;
+
+  } catch (err) {
+    console.error('Error uploading course material:', err);
+    materialError.value = err.message || '上传课程资料失败';
+  }
+};
+
+// Toggle material visibility
+const toggleMaterialVisibility = async (material) => {
+  try {
+    materialError.value = '';
+    const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
+    await axios.put(`http://localhost:8080/api/course-materials/${material.id}`, {
+      title: material.title,
+      description: material.description,
+      isVisible: !material.isVisible,
+      sortOrder: material.sortOrder
+    }, {
+      headers: {
+        'Authorization': token,
+        'Content-Type': 'application/json'
+      }
+    });
+
+    // Refresh materials list
+    await fetchCourseMaterials(currentCourseId.value);
+  } catch (err) {
+    console.error('Error updating material visibility:', err);
+    materialError.value = '更新课程资料失败';
+  }
+};
+
+// Delete course material
+const deleteMaterial = async (materialId) => {
+  try {
+    materialError.value = '';
+    const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
+    await axios.delete(`http://localhost:8080/api/course-materials/${materialId}`, {
+      headers: {
+        'Authorization': token
+      }
+    });
+
+    // Refresh materials list
+    await fetchCourseMaterials(currentCourseId.value);
+  } catch (err) {
+    console.error('Error deleting course material:', err);
+    materialError.value = '删除课程资料失败';
+  }
+};
+
+// Download course material
+const downloadMaterial = (material) => {
+  window.open(`http://localhost:8080/api/course-materials/download/${material.id}`, '_blank');
+};
+
+// Toggle upload form visibility
+const showUploadForm = ref(false);
+const toggleUploadForm = () => {
+  showUploadForm.value = !showUploadForm.value;
+};
 
 // File upload related refs
 const courseImageFile = ref(null);
@@ -395,27 +591,36 @@ onMounted(() => {
             <div>{{ course.capacity || 0 }}/{{ course.maxStudents }}</div>
           </div>
 
-          <div class="flex justify-between mt-4 pt-4 border-t border-gray-100">
-            <button @click="navigateToCourseDetail(course.id)" class="text-blue-600 hover:text-blue-800">
-              查看详情
+          <div class="flex justify-end space-x-3">
+            <button @click.stop="navigateToCourseDetail(course.id)" class="text-blue-600 hover:text-blue-800 flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span>查看详情</span>
             </button>
-            <div class="space-x-2">
-              <button @click.stop="openEditModal(course)" class="text-gray-600 hover:text-gray-800">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                </svg>
-              </button>
-              <button @click.stop="openDeleteModal(course)" class="text-red-600 hover:text-red-800">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                </svg>
-              </button>
-            </div>
+            <button @click.stop="navigateToCourseMaterials(course.id)" class="text-green-600 hover:text-green-800 flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>资料</span>
+            </button>
+            <button @click.stop="openEditModal(course)" class="text-gray-600 hover:text-gray-800 flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+              <span>编辑</span>
+            </button>
+            <button @click.stop="openDeleteModal(course)" class="text-red-600 hover:text-red-800 flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              <span>删除</span>
+            </button>
           </div>
         </div>
       </div>
     </div>
-
     <!-- Add Course Modal -->
     <div v-if="showModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div class="bg-white rounded-lg shadow-lg w-full max-w-md mx-4">
@@ -630,6 +835,200 @@ onMounted(() => {
             </button>
           </div>
         </form>
+      </div>
+    </div>
+  </div>
+  <!-- Course Materials Modal -->
+  <div v-if="showMaterialsModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow-lg w-full max-w-4xl mx-4 max-h-[90vh] flex flex-col">
+      <div class="flex justify-between items-center border-b p-4">
+        <h3 class="text-lg font-medium">{{ currentCourseName }} - 课程资料管理</h3>
+        <button @click="closeMaterialsModal" class="text-gray-400 hover:text-gray-600">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-4 flex-grow overflow-auto">
+        <!-- Error message -->
+        <div v-if="materialError" class="mb-4 p-3 bg-red-100 text-red-700 rounded">
+          {{ materialError }}
+        </div>
+
+        <!-- Upload button -->
+        <div class="mb-4">
+          <button
+              @click="toggleUploadForm"
+              class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md flex items-center"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+            </svg>
+            上传新资料
+          </button>
+        </div>
+
+        <!-- Upload form -->
+        <div v-if="showUploadForm" class="mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+          <h4 class="font-medium mb-3">上传课程资料</h4>
+          <form @submit.prevent="uploadCourseMaterial">
+            <div class="grid grid-cols-1 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">标题 <span class="text-red-500">*</span></label>
+                <input
+                    type="text"
+                    v-model="newMaterial.title"
+                    class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                    required
+                >
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">描述</label>
+                <textarea
+                    v-model="newMaterial.description"
+                    rows="2"
+                    class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                ></textarea>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">文件 <span class="text-red-500">*</span></label>
+                <input
+                    type="file"
+                    @change="handleMaterialFileChange"
+                    class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+                    required
+                />
+              </div>
+
+              <div class="flex items-center">
+                <input
+                    type="checkbox"
+                    id="materialVisibility"
+                    v-model="newMaterial.isVisible"
+                    class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                />
+                <label for="materialVisibility" class="ml-2 block text-sm text-gray-700">对学生可见</label>
+              </div>
+
+              <div class="flex justify-end space-x-3">
+                <button
+                    type="button"
+                    @click="toggleUploadForm"
+                    class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50"
+                >
+                  取消
+                </button>
+                <button
+                    type="submit"
+                    class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
+                >
+                  上传
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Loading state -->
+        <div v-if="materialLoading" class="text-center py-8">
+          <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+          <p class="mt-2 text-gray-500">加载中...</p>
+        </div>
+
+        <!-- Empty state -->
+        <div v-else-if="!materialLoading && courseMaterials.length === 0" class="text-center py-8 bg-gray-50 rounded">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+          </svg>
+          <p class="text-gray-500">此课程还没有上传资料</p>
+        </div>
+
+        <!-- Materials table -->
+        <div v-else class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+            <tr>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                文件名
+              </th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                描述
+              </th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                上传日期
+              </th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                状态
+              </th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                下载次数
+              </th>
+              <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                操作
+              </th>
+            </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+            <tr v-for="material in courseMaterials" :key="material.id">
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="flex items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
+                  <div class="text-sm font-medium text-gray-900">
+                    {{ material.title }}
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="text-sm text-gray-500">
+                  {{ material.description || '无描述' }}
+                </div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="text-sm text-gray-500">
+                  {{ new Date(material.uploadTime).toLocaleString() }}
+                </div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <span :class="[
+                  'px-2 inline-flex text-xs leading-5 font-semibold rounded-full',
+                  material.isVisible ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
+                ]">
+                  {{ material.isVisible ? '可见' : '隐藏' }}
+                </span>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                {{ material.downloadCount || 0 }}
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                <div class="flex justify-end space-x-2">
+                  <button @click="downloadMaterial(material)" class="text-blue-600 hover:text-blue-900">
+                    下载
+                  </button>
+                  <button @click="toggleMaterialVisibility(material)" class="text-gray-600 hover:text-gray-900">
+                    {{ material.isVisible ? '隐藏' : '显示' }}
+                  </button>
+                  <button @click="deleteMaterial(material.id)" class="text-red-600 hover:text-red-900">
+                    删除
+                  </button>
+                </div>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-gray-50 p-4 border-t">
+        <div class="flex justify-end">
+          <button @click="closeMaterialsModal" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300">
+            关闭
+          </button>
+        </div>
       </div>
     </div>
   </div>
