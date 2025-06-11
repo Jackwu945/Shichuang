@@ -90,7 +90,7 @@ const navigation = [
   //     { name: 'Resources', href: '/learning/resources', current: false },
   //   ],
   // },
-  { name: '实训课本管理', href: '/calendar', icon: BookOpenIcon, current: false },
+  { name: '实训课本管理', href: '/admin/books', icon: BookOpenIcon, current: false },
   { name: '文件库管理', href: '/documents', icon: DocumentDuplicateIcon, current: false },
   { name: '修改密码', href: '/reports', icon: ShieldCheckIcon, current: false },
 ]

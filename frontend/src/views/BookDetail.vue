@@ -11,9 +11,10 @@
     const fetchBooks = async () => {
       try {
         loading.value = true;
-        const response = await axios.get('http://localhost:8080/api/books/all');
+        const response = await axios.get('http://localhost:8080/api/books');
         if (response.data.success) {
-          books.value = response.data.data;
+          // 修改这里，从response.data.data.list获取书籍列表
+          books.value = response.data.data.list;
         } else {
           error.value = response.data.message || '获取图书失败';
         }

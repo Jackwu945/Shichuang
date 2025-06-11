@@ -28,20 +28,12 @@ public interface BookMapper {
      */
     Book selectById(Integer id);
 
-    /**
-     * 获取所有图书
-     */
-    List<Book> selectAll();
 
-    /**
-     * 根据分类查询图书
-     */
-    List<Book> selectByCategory(Integer categoryId);
 
-    /**
-     * 根据书名或作者搜索图书
-     */
-    List<Book> search(@Param("keyword") String keyword);
+    
+    List<Book> queryByConditions(@Param("title") String title, 
+                           @Param("author") String author, 
+                           @Param("categoryId") Integer categoryId);
 
     /**
      * 根据ISBN查询数量（用于检查唯一性）

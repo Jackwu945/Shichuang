@@ -9,11 +9,23 @@
 
     <update id="update" parameterType="com.cherrysigma.practise.entity.Book">
         UPDATE books
-        SET title = #{title},
-            author = #{author},
-            isbn = #{isbn},
-            publisher = #{publisher},
-            category_id = #{categoryId}
+        <set>
+            <if test="title != null">
+                title = #{title},
+            </if>
+            <if test="author != null">
+                author = #{author},
+            </if>
+            <if test="publisher != null">
+                publisher = #{publisher},
+            </if>
+            <if test="isbn != null">
+                isbn = #{isbn},
+            </if>
+            <if test="categoryId != null">
+                category_id = #{categoryId},
+            </if>
+        </set>
         WHERE id = #{id}
     </update>
 
@@ -34,44 +46,22 @@
         WHERE id = #{id}
     </select>
 
-    <select id="selectAll" resultType="com.cherrysigma.practise.entity.Book">
-        SELECT
-            id,
-            title,
-            author,
-            isbn,
-            publisher,
-            category_id as categoryId,
-            created_at as createdAt
-        FROM books
+
+    <select id="queryByConditions" resultType="com.cherrysigma.practise.entity.Book">
+        SELECT * FROM books
+        <where>
+            <if test="title != null and title != ''">
+                AND title LIKE CONCAT('%', #{title}, '%')
+            </if>
+            <if test="author != null and author != ''">
+                AND author LIKE CONCAT('%', #{author}, '%')
+            </if>
+            <if test="categoryId != null">
+                AND category_id = #{categoryId}
+            </if>
+        </where>
     </select>
 
-    <select id="selectByCategory" parameterType="java.lang.Integer" resultType="com.cherrysigma.practise.entity.Book">
-        SELECT
-            id,
-            title,
-            author,
-            isbn,
-            publisher,
-            category_id as categoryId,
-            created_at as createdAt
-        FROM books
-        WHERE category_id = #{categoryId}
-    </select>
-
-    <select id="search" parameterType="java.lang.String" resultType="com.cherrysigma.practise.entity.Book">
-        SELECT
-            id,
-            title,
-            author,
-            isbn,
-            publisher,
-            category_id as categoryId,
-            created_at as createdAt
-        FROM books
-        WHERE title LIKE CONCAT('%', #{keyword}, '%')
-           OR author LIKE CONCAT('%', #{keyword}, '%')
-    </select>
 
     <select id="countByIsbn" parameterType="java.lang.String" resultType="java.lang.Integer">
         SELECT COUNT(*) FROM books WHERE isbn = #{isbn}
