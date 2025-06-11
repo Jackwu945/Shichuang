@@ -7,7 +7,6 @@ const router = useRouter();
 const courses = ref([]);
 const searchQuery = ref('');
 const loading = ref(true);
-
 const fetchCourses = async () => {
   loading.value = true;
   try {
@@ -83,7 +82,8 @@ onMounted(() => {
             <span class="course-students">
               学生数: {{ course.currentStudents || 0 }}/{{ course.maxStudents || 0 }}
             </span>
-            <button class="view-button">查看详情</button>
+            <!-- Replace your current view-button with this one -->
+            <button @click="viewCourseDetails(course.id)" class="view-button">查看详情</button>
           </div>
         </div>
       </div>

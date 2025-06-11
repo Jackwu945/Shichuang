@@ -17,6 +17,11 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
+import bg1 from '../assets/images/bg1.jpg';
+import bg2 from '../assets/images/bg2.jpg';
+import bg3 from '../assets/images/bg3.jpg';
+import bg4 from '../assets/images/bg4.jpg';
+
 
 const router = useRouter();
 
@@ -34,12 +39,7 @@ const navprompt = ref([
   { title: '联系我们', description: 'Get in touch with us.', route: '/contact' },
 ]);
 
-const backgrounds = ref([
-  '/images/bg1.jpg',
-  '/images/bg2.jpg',
-  '/images/bg3.jpg',
-  '/images/bg4.jpg',
-]);
+const backgrounds = ref([bg1, bg2, bg3, bg4]);
 
 const currentBackground = ref(backgrounds.value[0]);
 
@@ -66,7 +66,7 @@ onMounted(() => {
   setInterval(() => {
     currentIndex = (currentIndex + 1) % backgrounds.value.length;
     currentBackground.value = backgrounds.value[currentIndex];
-  }, 5000); // Change background every 5 seconds
+  }, 2000); // Change background every 5 seconds
 });
 </script>
 
