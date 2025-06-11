@@ -173,4 +173,30 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
         userService.verifyIdentity(userId, identityCard, name);
         return ResponseEntity.ok(ResultVO.success("身份验证成功"));
     }
+    @GetMapping("/info")
+    public ResponseEntity<ResultVO<User>> getUserInfo(@RequestHeader("Authorization") String token) {
+        // Remove "Bearer " prefix if present
+        if (token.startsWith("Bearer ")) {
+            token = token.substring(7);
+        }
+
+        // Extract user ID from token
+        Integer userId;
+        try {
+            userId = JwtUtil.validateToken(token).getUserId();
+        } catch (Exception e) {
+            return ResponseEntity.ok(ResultVO.fail("无效的Token"));
+        }
+
+        User user = userService.getUserById(userId);
+
+        if (user != null) {
+            // Don't return sensitive information
+            user.setPassword(null);
+            user.setSalt(null);
+            return ResponseEntity.ok(ResultVO.success(user));
+        } else {
+            return ResponseEntity.ok(ResultVO.fail("用户不存在"));
+        }
+    }
 }

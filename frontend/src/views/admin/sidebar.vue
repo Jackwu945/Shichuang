@@ -67,7 +67,7 @@ const navigation = [
     current: false,
     children: [
       { name: '我的课程', href: '/admin/center/courses', current: false },
-      { name: '学生提问', href: '/admin/courses/qa', current: false },
+      { name: '学生提问', href: '/admin/center/qa', current: false },
     ],
   },
   {
@@ -91,7 +91,7 @@ const navigation = [
   //   ],
   // },
   { name: '实训课本管理', href: '/admin/books', icon: BookOpenIcon, current: false },
-  { name: '文件库管理', href: '/documents', icon: DocumentDuplicateIcon, current: false },
-  { name: '修改密码', href: '/reports', icon: ShieldCheckIcon, current: false },
+  { name: '文件库管理', href: '/admin/center/filelib', icon: DocumentDuplicateIcon, current: false },
+  { name: '修改密码', href: '/admin/center/pwd', icon: ShieldCheckIcon, current: false },
 ]
 </script>

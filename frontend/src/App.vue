@@ -9,19 +9,23 @@
         <div class="hidden md:flex space-x-6">
           <router-link to="/"
             class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">首页</router-link>
-          <router-link to="/announcements"
-            class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">公告</router-link>
+          <router-link to="/course"
+            class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">课程中心</router-link>
           <router-link to="/books"
             class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">图书库</router-link>
+          <!-- Welcome message for logged in users -->
+          <div v-if="isLoggedIn && userName" class="px-3 py-2 text-blue-600 font-medium">
+            {{ getTimeBasedGreeting() }}！{{ userName }}
+          </div>
 
           <template v-if="!isLoggedIn">
             <router-link to="/login"
-              class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">登录</router-link>
+                         class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">登录</router-link>
           </template>
 
           <template v-else-if="userRole === 'admin'">
-            <router-link to="/admin/announcements"
-              class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">公告管理</router-link>
+            <router-link to="/admin/center/courses"
+              class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">课程管理</router-link>
             <router-link to="/admin/books"
               class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">图书管理</router-link>
             <router-link to="/admin/center"
@@ -54,6 +58,9 @@
 
       <!-- Mobile menu -->
       <div v-show="mobileMenuOpen" class="md:hidden mt-2 px-2 pt-2 pb-4 space-y-1">
+        <div v-if="isLoggedIn && userName" class="px-3 py-2 text-blue-600 font-medium">
+          {{ getTimeBasedGreeting() }}！{{ userName }}
+        </div>
         <router-link to="/"
           class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">首页</router-link>
         <router-link to="/announcements"
@@ -99,6 +106,19 @@ import router from "./router/index.js";
 const mobileMenuOpen = ref(false);
 const isLoggedIn = ref(false);
 const userRole = ref(null);
+const userName = ref('');
+
+// Get time-based greeting
+const getTimeBasedGreeting = () => {
+  const hour = new Date().getHours();
+  if (hour < 12) {
+    return "早上好";
+  } else if (hour < 18) {
+    return "中午好";
+  } else {
+    return "晚上好";
+  }
+};
 
 const checkLoginStatus = async () => {
   try {
@@ -109,16 +129,24 @@ const checkLoginStatus = async () => {
       return;
     }
 
-    // 获取用户角色
-    const res = await axios.get('http://localhost:8080/api/users/role', {
+    // Get user role
+    const roleRes = await axios.get('http://localhost:8080/api/users/role', {
       headers: {
         Authorization: `${token}`
       }
     });
 
-    if (res.data.success) {
+    // Get user info including name
+    const userInfoRes = await axios.get('http://localhost:8080/api/users/info', {
+      headers: {
+        Authorization: `${token}`
+      }
+    });
+
+    if (roleRes.data.success && userInfoRes.data.success) {
       isLoggedIn.value = true;
-      userRole.value = res.data.data;
+      userRole.value = roleRes.data.data;
+      userName.value = userInfoRes.data.data.name || userInfoRes.data.data.username || '';
     } else {
       isLoggedIn.value = false;
     }

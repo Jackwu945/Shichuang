@@ -205,6 +205,23 @@ public class CourseService {
     }
 
     /**
+     * Check if a user is the teacher of a specific course
+     *
+     * @param userId The ID of the user to check
+     * @param courseId The ID of the course
+     * @return true if the user is the teacher of the course, false otherwise
+     */
+    public boolean isUserTeacherOfCourse(Integer userId, Integer courseId) {
+        Optional<CourseDTO> course = getCourseById(courseId);
+
+        if (!(course.isEmpty())) {
+            return course.get().getTeacherId().equals(userId);
+        }
+
+        return false;
+    }
+
+    /**
      * 将Course实体转换为CourseDTO
      */
     private CourseDTO convertToDTO(Course course) {

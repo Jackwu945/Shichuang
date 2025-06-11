@@ -18,6 +18,9 @@ import CourseDetail from "../views/course/CourseDetail.vue";
 import myCoursesSt from "../views/student/courses.vue";
 import NotFound from "../views/NotFound.vue";
 import CoursesCenter from "../views/course/CoursesCenter.vue";
+import ticket from "../views/admin/ticket.vue";
+import ticketSt from "../views/student/ticketSt.vue";
+import filelib from "../views/admin/filelib.vue";
 
 
 const routes = [
@@ -72,7 +75,17 @@ const routes = [
         path: 'courses',
         name: 'teacher_courses',
         component: Courses_teacher
-      }
+      },
+      {
+        path:"qa",
+        name:"ticket",
+        component: ticket
+      },
+      {
+        path:"filelib",
+        name:"filelib",
+        component: filelib
+      },
     ]
   },
   {
@@ -110,6 +123,11 @@ const routes = [
         path: 'courses',
         name: 'StudentCourses',
         component: myCoursesSt
+      },
+      {
+        path:"qa",
+        name:"ticketst",
+        component: ticketSt
       },
     ]
   },

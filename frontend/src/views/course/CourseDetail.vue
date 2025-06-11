@@ -90,7 +90,7 @@
 
       <!-- Tabs Section -->
       <div class="bg-white shadow rounded-lg p-6">
-        <h2 class="text-xl font-bold text-gray-800 mb-4">课程描述</h2>
+        <h2 class="text-xl font-bold text-gray-800 mb-4">课程内容</h2>
         <div>
           <ul class="flex border-b mb-4">
             <li
@@ -103,15 +103,180 @@
               {{ tab.name }}
             </li>
           </ul>
-          <div v-if="activeTab === '课程大纲'">
-            <h3 class="text-lg font-semibold text-gray-800 mb-2">课程大纲</h3>
-            <ul class="list-disc pl-6">
-              <li v-for="(item, index) in course.outline" :key="index" class="text-gray-700">
-                {{ item }}
-              </li>
-            </ul>
+          <div v-if="activeTab === 'materials'" class="course-materials">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">课程资料</h3>
+
+            <!-- Not logged in -->
+            <div v-if="!isLoggedIn" class="py-8 text-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <p class="text-gray-600 mb-3">请登录后查看课程资料</p>
+              <router-link to="/login" class="inline-block bg-blue-500 hover:bg-blue-600 text-white font-semibold px-4 py-2 rounded">
+                登录
+              </router-link>
+            </div>
+
+            <!-- Student not enrolled -->
+            <div v-else-if="userRole === 'student' && !isEnrolled" class="py-8 text-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              <p class="text-gray-600 mb-3">选课后才能查看课程资料</p>
+              <button
+                  @click="enrollCourse"
+                  class="inline-block bg-green-500 hover:bg-green-600 text-white font-semibold px-4 py-2 rounded"
+              >
+                立即选课
+              </button>
+            </div>
+
+            <!-- Loading materials -->
+            <div v-else-if="materialsLoading" class="text-center py-8">
+              <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+              <p class="mt-2 text-gray-500">加载中...</p>
+            </div>
+
+            <!-- No materials -->
+            <div v-else-if="!materialsLoading && materials.length === 0" class="text-center py-8 bg-gray-50 rounded">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+              </svg>
+              <p class="text-gray-500">此课程还没有上传资料</p>
+
+              <!-- Add option for teachers to upload materials -->
+              <button
+                  v-if="userRole === 'teacher' && isTeacherOfCourse"
+                  @click="showUploadMaterialModal = true"
+                  class="mt-3 inline-block bg-blue-500 hover:bg-blue-600 text-white font-semibold px-4 py-2 rounded flex items-center mx-auto"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                上传资料
+              </button>
+            </div>
+
+            <!-- Materials list -->
+            <div v-else class="overflow-x-auto">
+              <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                <tr>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    文件名
+                  </th>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    描述
+                  </th>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    上传日期
+                  </th>
+                  <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    操作
+                  </th>
+                </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                <tr v-for="material in materials" :key="material.id">
+                  <td class="px-6 py-4">
+                    <div class="flex items-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                      </svg>
+                      <div class="text-sm font-medium text-gray-900">{{ material.title }}</div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">
+                    <div class="text-sm text-gray-500">{{ material.description || '无描述' }}</div>
+                  </td>
+                  <td class="px-6 py-4">
+                    <div class="text-sm text-gray-500">{{ new Date(material.uploadTime).toLocaleString() }}</div>
+                  </td>
+                  <td class="px-6 py-4 text-right text-sm font-medium">
+                    <button @click="downloadMaterial(material)" class="text-blue-600 hover:text-blue-900 mr-3">
+                      下载
+                    </button>
+                    <!-- Teacher/Admin actions -->
+                    <template v-if="userRole === 'teacher' && isTeacherOfCourse || userRole === 'admin'">
+                      <button @click="deleteMaterial(material.id)" class="text-red-600 hover:text-red-900">
+                        删除
+                      </button>
+                    </template>
+                  </td>
+                </tr>
+                </tbody>
+              </table>
+
+              <!-- Upload button for teachers -->
+              <div v-if="userRole === 'teacher' && isTeacherOfCourse || userRole === 'admin'" class="mt-4 flex justify-end">
+                <button
+                    @click="showUploadMaterialModal = true"
+                    class="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-4 py-2 rounded flex items-center"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                  </svg>
+                  上传资料
+                </button>
+              </div>
+            </div>
           </div>
+
+          <div v-if="activeTab === 'outline'">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">课程大纲</h3>
+            <div v-if="course.outline && course.outline.length > 0">
+              <ul class="list-disc pl-6">
+                <li v-for="(item, index) in course.outline" :key="index" class="text-gray-700 mb-2">
+                  {{ item }}
+                </li>
+              </ul>
+            </div>
+            <div v-else class="text-center py-8 bg-gray-50 rounded">
+              <p class="text-gray-500">暂无课程大纲</p>
+            </div>
+          </div>
+
           <!-- Add more tabs as needed -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Upload Material Modal -->
+  <div v-if="showUploadMaterialModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow-lg w-full max-w-md mx-4">
+      <div class="p-6">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">上传课程资料</h3>
+
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700 mb-1">选择文件</label>
+          <input type="file" @change="handleFileChange" class="w-full border border-gray-300 rounded p-2" />
+        </div>
+
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700 mb-1">标题</label>
+          <input v-model="newMaterial.title" type="text" class="w-full border border-gray-300 rounded p-2" />
+        </div>
+
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700 mb-1">描述</label>
+          <textarea v-model="newMaterial.description" class="w-full border border-gray-300 rounded p-2" rows="3"></textarea>
+        </div>
+
+        <div v-if="materialError" class="mb-4 text-red-500">{{ materialError }}</div>
+
+        <div class="flex justify-end gap-3">
+          <button
+              @click="closeUploadModal"
+              class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50"
+          >
+            取消
+          </button>
+          <button
+              @click="uploadCourseMaterial"
+              class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+          >
+            上传
+          </button>
         </div>
       </div>
     </div>
@@ -119,17 +284,26 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed, watch} from 'vue';
 import { useRoute } from 'vue-router';
 import axios from 'axios';
 import router from "../../router/index.js";
 
-
+// At the top of your script setup, add this line to properly import and define route
 const route = useRoute();
-const userRole = ref(null);
+
+// Add these missing reactive references
 const isLoggedIn = ref(false);
+const userRole = ref(null);
 const isEnrolled = ref(false);
 const isFavorite = ref(false);
+const materials = ref([]);
+const materialsLoading = ref(false);
+const showUploadMaterialModal = ref(false);
+const materialFile = ref(null);
+const newMaterial = ref({ title: '', description: '' });
+const materialError = ref('');
+const isTeacherOfCourse = ref(false);
 
 const course = ref({
   imageUrl: '',
@@ -142,13 +316,227 @@ const course = ref({
   outline: [],
 });
 
+// File input handler
+const handleFileChange = (event) => {
+  materialFile.value = event.target.files[0];
+
+  // Auto-fill title with filename if empty
+  if (!newMaterial.value.title) {
+    // Remove extension from filename
+    const fileName = materialFile.value.name.split('.').slice(0, -1).join('.');
+    newMaterial.value.title = fileName;
+  }
+};
+
+// Upload material function
+const uploadCourseMaterial = async () => {
+  if (!materialFile.value) {
+    materialError.value = '请选择文件';
+    return;
+  }
+
+  if (!newMaterial.value.title.trim()) {
+    materialError.value = '请输入标题';
+    return;
+  }
+
+  materialError.value = '';
+
+  try {
+    // Step 1: Upload the file to get a file path
+    const formData = new FormData();
+    formData.append('file', materialFile.value);
+
+    const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
+    const uploadResponse = await axios.post('http://localhost:8080/api/files/upload', formData, {
+      headers: {
+        'Authorization': token,
+        'Content-Type': 'multipart/form-data'
+      }
+    });
+
+    if (!uploadResponse.data || !uploadResponse.data.success) {
+      throw new Error('文件上传失败');
+    }
+
+    const filePath = uploadResponse.data.data || uploadResponse.data;
+
+    // Step 2: Create material record with the file path
+    const materialData = new FormData();
+    materialData.append('courseId', course.value.id);
+    materialData.append('title', newMaterial.value.title);
+    materialData.append('description', newMaterial.value.description || '');
+    materialData.append('filePath', filePath);
+    materialData.append('fileName', materialFile.value.name);
+    materialData.append('fileType', materialFile.value.type);
+    materialData.append('fileSize', materialFile.value.size);
+
+    const materialResponse = await axios.post('http://localhost:8080/api/course-materials/upload',
+        materialData,
+        {
+          headers: {
+            'Authorization': token
+          }
+        }
+    );
+
+    if (!materialResponse.data || !materialResponse.data.success) {
+      throw new Error(materialResponse.data.message || '创建课程资料失败');
+    }
+
+    // Refresh materials list
+    await fetchCourseMaterials();
+
+    // Reset form and close modal
+    materialFile.value = null;
+    newMaterial.value = { title: '', description: '' };
+    showUploadMaterialModal.value = false;
+
+    alert('上传成功！');
+
+  } catch (err) {
+    console.error('Error uploading course material:', err);
+    materialError.value = err.message || '上传课程资料失败';
+  }
+};
+
+// Close upload modal
+const closeUploadModal = () => {
+  showUploadMaterialModal.value = false;
+  materialFile.value = null;
+  newMaterial.value = { title: '', description: '' };
+  materialError.value = '';
+};
+
+// Check if current user is the teacher of this course
+const checkIfTeacherOfCourse = async () => {
+  try {
+    const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
+    if (!token) {
+      isTeacherOfCourse.value = false;
+      return;
+    }
+
+    // Get user role from the role endpoint
+    const response = await axios.get("http://localhost:8080/api/users/role", {
+      headers: { Authorization: token }
+    });
+
+    if (response.data.success) {
+      const userRole = response.data.data;
+
+      // Check if user is a teacher
+      if (userRole === 'admin') {
+        // For teachers, we need to verify they're teaching this specific course
+        const courseTeacherResponse = await axios.get(`http://localhost:8080/api/courses/is-teacher/${course.value.id}`, {
+          headers: { Authorization: token }
+        });
+
+        isTeacherOfCourse.value = courseTeacherResponse.data.data === true;
+      } else {
+        isTeacherOfCourse.value = false;
+      }
+    } else {
+      isTeacherOfCourse.value = false;
+    }
+  } catch (err) {
+    console.error('Error checking teacher status:', err);
+    isTeacherOfCourse.value = false;
+  }
+};
+
+// Fetch course materials
+const fetchCourseMaterials = async () => {
+  if (!course.value.id || (!isEnrolled.value && userRole.value === 'student') || !isLoggedIn.value) {
+    return;
+  }
+
+  materialsLoading.value = true;
+  try {
+    const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
+    const response = await axios.get(`http://localhost:8080/api/course-materials/list/${course.value.id}`, {
+      headers: { Authorization: token }
+    });
+
+    if (response.data.success) {
+      materials.value = response.data.data;
+    }
+  } catch (err) {
+    console.error('Error fetching course materials:', err);
+  } finally {
+    materialsLoading.value = false;
+  }
+};
+
+// Download material
+const downloadMaterial = async (material) => {
+  try {
+    const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
+
+    // Request to download and increment count
+    await axios.post(`http://localhost:8080/api/course-materials/download/${material.id}`, {}, {
+      headers: { Authorization: token }
+    });
+
+    // Trigger file download
+    window.open(`http://localhost:8080/uploads/${material.filePath}`, '_blank');
+  } catch (err) {
+    console.error('Error downloading material:', err);
+    alert('下载失败: ' + (err.response?.data?.message || err.message));
+  }
+};
+
+// Delete material (for teachers)
+const deleteMaterial = async (materialId) => {
+  if (!confirm('确定要删除这个资料吗？')) return;
+
+  try {
+    const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
+    await axios.delete(`http://localhost:8080/api/course-materials/${materialId}`, {
+      headers: { Authorization: token }
+    });
+
+    // Refresh materials list
+    await fetchCourseMaterials();
+    alert('删除成功');
+  } catch (err) {
+    console.error('Error deleting material:', err);
+    alert('删除失败: ' + (err.response?.data?.message || err.message));
+  }
+};
+
+// Extend the onMounted function to include these new functions
+onMounted(() => {
+  fetchCourse();
+  checkAuthStatus();
+
+  // After fetching course and checking auth status
+  const loadData = async () => {
+    if (course.value.id) {
+      await checkIfTeacherOfCourse();
+      await fetchCourseMaterials();
+    }
+  };
+
+  // Watch for changes in isLoggedIn and isEnrolled
+  watch([() => isLoggedIn.value, () => isEnrolled.value, () => course.value.id],
+      ([newIsLoggedIn, newIsEnrolled, newCourseId]) => {
+        if (newCourseId && (newIsLoggedIn && (newIsEnrolled || userRole.value !== 'student'))) {
+          fetchCourseMaterials();
+        }
+      }
+  );
+
+  setTimeout(loadData, 500); // Add a small delay to ensure course.value is populated
+});
+
 const tabs = ref([
+  { id: 'materials', name: '课程资料' },
   { id: 'outline', name: '课程大纲' },
-  { id: 'files', name: '课程资料' },
   // Add more tabs as needed
 ]);
 
-const activeTab = ref('outline');
+const activeTab = ref('materials');
 const loading = ref(true);
 const error = ref(null);
 

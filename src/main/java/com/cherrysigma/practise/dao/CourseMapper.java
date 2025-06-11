@@ -42,6 +42,9 @@ public interface CourseMapper {
     // 检查课程编号是否已存在
     int countByCourseCode(String courseCode);
 
+    List<Integer> findCourseIdsByTeacherId(Integer teacherId);
+    String findNameById(Integer courseId);
+
     // 更新课程状态
     int updateStatus(@Param("id") Integer id, @Param("isActive") Boolean isActive);
 }
