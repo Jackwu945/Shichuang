@@ -3,6 +3,7 @@ package com.cherrysigma.practise.dao;
 import com.cherrysigma.practise.entity.Ticket;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
@@ -25,4 +26,13 @@ public interface TicketMapper {
 
     // In TicketMapper
     List<Ticket> getTicketsByCourseIds(List<Integer> courseIds);
+
+    @Select("""
+    SELECT t.*, u.username AS studentName, c.course_name AS courseName
+    FROM tickets t
+    JOIN users u ON t.student_id = u.id
+    JOIN course c ON t.course_id = c.id
+    WHERE c.teacher_id = #{teacherId}
+""")
+    List<Ticket> getTicketsWithDetailsByTeacherId(@Param("teacherId") Integer teacherId);
 }

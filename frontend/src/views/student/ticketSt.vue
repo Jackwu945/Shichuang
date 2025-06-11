@@ -53,6 +53,29 @@ const formatDate = (dateString) => {
   });
 };
 
+const fetchReplies = async (ticketId) => {
+  try {
+    const userInfo = getUserInfo();
+
+    if (!userInfo.token) {
+      return;
+    }
+
+    const response = await axios.get(`http://localhost:8080/api/tickets/${ticketId}/replies`, {
+      headers: { 'Authorization': userInfo.token }
+    });
+
+    if (response.data.success === true) {
+      return response.data.data; // Return replies
+    } else {
+      return [];
+    }
+  } catch (error) {
+    alert('获取回复失败: ' + error.message);
+    return [];
+  }
+};
+
 // Fetch student's tickets and courses
 onMounted(async () => {
   await Promise.all([fetchTickets(), fetchCourses()]);
@@ -74,10 +97,18 @@ const fetchTickets = async () => {
     });
 
     if (response.data.success === true) {
-      tickets.value = response.data.data;
+      const ticketsWithReplies = await Promise.all(
+          response.data.data.map(async (ticket) => {
+            const replies = await fetchReplies(ticket.id);
+            return { ...ticket, replies };
+          })
+      );
+      tickets.value = ticketsWithReplies;
     } else {
+      alert('获取问题记录失败: ' + response.data.message);
     }
   } catch (error) {
+    alert('获取问题记录失败: ' + error.message);
   } finally {
     loading.value = false;
   }
@@ -289,7 +320,7 @@ const submitTicket = async () => {
       </div>
     </div>
 
-    <div v-else class="bg-white shadow overflow-hidden sm:rounded-md">
+    <div v-if="tickets.length > 0" class="bg-white shadow overflow-hidden sm:rounded-md">
       <ul role="list" class="divide-y divide-gray-200">
         <li v-for="ticket in tickets" :key="ticket.id" class="px-4 py-4 sm:px-6 hover:bg-gray-50">
           <div class="flex items-center justify-between">
@@ -302,14 +333,14 @@ const submitTicket = async () => {
               <div class="ml-4">
                 <h4 class="text-lg font-medium text-gray-900">{{ ticket.title }}</h4>
                 <div class="mt-1 flex items-center">
-                  <span
+                <span
                     :class="[
-                      'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium',
-                      statusMap[ticket.status]?.class || 'bg-gray-100 text-gray-800'
-                    ]"
-                  >
-                    {{ statusMap[ticket.status]?.text || '状态未知' }}
-                  </span>
+                    'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium',
+                    statusMap[ticket.status]?.class || 'bg-gray-100 text-gray-800'
+                  ]"
+                >
+                  {{ statusMap[ticket.status]?.text || '状态未知' }}
+                </span>
                   <span class="ml-2 text-sm text-gray-500">课程: {{ ticket.courseName || '未知课程' }}</span>
                 </div>
               </div>
@@ -325,6 +356,20 @@ const submitTicket = async () => {
           </div>
           <div class="mt-4">
             <p class="text-sm text-gray-600 line-clamp-2">{{ ticket.content }}</p>
+          </div>
+
+          <!-- Replies Section -->
+          <div v-if="ticket.replies && ticket.replies.length > 0" class="mt-4 border-t border-gray-200 pt-4">
+            <h5 class="text-sm font-medium text-gray-900">教师回复:</h5>
+            <ul class="mt-2 space-y-2">
+              <li v-for="reply in ticket.replies" :key="reply.id" class="text-sm text-gray-600">
+                <div class="flex items-center">
+                  <span class="font-medium text-gray-800">{{ reply.teacherName || '未知教师' }}:</span>
+                  <span class="ml-2">{{ reply.content }}</span>
+                </div>
+                <div class="text-xs text-gray-500">{{ formatDate(reply.createTime) }}</div>
+              </li>
+            </ul>
           </div>
         </li>
       </ul>

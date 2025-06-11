@@ -9,6 +9,25 @@ public class TicketReply {
     private Integer userId;
     private String content;
     private Date createTime;
+    private Integer status; // Added missing status field
+
+    // Add getters and setters for status
+    public Integer getStatus() {
+        return status;
+    }
+
+    public void setStatus(Integer status) {
+        this.status = status;
+    }
+
+    public Date getUpdateTime() {
+        return updateTime;
+    }
+    public void setUpdateTime(Date updateTime) {
+        this.updateTime = updateTime;
+    }
+
+    private Date updateTime;
 
     // Getters and setters
     public Integer getId() {

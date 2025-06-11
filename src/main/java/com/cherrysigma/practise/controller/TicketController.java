@@ -57,13 +57,30 @@ public class TicketController {
         String role = JwtUtil.getRoleFromToken(token);
 
         // Verify the user is a teacher/staff
-        if (!"TEACHER".equals(role) && !"ADMIN".equals(role)) {
+        if (!"admin".equals(role)) {
             return ResponseEntity.ok(ResultVO.fail("无权限访问"));
         }
 
         // Get all tickets assigned to courses taught by this teacher
         List<TicketDTO> tickets = ticketService.getTicketsByTeacherId(userId);
         return ResponseEntity.ok(ResultVO.success(tickets));
+    }
+
+    @GetMapping("/{id}/replies")
+    public ResponseEntity<ResultVO<List<Map<String, Object>>>> getTicketReplies(
+            @PathVariable Integer id,
+            @RequestHeader("Authorization") String token) {
+        // Extract user ID from token
+        Integer userId = JwtUtil.getUserIdFromToken(token);
+
+        // Fetch replies for the ticket
+        List<Map<String, Object>> replies = ticketService.getRepliesByTicketId(id, userId);
+
+        if (replies != null && !replies.isEmpty()) {
+            return ResponseEntity.ok(ResultVO.success(replies));
+        } else {
+            return ResponseEntity.ok(ResultVO.fail("未找到相关回复或工单不存在"));
+        }
     }
 
     @PostMapping("/{id}/reply")
@@ -76,7 +93,7 @@ public class TicketController {
         String role = JwtUtil.getRoleFromToken(token);
 
         // Verify the user is a teacher/staff
-        if (!"TEACHER".equals(role) && !"ADMIN".equals(role)) {
+        if (!"admin".equals(role)) {
             return ResponseEntity.ok(ResultVO.fail("无权限回复"));
         }
 

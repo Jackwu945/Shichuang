@@ -58,4 +58,10 @@
     <update id="updateIdentityVerified">
         UPDATE users SET identity_verified = #{verified} WHERE id = #{userId}
     </update>
+
+    <select id="selectNameById" resultType="String" parameterType="Integer">
+        SELECT username
+        FROM users
+        WHERE id = #{userId}
+    </select>
 </mapper>

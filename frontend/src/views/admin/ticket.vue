@@ -126,7 +126,7 @@ const submitReply = async () => {
       return;
     }
 
-    await axios.post(`http://localhost:8080/api/tickets/${selectedTicket.value.id}/reply`, {
+    const response = await axios.post(`http://localhost:8080/api/tickets/${selectedTicket.value.id}/reply`, {
       content: replyContent.value,
       status: 1 // Set status to replied
     }, {
@@ -135,14 +135,19 @@ const submitReply = async () => {
       }
     });
     // Update ticket in the list
-    const index = tickets.value.findIndex(t => t.id === selectedTicket.value.id);
-    if (index !== -1) {
-      tickets.value[index].status = 1;
-      tickets.value[index].updateTime = new Date().toISOString();
+    if (await response.data.success){
+      const index = tickets.value.findIndex(t => t.id === selectedTicket.value.id);
+      if (index !== -1) {
+        tickets.value[index].status = 1;
+        tickets.value[index].updateTime = new Date().toISOString();
+      }
+      closeModal();
+      // Refresh tickets after reply
+      fetchTickets();
     }
-    closeModal();
-    // Refresh tickets after reply
-    fetchTickets();
+    else{
+      alert("回复失败，请稍后再试");
+    }
   } catch (error) {
     console.error('Failed to submit reply:', error);
   } finally {

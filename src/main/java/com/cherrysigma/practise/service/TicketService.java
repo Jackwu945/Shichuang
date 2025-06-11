@@ -11,11 +11,8 @@ package com.cherrysigma.practise.service;
     import org.springframework.stereotype.Service;
     import org.springframework.transaction.annotation.Transactional;
 
-    import java.util.Date;
+    import java.util.*;
     import java.time.LocalDateTime;
-    import java.util.ArrayList;
-    import java.util.List;
-    import java.util.Arrays;
     import java.util.stream.Collectors;
 
 @Service
@@ -146,19 +143,21 @@ package com.cherrysigma.practise.service;
             return false;
         }
 
-        // Verify teacher has access to this course
-        List<Integer> courseIds = courseMapper.findCourseIdsByTeacherId(teacherId);
-        if (!courseIds.contains(ticket.getCourseId())) {
-            return false;
-        }
-
         // Add reply to ticket_replies table
         TicketReply reply = new TicketReply();
         reply.setTicketId(ticketId);
         reply.setUserId(teacherId);
         reply.setContent(content);
         reply.setCreateTime(new Date());
-        ticketReplyMapper.insert(reply);
+        reply.setUpdateTime(new Date());
+        try {
+            ticketReplyMapper.insert(reply);
+        }
+        catch (Exception e) {
+            System.out.println("Error inserting reply: " + e.getMessage());
+            e.printStackTrace();
+            return false;
+        }
 
         // Update ticket status
         ticket.setStatus(Integer.parseInt(status));
@@ -169,19 +168,36 @@ package com.cherrysigma.practise.service;
     }
 
     @Transactional
+    public List<Map<String, Object>> getRepliesByTicketId(Integer ticketId, Integer userId) {
+        // Verify the ticket exists and belongs to the user
+        Ticket ticket = ticketMapper.selectById(ticketId);
+        if (ticket == null || !ticket.getStudentId().equals(userId)) {
+            return new ArrayList<>(); // Return empty list if ticket doesn't exist or user doesn't own it
+        }
+
+        // Fetch replies from the database
+        List<TicketReply> replies = ticketReplyMapper.selectByTicketId(ticketId);
+
+        // Convert replies to a list of maps
+        return replies.stream().map(reply -> {
+            Map<String, Object> replyMap = new HashMap<>();
+            replyMap.put("id", reply.getId());
+            replyMap.put("content", reply.getContent());
+            replyMap.put("createTime", reply.getCreateTime());
+            replyMap.put("teacherName", userMapper.selectNameById(reply.getUserId())); // Fetch teacher name
+            return replyMap;
+        }).collect(Collectors.toList());
+    }
+
+    @Transactional
     public List<TicketDTO> getTicketsByTeacherId(Integer teacherId) {
-        // Get all courses taught by this teacher
-        List<Integer> courseIds = courseMapper.findCourseIdsByTeacherId(teacherId);
-
-        // Get all tickets from these courses
-        List<Ticket> tickets = ticketMapper.getTicketsByCourseIds(courseIds);
-
-        // Convert to DTOs and enrich with additional info
+        // Fetch tickets with student and course names using a JOIN query
+        List<Ticket> tickets = ticketMapper.getTicketsWithDetailsByTeacherId(teacherId);
+        // Convert to DTOs
         return tickets.stream().map(ticket -> {
             TicketDTO dto = convertToDTO(ticket);
-            // Enrich with student and course names
-            dto.setStudentName(userMapper.findNameById(ticket.getStudentId()));
-            dto.setCourseName(courseMapper.findNameById(ticket.getCourseId()));
+            dto.setStudentName(ticket.getStudentName()); // Directly set from query result
+            dto.setCourseName(ticket.getCourseName());  // Directly set from query result
             return dto;
         }).collect(Collectors.toList());
     }
@@ -223,16 +239,20 @@ package com.cherrysigma.practise.service;
     // 将实体转换为DTO
     private TicketDTO convertToDTO(Ticket ticket) {
         TicketDTO dto = new TicketDTO();
+        dto.setId(ticket.getId());
         dto.setStudentId(ticket.getStudentId());
         dto.setCourseId(ticket.getCourseId());
         dto.setTitle(ticket.getTitle());
         dto.setContent(ticket.getContent());
-
-        // 将逗号分隔的附件转为List
-        if (ticket.getAttachments() != null && !ticket.getAttachments().isEmpty()) {
-            dto.setAttachments(Arrays.asList(ticket.getAttachments().split(",")));
-        }
-
+        dto.setStatus(ticket.getStatus());
+        dto.setCreateTime(ticket.getCreateTime());
+        dto.setUpdateTime(ticket.getUpdateTime());
+        dto.setClosedTime(ticket.getClosedTime());
+        dto.setPriority(ticket.getPriority());
+        dto.setAttachments(ticket.getAttachments() != null ?
+                Arrays.asList(ticket.getAttachments().split(",")) : null);
+        dto.setStudentName(ticket.getStudentName());
+        dto.setCourseName(ticket.getCourseName());
         return dto;
     }
     }

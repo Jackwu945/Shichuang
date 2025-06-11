@@ -4,12 +4,16 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Data
 public class TicketDTO {
+    @Getter
+    @Setter
     private Integer id; // 添加ID字段
 
     @NotNull(message = "学生ID不能为空")

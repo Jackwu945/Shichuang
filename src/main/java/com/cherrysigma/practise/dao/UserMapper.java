@@ -19,4 +19,6 @@ public interface UserMapper {
     Integer updateIdentityVerified(@Param("userId") Integer userId, @Param("verified") Boolean verified);
     User selectByIdentityCard(String identityCard);
     String findNameById(Integer userId);
+    String selectNameById(Integer userId);
+
 }
