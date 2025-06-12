@@ -301,7 +301,7 @@ const updateCourse = async () => {
   try {
     // Upload new image if selected
     if (courseImageFileEdit.value) {
-      const imageFileName = await uploadCourseImage();
+      const imageFileName = await uploadCourseImage(courseImageFileEdit.value);
       if (imageFileName) {
         editingCourse.value.imageUrl = imageFileName;
       }
@@ -434,12 +434,12 @@ const handleImageChange = (event) => {
 };
 
 // Upload image and return the image URL
-const uploadCourseImage = async () => {
-  if (!courseImageFile.value) return null;
+const uploadCourseImage = async (file) => {
+  if (!file) return null;
 
   try {
     const formData = new FormData();
-    formData.append('file', courseImageFile.value);
+    formData.append('file', file);
 
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
     const response = await axios.post('http://localhost:8080/api/files/upload/image', formData, {
@@ -455,12 +455,13 @@ const uploadCourseImage = async () => {
   }
 };
 
+
 // Handle form submission
 const submitCourse = async () => {
   try {
     // Upload image first if selected
     if (courseImageFile.value) {
-      const imageFileName = await uploadCourseImage();
+      const imageFileName = await uploadCourseImage(courseImageFile.value);
       if (imageFileName) {
         newCourse.value.imageUrl = imageFileName;
       }
@@ -489,7 +490,7 @@ const submitCourse = async () => {
         endDate: '',
         maxStudents: 30,
         imageUrl: '',
-        book:null,
+        book: null,
       };
       courseImageFile.value = null;
       courseImagePreview.value = null;

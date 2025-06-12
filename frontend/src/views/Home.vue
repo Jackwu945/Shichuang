@@ -1,5 +1,5 @@
 <template>
-  <div class="homepage">
+    <div class="homepage">
     <div class="background-carousel" :style="{ backgroundImage: `url(${currentBackground})` }"></div>
 
     <div class="section" v-for="(section, index) in sections" :key="index" :id="'section-' + index">
@@ -26,14 +26,30 @@ import bg4 from '../assets/images/bg4.jpg';
 const router = useRouter();
 
 const sections = ref([
-  { title: '欢迎使用', description: '大学生实训平台', route: '/login' },
-  { title: '先进的课程中心', description: '学生可以自由参与实训课程、获取课程资料、与老师沟通', route: '/course' },
-  { title: '智能的实训系统', description: '融入最新AI人工智能概念，练习高效化趣味化，老师省心学生开心', route: '/' },
-  { title: '有问题？', description: '请联系我们！', route: 'mailto://jackwu438@gmail.com' },
+  {
+    title: '实创星途',
+    description: '面向未来的新一代大学生实训平台，连接知识、实践与职业发展。',
+    route: '/login'
+  },
+  {
+    title: '先进的课程中心',
+    description: '自由探索精选实训课程，获取高质量资料，与导师深入互动，共创学习价值。',
+    route: '/course'
+  },
+  {
+    title: '智能实训系统',
+    description: '融合人工智能驱动的实训方案，助力高效学习、趣味练习，让教学更轻松。',
+    route: '/'
+  },
+  {
+    title: '需要帮助？',
+    description: '我们始终在线，欢迎通过邮件联系我们，获取支持与反馈。',
+    route: 'mailto://jackwu438@gmail.com'
+  }
 ]);
 
 const navprompt = ref([
-  { title: '立即体验', description: '大学生实训平台', route: '/welcome' },
+  { title: '立即体验', description: '新一代实训平台', route: '/welcome' },
   { title: '课程中心', description: 'Learn more about our team and mission.', route: '/about' },
   { title: '实训案例', description: 'Explore the services we offer.', route: '/services' },
   { title: '联系我们', description: 'Get in touch with us.', route: '/contact' },
@@ -194,4 +210,9 @@ onMounted(() => {
   opacity: 1;
   transform: translateY(0);
 }
+.section {
+  background-color: rgba(0, 0, 0, 0.6); /* 所有都黑色遮罩 */
+  color: white;
+}
+
 </style>

@@ -3,7 +3,7 @@
     <nav class="bg-white shadow-md px-6 py-4">
       <div class="container mx-auto flex flex-wrap items-center justify-between">
         <div class="flex items-center">
-          <span class="text-xl font-bold text-blue-600">大学生实训平台</span>
+          <span class="text-xl font-bold text-blue-600">实创星途</span>
         </div>
 
         <div class="hidden md:flex space-x-6">
