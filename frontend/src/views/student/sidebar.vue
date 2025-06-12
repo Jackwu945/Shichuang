@@ -92,6 +92,6 @@ const navigation = [
   // },
   // {name: '实训课本管理', href: '/calendar', icon: BookOpenIcon, current: false},
   // {name: '文件库管理', href: '/documents', icon: DocumentDuplicateIcon, current: false},
-  {name: '修改密码', href: '/reports', icon: ShieldCheckIcon, current: false},
+  { name: '修改密码', href: '/student/center/changePassword', icon: ShieldCheckIcon, current: false }
 ]
 </script>

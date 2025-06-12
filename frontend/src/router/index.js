@@ -86,6 +86,12 @@ const routes = [
         name:"filelib",
         component: filelib
       },
+      {
+        path: '/admin/center/changePassword',
+        name: 'ChangePassword',
+        component: () => import('../views/ChangePassword.vue'),
+        meta: { requiresAuth: true }
+      }
     ]
   },
   {
@@ -129,6 +135,12 @@ const routes = [
         name:"ticketst",
         component: ticketSt
       },
+      {
+        path: 'changePassword',
+        name: 'ChangePasswords',
+        component: () => import('../views/ChangePassword.vue'),
+        meta: { requiresAuth: true }
+      }
     ]
   },
   // 404 页面

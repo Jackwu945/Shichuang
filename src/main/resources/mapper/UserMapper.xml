@@ -64,4 +64,5 @@
         FROM users
         WHERE id = #{userId}
     </select>
+    <select id="findNameById" resultType="java.lang.String"></select>
 </mapper>
