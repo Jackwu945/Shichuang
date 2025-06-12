@@ -8,11 +8,15 @@
 
         <div class="hidden md:flex space-x-6">
           <router-link to="/"
-            class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">首页</router-link>
+                       class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">首页</router-link>
           <router-link to="/course"
-            class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">课程中心</router-link>
+                       class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">课程中心</router-link>
           <router-link to="/books"
-            class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">图书库</router-link>
+                       class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">图书库</router-link>
+          <router-link to="/code-editor"
+                       class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">代码编辑器</router-link>
+          <router-link to="/code-editor"
+            class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">代码编辑器</router-link>
           <!-- Welcome message for logged in users -->
           <div v-if="isLoggedIn && userName" class="px-3 py-2 text-blue-600 font-medium">
             {{ getTimeBasedGreeting() }}！{{ userName }}
@@ -25,22 +29,22 @@
 
           <template v-else-if="userRole === 'admin'">
             <router-link to="/admin/center/courses"
-              class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">课程管理</router-link>
+                         class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">课程管理</router-link>
             <router-link to="/admin/books"
-              class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">图书管理</router-link>
+                         class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">图书管理</router-link>
             <router-link to="/admin/center"
-              class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">管理员中心</router-link>
+                         class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">管理员中心</router-link>
           </template>
 
           <template v-else-if="userRole === 'student'">
             <router-link to="/student/center"
-              class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">个人中心</router-link>
+                         class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">个人中心</router-link>
           </template>
         </div>
 
         <template v-if="isLoggedIn">
           <button @click="logout"
-            class="px-3 py-2 text-gray-700 hover:text-red-600 transition-colors duration-300 font-medium">
+                  class="px-3 py-2 text-gray-700 hover:text-red-600 transition-colors duration-300 font-medium">
             退出登录
           </button>
         </template>
@@ -50,7 +54,7 @@
         <button @click="mobileMenuOpen = !mobileMenuOpen" class="text-gray-500 hover:text-gray-700 focus:outline-none">
           <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path v-if="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M4 6h16M4 12h16M4 18h16" />
+                  d="M4 6h16M4 12h16M4 18h16" />
             <path v-else stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -62,32 +66,36 @@
           {{ getTimeBasedGreeting() }}！{{ userName }}
         </div>
         <router-link to="/"
-          class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">首页</router-link>
+                     class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">首页</router-link>
         <router-link to="/announcements"
-          class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">公告</router-link>
+                     class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">公告</router-link>
         <router-link to="/books"
-          class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">图书库</router-link>
+                     class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">图书库</router-link>
+        <router-link to="/code-editor"
+                     class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">代码编辑器</router-link>
+        <router-link to="/code-editor"
+          class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">代码编辑器</router-link>
 
         <template v-if="!isLoggedIn">
           <router-link to="/login"
-            class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">登录</router-link>
+                       class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">登录</router-link>
         </template>
 
         <template v-else-if="userRole === 'admin'">
           <router-link to="/admin/announcements"
-            class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">公告管理</router-link>
+                       class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">公告管理</router-link>
           <router-link to="/admin/books"
-            class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">图书管理</router-link>
+                       class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">图书管理</router-link>
           <router-link to="/admin/center"
-            class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">管理员中心</router-link>
+                       class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">管理员中心</router-link>
         </template>
 
         <template v-else-if="userRole === 'student'">
           <router-link to="/student/center"
-            class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">个人中心</router-link>
+                       class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">个人中心</router-link>
           <template v-if="isLoggedIn">
             <button @click="logout"
-              class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50">
+                    class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50">
               退出登录
             </button>
           </template>
