@@ -146,7 +146,7 @@ package com.cherrysigma.practise.service;
         // Add reply to ticket_replies table
         TicketReply reply = new TicketReply();
         reply.setTicketId(ticketId);
-        reply.setUser_id(teacherId);
+        reply.setUserId(teacherId);
         reply.setContent(content);
         reply.setCreateTime(new Date());
         reply.setUpdateTime(new Date());
@@ -184,7 +184,7 @@ package com.cherrysigma.practise.service;
             replyMap.put("id", reply.getId());
             replyMap.put("content", reply.getContent());
             replyMap.put("createTime", reply.getCreateTime());
-            replyMap.put("teacherName", userMapper.selectNameById(reply.getUser_id())); // Fetch teacher name
+            replyMap.put("teacherName", userMapper.selectNameById(reply.getUserId())); // Fetch teacher name
             return replyMap;
         }).collect(Collectors.toList());
     }

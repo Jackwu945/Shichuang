@@ -13,7 +13,7 @@ public class TicketReply {
     private Integer ticketId;
     @Setter
     @Getter
-    private Integer user_id;
+    private Integer userId;
     private String content;
     private Date createTime;
     @Setter
