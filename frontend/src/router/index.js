@@ -61,7 +61,6 @@ const routes = [
         path: '/admin/books',
         name: 'BookManagement',
         component: () => import('../views/admin/BookManagement.vue'),
-        meta: { requiresAuth: true, role: 'ADMIN' }
       },
       {
         path: '',              // 空路径，匹配 /admin/center
@@ -81,6 +80,11 @@ const routes = [
         path:"qa",
         name:"ticket",
         component: ticket
+      },
+      {
+        path:"filelib",
+        name:"filelib",
+        component: filelib
       },
       {
         path:"filelib",
