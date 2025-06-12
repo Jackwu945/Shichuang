@@ -58,6 +58,11 @@ const routes = [
     component: adminIndex,
     children: [
       {
+        path: '/admin/books',
+        name: 'BookManagement',
+        component: () => import('../views/admin/BookManagement.vue'),
+      },
+      {
         path: '',              // 空路径，匹配 /admin/center
         component: CenterHomePage,  // 概览页组件
       },
@@ -75,6 +80,11 @@ const routes = [
         path:"qa",
         name:"ticket",
         component: ticket
+      },
+      {
+        path:"filelib",
+        name:"filelib",
+        component: filelib
       },
       {
         path:"filelib",
