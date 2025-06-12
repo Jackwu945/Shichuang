@@ -13,8 +13,6 @@
             class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">课程中心</router-link>
           <router-link to="/books"
             class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">图书库</router-link>
-          <router-link to="/code-editor"
-            class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">代码编辑器</router-link>
           <!-- Welcome message for logged in users -->
           <div v-if="isLoggedIn && userName" class="px-3 py-2 text-blue-600 font-medium">
             {{ getTimeBasedGreeting() }}！{{ userName }}
@@ -22,7 +20,7 @@
 
           <template v-if="!isLoggedIn">
             <router-link to="/login"
-              class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">登录</router-link>
+                         class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">登录</router-link>
           </template>
 
           <template v-else-if="userRole === 'admin'">
@@ -69,8 +67,6 @@
           class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">公告</router-link>
         <router-link to="/books"
           class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">图书库</router-link>
-        <router-link to="/code-editor"
-          class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">代码编辑器</router-link>
 
         <template v-if="!isLoggedIn">
           <router-link to="/login"
