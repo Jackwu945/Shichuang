@@ -48,7 +48,7 @@
 
 <script setup>
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue'
-import {BookOpenIcon, ChevronRightIcon, ShieldCheckIcon} from '@heroicons/vue/20/solid'
+import {BookOpenIcon, ChevronRightIcon, ComputerDesktopIcon, ShieldCheckIcon} from '@heroicons/vue/20/solid'
 import {
   CalendarIcon,
   ChartPieIcon,
@@ -90,6 +90,7 @@ const navigation = [
       // { name: 'Resources', href: '/learning/resources', current: false },
     ],
   },
+  { name: '学生代码查看', href: '/admin/center/codeInsight', icon: ComputerDesktopIcon, current: false },
   { name: '实训课本管理', href: '/admin/books', icon: BookOpenIcon, current: false },
   { name: '文件库管理', href: '/admin/center/filelib', icon: DocumentDuplicateIcon, current: false },
   { name: '修改密码', href: '/admin/center/changePassword', icon: ShieldCheckIcon, current: false }

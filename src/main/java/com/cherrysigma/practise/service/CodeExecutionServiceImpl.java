@@ -16,6 +16,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 @Slf4j
@@ -54,7 +55,11 @@ public class CodeExecutionServiceImpl implements CodeExecutionService {
             throw new RuntimeException("临时文件目录初始化失败", e);
         }
     }
-
+    @Override
+    public List<CodeExecution> getAllSubmissions() {
+        log.info("获取所有代码提交记录");
+        return codeExecutionMapper.selectAllSubmissions();
+    }
     @Override
     public CodeExecutionResponse executeCode(CodeExecutionRequest request) {
         long startTime = System.currentTimeMillis();

@@ -1,5 +1,6 @@
 package com.cherrysigma.practise.controller;
 
+import com.cherrysigma.practise.entity.CodeExecution;
 import com.cherrysigma.practise.vo.ApiResponse;
 import com.cherrysigma.practise.dto.CodeExecutionRequest;
 import com.cherrysigma.practise.dto.CodeExecutionResponse;
@@ -8,6 +9,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Slf4j
 @RestController
@@ -27,6 +30,17 @@ public class CodeExecutionController {
         } catch (Exception e) {
             log.error("代码执行失败", e);
             return ApiResponse.error("代码执行失败: " + e.getMessage());
+        }
+    }
+    @GetMapping("/admin/getSubmissions")
+    public ApiResponse<List<CodeExecution>> getAllSubmissions() {
+        try {
+            log.info("获取所有代码提交记录");
+            List<CodeExecution> submissions = codeExecutionService.getAllSubmissions();
+            return ApiResponse.success(submissions);
+        } catch (Exception e) {
+            log.error("获取代码提交记录失败", e);
+            return ApiResponse.error("获取代码提交记录失败: " + e.getMessage());
         }
     }
 }

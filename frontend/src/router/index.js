@@ -22,6 +22,7 @@ import ticket from "../views/admin/ticket.vue";
 import ticketSt from "../views/student/ticketSt.vue";
 import filelib from "../views/admin/filelib.vue";
 import CodeEditor from "../views/CodeEditor.vue";
+import codeInsight from "../views/admin/codeInsight.vue";
 
 
 const routes = [
@@ -96,7 +97,12 @@ const routes = [
         name: 'ChangePassword',
         component: () => import('../views/ChangePassword.vue'),
         meta: { requiresAuth: true }
-      }
+      },
+      {
+        path: 'codeInsight',
+        name: 'CodeInsight',
+        component: codeInsight
+      },
     ]
   },
   {

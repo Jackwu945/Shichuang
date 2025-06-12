@@ -10,7 +10,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class CodeExecutionResponse {
-
     private String status;
     private String output;
     private String error;

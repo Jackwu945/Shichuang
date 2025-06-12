@@ -29,4 +29,11 @@
                      #{problemId}, #{language}, #{code}, #{status}, #{output}, #{error}, #{executionTime}, #{createTime}
                  )
     </insert>
+    <!-- Select all student code submissions -->
+    <select id="selectAllSubmissions" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM code_executions
+        ORDER BY create_time DESC
+    </select>
 </mapper>
