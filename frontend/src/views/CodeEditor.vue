@@ -4,6 +4,31 @@
     <header class="bg-white border-b border-gray-200 px-5 h-15 flex items-center justify-between">
       <h1 class="text-2xl font-bold text-blue-500 m-0">代码实训</h1>
       <div class="flex items-center gap-4">
+          <div class="relative language-dropdown">
+            <button
+                @click="showLanguageDropdown = !showLanguageDropdown"
+                class="flex items-center gap-2 bg-white border border-gray-300 rounded px-4 py-2 text-gray-700 hover:bg-gray-50"
+            >
+              {{ languages.find(l => l.value === selectedLanguage)?.label }}
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <!-- Dropdown menu -->
+            <div v-if="showLanguageDropdown"
+                 class="absolute top-full left-0 mt-1 w-full bg-white border border-gray-200 rounded-md shadow-lg z-10">
+              <div
+                  v-for="lang in languages"
+                  :key="lang.value"
+                  @click="selectLanguage(lang.value)"
+                  class="px-4 py-2 hover:bg-blue-50 cursor-pointer"
+                  :class="{'bg-blue-50': selectedLanguage === lang.value}"
+              >
+                {{ lang.label }}
+              </div>
+            </div>
+          </div>
         <button
             @click="runCode"
             :disabled="isRunning"
@@ -176,6 +201,16 @@ const editorContainer = ref(null)
 const problems = ref([])
 const loading = ref(false)
 let editor = null
+// For dropdown functionality
+const showLanguageDropdown = ref(false)
+
+// Method to select language and hide dropdown
+const selectLanguage = (lang) => {
+  selectedLanguage.value = lang
+  showLanguageDropdown.value = false
+  event.stopPropagation() // Add this line
+}
+
 
 // 默认代码模板
 const codeTemplates = {
@@ -306,6 +341,13 @@ const initEditor = () => {
   }, 100)
 }
 
+// 可选的编程语言
+const languages = [
+  { label: 'Python', value: 'python' },
+  { label: 'C++', value: 'cpp' },
+  { label: 'Java', value: 'java' }
+]
+
 // 监听语言变化
 watch(selectedLanguage, (newLang) => {
   if (editor) {
@@ -317,6 +359,13 @@ watch(selectedLanguage, (newLang) => {
 
 // 生命周期
 onMounted(async () => {
+  // Add to onMounted
+  document.addEventListener('click', (e) => {
+    const dropdown = document.querySelector('.language-dropdown')
+    if (dropdown && !dropdown.contains(e.target)) {
+      showLanguageDropdown.value = false
+    }
+  })
   await loadProblems()
 
   setTimeout(() => {
@@ -340,6 +389,7 @@ onUnmounted(() => {
   if (editor) {
     editor.dispose()
   }
+  document.removeEventListener('click', () => {})
 })
 </script>
 
