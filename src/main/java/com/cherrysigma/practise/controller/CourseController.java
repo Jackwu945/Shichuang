@@ -42,7 +42,7 @@ package com.cherrysigma.practise.controller;
                 if (course.isPresent()) {
                     return ResponseEntity.ok(ResultVO.success(course.get()));
                 } else {
-                    return ResponseEntity.ok(ResultVO.fail("课程不存在"));
+                    return ResponseEntity.ok(ResultVO.fail("课程不存在", errors));
                 }
             }
 
@@ -54,7 +54,7 @@ package com.cherrysigma.practise.controller;
             // Extract user ID from token
             Integer userId = getUserIdFromToken(token);
             if (userId == null) {
-                return ResponseEntity.status(401).body(ResultVO.fail("未授权访问"));
+                return ResponseEntity.status(401).body(ResultVO.fail("未授权访问", errors));
             }
 
             // Check if this user is the teacher of the specified course
@@ -69,7 +69,7 @@ package com.cherrysigma.practise.controller;
                 if (course.isPresent()) {
                     return ResponseEntity.ok(ResultVO.success(course.get()));
                 } else {
-                    return ResponseEntity.ok(ResultVO.fail("课程不存在"));
+                    return ResponseEntity.ok(ResultVO.fail("课程不存在", errors));
                 }
             }
 
@@ -80,7 +80,7 @@ package com.cherrysigma.practise.controller;
                 Integer teacherId = getUserIdFromToken(token);
 
                 if (teacherId == null) {
-                    return ResponseEntity.status(401).body(ResultVO.fail("未授权访问"));
+                    return ResponseEntity.status(401).body(ResultVO.fail("未授权访问", errors));
                 }
 
                 List<CourseDTO> courses = courseService.getCoursesByTeacher(teacherId);
@@ -114,7 +114,7 @@ package com.cherrysigma.practise.controller;
         // Extract teacher ID from token
         Integer teacherId = getUserIdFromToken(token);
         if (teacherId == null) {
-            return ResponseEntity.status(401).body(ResultVO.fail("未授权访问"));
+            return ResponseEntity.status(401).body(ResultVO.fail("未授权访问", errors));
         }
 
         // Set the teacher ID from the token
@@ -126,7 +126,7 @@ package com.cherrysigma.practise.controller;
         }
         // Check if course code already exists
         else if (courseService.isCourseCodeExists(courseDTO.getCourseCode())) {
-            return ResponseEntity.ok(ResultVO.fail("课程编号已存在"));
+            return ResponseEntity.ok(ResultVO.fail("课程编号已存在", errors));
         }
         CourseDTO createdCourse = courseService.createCourse(courseDTO);
         return ResponseEntity.ok(ResultVO.success(createdCourse));
@@ -137,14 +137,14 @@ package com.cherrysigma.practise.controller;
                 // 检查要更新的课程是否与其他课程的编号冲突
                 Optional<CourseDTO> existingCourse = courseService.getCourseByCourseCode(courseDTO.getCourseCode());
                 if (existingCourse.isPresent() && !existingCourse.get().getId().equals(courseDTO.getId())) {
-                    return ResponseEntity.ok(ResultVO.fail("课程编号已被其他课程使用"));
+                    return ResponseEntity.ok(ResultVO.fail("课程编号已被其他课程使用", errors));
                 }
 
                 Optional<CourseDTO> updatedCourse = courseService.updateCourse(courseDTO.getId(), courseDTO);
                 if (updatedCourse.isPresent()) {
                     return ResponseEntity.ok(ResultVO.success(updatedCourse.get()));
                 } else {
-                    return ResponseEntity.ok(ResultVO.fail("课程不存在"));
+                    return ResponseEntity.ok(ResultVO.fail("课程不存在", errors));
                 }
             }
 
@@ -154,13 +154,13 @@ package com.cherrysigma.practise.controller;
                 // Extract user/teacher ID from token
                 Integer uid = getUserIdFromToken(token);
                 if (uid == null) {
-                    return ResponseEntity.status(401).body(ResultVO.fail("未授权访问"));
+                    return ResponseEntity.status(401).body(ResultVO.fail("未授权访问", errors));
                 }
                 boolean deleted = courseService.deleteCourse(id);
                 if (deleted) {
                     return ResponseEntity.ok(ResultVO.success(id));
                 } else {
-                    return ResponseEntity.ok(ResultVO.fail("课程不存在"));
+                    return ResponseEntity.ok(ResultVO.fail("课程不存在", errors));
                 }
             }
 
@@ -170,7 +170,7 @@ package com.cherrysigma.practise.controller;
                 if (deactivatedCourse.isPresent()) {
                     return ResponseEntity.ok(ResultVO.success(deactivatedCourse.get()));
                 } else {
-                    return ResponseEntity.ok(ResultVO.fail("课程不存在"));
+                    return ResponseEntity.ok(ResultVO.fail("课程不存在", errors));
                 }
             }
 
@@ -180,7 +180,7 @@ package com.cherrysigma.practise.controller;
                 if (activatedCourse.isPresent()) {
                     return ResponseEntity.ok(ResultVO.success(activatedCourse.get()));
                 } else {
-                    return ResponseEntity.ok(ResultVO.fail("课程不存在"));
+                    return ResponseEntity.ok(ResultVO.fail("课程不存在", errors));
                 }
             }
         }

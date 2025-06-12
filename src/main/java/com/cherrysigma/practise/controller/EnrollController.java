@@ -1,7 +1,6 @@
 package com.cherrysigma.practise.controller;
 
 import com.cherrysigma.practise.dto.CourseDTO;
-import com.cherrysigma.practise.entity.StudentCourse;
 import com.cherrysigma.practise.entity.StudentFavoriteCourse;
 import com.cherrysigma.practise.service.StudentCourseService;
 import com.cherrysigma.practise.service.StudentFavoriteService;
@@ -30,7 +29,7 @@ public class EnrollController {
                                                  @RequestHeader("Authorization") String token) {
         Integer userId = JwtUtil.getUserIdFromToken(token);
         if (userId == null) {
-            return ResultVO.fail("未授权访问");
+            return ResultVO.fail("未授权访问", errors);
         }
         Boolean isEnrolled = studentCourseService.isStudentEnrolled(userId.longValue(), courseId);
         return ResultVO.success(isEnrolled);
@@ -44,7 +43,7 @@ public class EnrollController {
                                                @RequestHeader("Authorization") String token) {
         Integer userId = JwtUtil.getUserIdFromToken(token);
         if (userId == null) {
-            return ResultVO.fail("未授权访问");
+            return ResultVO.fail("未授权访问", errors);
         }
         // Implement this method in StudentFavoriteService
         List<StudentFavoriteCourse> favorites = studentFavoriteService.getFavoritesByStudent(userId.longValue());
@@ -61,13 +60,13 @@ public class EnrollController {
                                      @RequestHeader("Authorization") String token) {
         Integer userId = JwtUtil.getUserIdFromToken(token);
         if (userId == null) {
-            return ResultVO.fail("未授权访问");
+            return ResultVO.fail("未授权访问", errors);
         }
         boolean success = studentCourseService.enrollStudent(userId.longValue(), courseId);
         if (success) {
             return ResultVO.success(null);
         } else {
-            return ResultVO.fail("选课失败");
+            return ResultVO.fail("选课失败", errors);
         }
     }
 
@@ -79,13 +78,13 @@ public class EnrollController {
                                        @RequestHeader("Authorization") String token) {
         Integer userId = JwtUtil.getUserIdFromToken(token);
         if (userId == null) {
-            return ResultVO.fail("未授权访问");
+            return ResultVO.fail("未授权访问", errors);
         }
         boolean success = studentFavoriteService.removeFavorite(userId.longValue(), courseId.intValue());
         if (success) {
             return ResultVO.success(true);
         } else {
-            return ResultVO.fail("取消收藏失败");
+            return ResultVO.fail("取消收藏失败", errors);
         }
     }
 
@@ -97,13 +96,13 @@ public class EnrollController {
                                     @RequestHeader("Authorization") String token) {
         Integer userId = JwtUtil.getUserIdFromToken(token);
         if (userId == null) {
-            return ResultVO.fail("未授权访问");
+            return ResultVO.fail("未授权访问", errors);
         }
         boolean success = studentFavoriteService.addFavorite(userId.longValue(), courseId);
         if (success) {
             return ResultVO.success(true);
         } else {
-            return ResultVO.fail("添加收藏失败");
+            return ResultVO.fail("添加收藏失败", errors);
         }
     }
     /**
@@ -114,7 +113,7 @@ public class EnrollController {
             @RequestHeader("Authorization") String token) {
         Integer userId = JwtUtil.getUserIdFromToken(token);
         if (userId == null) {
-            return ResultVO.fail("未授权访问");
+            return ResultVO.fail("未授权访问", errors);
         }
         List<CourseDTO> favorites = studentFavoriteService.getFavoriteCoursesWithDetails(userId.longValue());
         return ResultVO.success(favorites);
@@ -127,7 +126,7 @@ public class EnrollController {
             @RequestHeader("Authorization") String token) {
         Integer userId = JwtUtil.getUserIdFromToken(token);
         if (userId == null) {
-            return ResultVO.fail("未授权访问");
+            return ResultVO.fail("未授权访问", errors);
         }
 
         List<CourseDTO> coursesWithDetails = studentCourseService.getEnrolledCoursesWithDetails(userId.longValue());

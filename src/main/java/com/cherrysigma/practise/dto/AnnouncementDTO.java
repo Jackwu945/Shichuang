@@ -11,5 +11,8 @@ public class AnnouncementDTO {
     @NotBlank(message = "内容不能为空")
     private String content;
 
+    @NotBlank(message = "分类不能为空")
+    private String category;
+
     private boolean active = true;
 }

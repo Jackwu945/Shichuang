@@ -41,7 +41,7 @@ public class UserController {
         try {
             role = JwtUtil.getRoleFromToken(token);
         } catch (Exception e) {
-            return ResponseEntity.ok(ResultVO.fail("无效的Token"));
+            return ResponseEntity.ok(ResultVO.fail("无效的Token", errors));
         }
 
         return ResponseEntity.ok(ResultVO.success(role));
@@ -72,7 +72,7 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
             user.setSalt(null);
             return ResponseEntity.ok(ResultVO.success(user));
         } else {
-            return ResponseEntity.ok(ResultVO.fail("用户不存在"));
+            return ResponseEntity.ok(ResultVO.fail("用户不存在", errors));
         }
     }
     @GetMapping("/my")
@@ -87,7 +87,7 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
         try {
             userId = JwtUtil.validateToken(token).getUserId();
         } catch (Exception e) {
-            return ResponseEntity.ok(ResultVO.fail("无效的Token"));
+            return ResponseEntity.ok(ResultVO.fail("无效的Token", errors));
         }
 
         User user = userService.getUserById(userId);
@@ -98,7 +98,7 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
             user.setSalt(null);
             return ResponseEntity.ok(ResultVO.success(user));
         } else {
-            return ResponseEntity.ok(ResultVO.fail("用户不存在"));
+            return ResponseEntity.ok(ResultVO.fail("用户不存在", errors));
         }
     }
     @PostMapping("/avatar")
@@ -113,7 +113,7 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
         try {
             userId = JwtUtil.validateToken(token).getUserId();
         } catch (Exception e) {
-            return ResponseEntity.ok(ResultVO.fail("无效的Token"));
+            return ResponseEntity.ok(ResultVO.fail("无效的Token", errors));
         }
 
         // Update user avatar
@@ -124,7 +124,7 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
             user.setSalt(null);
             return ResponseEntity.ok(ResultVO.success(user));
         } else {
-            return ResponseEntity.ok(ResultVO.fail("用户不存在或更新失败"));
+            return ResponseEntity.ok(ResultVO.fail("用户不存在或更新失败", errors));
         }
     }
     @PostMapping("/update")
@@ -141,7 +141,7 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
         try {
             userId = JwtUtil.validateToken(token).getUserId();
         } catch (Exception e) {
-            return ResponseEntity.ok(ResultVO.fail("无效的Token"));
+            return ResponseEntity.ok(ResultVO.fail("无效的Token", errors));
         }
 
         // Update user information
@@ -185,7 +185,7 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
         try {
             userId = JwtUtil.validateToken(token).getUserId();
         } catch (Exception e) {
-            return ResponseEntity.ok(ResultVO.fail("无效的Token"));
+            return ResponseEntity.ok(ResultVO.fail("无效的Token", errors));
         }
 
         User user = userService.getUserById(userId);
@@ -196,7 +196,7 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
             user.setSalt(null);
             return ResponseEntity.ok(ResultVO.success(user));
         } else {
-            return ResponseEntity.ok(ResultVO.fail("用户不存在"));
+            return ResponseEntity.ok(ResultVO.fail("用户不存在", errors));
         }
     }
     @PostMapping("/changePassword")
@@ -213,7 +213,7 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
         try {
             userId = JwtUtil.validateToken(token).getUserId();
         } catch (Exception e) {
-            return ResponseEntity.ok(ResultVO.fail("无效的Token"));
+            return ResponseEntity.ok(ResultVO.fail("无效的Token", errors));
         }
     
         String oldPassword = request.get("oldPassword");

@@ -56,7 +56,7 @@ import {
   FolderIcon,
   HomeIcon,
   UsersIcon,
-  AcademicCapIcon,
+  AcademicCapIcon, CheckCircleIcon,
 } from '@heroicons/vue/24/outline'
 
 const navigation = [
@@ -92,6 +92,7 @@ const navigation = [
   // },
   // {name: '实训课本管理', href: '/calendar', icon: BookOpenIcon, current: false},
   // {name: '文件库管理', href: '/documents', icon: DocumentDuplicateIcon, current: false},
+  { name: '公告审核', href: '/admin/announcement-review', icon: CheckCircleIcon, current: false },
   { name: '修改密码', href: '/student/center/changePassword', icon: ShieldCheckIcon, current: false }
 ]
 </script>

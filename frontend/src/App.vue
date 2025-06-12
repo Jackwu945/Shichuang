@@ -11,6 +11,9 @@
                        class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">首页</router-link>
           <router-link to="/course"
                        class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">课程中心</router-link>
+
+          <router-link to="/announcements"
+                       class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">公告</router-link>
           <router-link to="/books"
                        class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">图书库</router-link>
           <router-link to="/code-editor"
@@ -28,6 +31,8 @@
           <template v-else-if="userRole === 'admin'">
             <router-link to="/admin/center/courses"
                          class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">课程管理</router-link>
+            <router-link to="/admin/announcements"
+                         class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">公告管理</router-link>
             <router-link to="/admin/books"
                          class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">图书管理</router-link>
             <router-link to="/admin/center"

@@ -9,8 +9,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/api/books")
 public class BookController {
@@ -22,7 +20,7 @@ public class BookController {
     public ResponseEntity<ResultVO<Integer>> addBook(@RequestBody @Validated BookDTO bookDTO) {
         // 检查ISBN是否已存在
         if (bookService.isIsbnExists(bookDTO.getIsbn())) {
-            return ResponseEntity.ok(ResultVO.fail("ISBN已存在，请检查输入"));
+            return ResponseEntity.ok(ResultVO.fail("ISBN已存在，请检查输入", errors));
         }
         int result = bookService.addBook(bookDTO);
         return ResponseEntity.ok(ResultVO.success(result));
@@ -31,13 +29,13 @@ public class BookController {
     @PostMapping("/update")
     public ResponseEntity<ResultVO<Integer>> updateBook(@RequestBody BookDTO bookDTO) {
         if (bookDTO.getId() == null) {
-            return ResponseEntity.ok(ResultVO.fail("ID不能为空"));
+            return ResponseEntity.ok(ResultVO.fail("ID不能为空", errors));
         }
         int result = bookService.updateBook(bookDTO);
         if (result > 0) {
             return ResponseEntity.ok(ResultVO.success(result));
         } else {
-            return ResponseEntity.ok(ResultVO.fail("更新失败，图书不存在"));
+            return ResponseEntity.ok(ResultVO.fail("更新失败，图书不存在", errors));
         }
     }
 
@@ -47,7 +45,7 @@ public class BookController {
         if (result > 0) {
             return ResponseEntity.ok(ResultVO.success(result));
         } else {
-            return ResponseEntity.ok(ResultVO.fail("删除失败，图书不存在"));
+            return ResponseEntity.ok(ResultVO.fail("删除失败，图书不存在", errors));
         }
     }
 
@@ -57,7 +55,7 @@ public class BookController {
         if (book != null) {
             return ResponseEntity.ok(ResultVO.success(book));
         } else {
-            return ResponseEntity.ok(ResultVO.fail("图书不存在"));
+            return ResponseEntity.ok(ResultVO.fail("图书不存在", errors));
         }
     }
 
@@ -79,7 +77,7 @@ public class BookController {
         @RequestParam(defaultValue = "10") Integer pageSize) {
         PageInfo<BookDTO> pageInfo = bookService.queryBooks(title, author, categoryId, pageNum, pageSize);
         if (pageInfo.getList().isEmpty()) {
-            return ResponseEntity.ok(ResultVO.fail("没有该书籍"));
+            return ResponseEntity.ok(ResultVO.fail("没有该书籍", errors));
         }
         return ResponseEntity.ok(ResultVO.success(pageInfo));
     }

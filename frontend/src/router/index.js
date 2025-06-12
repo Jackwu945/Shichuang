@@ -53,6 +53,12 @@ const routes = [
     meta: { requiresAdmin: true }
   },
   {
+    path: '/admin/announcement-review',
+    name: 'AnnouncementReview',
+    component: () => import('../views/admin/AnnouncementReview.vue'),
+    meta: { requiresAdmin: true }
+  },
+  {
     path: '/admin/center',
     name: 'admincenter',
     component: adminIndex,
@@ -168,6 +174,11 @@ const routes = [
     path: '/code-editor',
     name: 'CodeEditor',
     component: CodeEditor
+  },
+  {
+    path: '/student/announcements',
+    name: 'StudentAnnouncementManagement',
+    component: () => import('../views/student/AnnouncementManagement.vue')
   },
 ]
 

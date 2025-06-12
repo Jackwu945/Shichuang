@@ -58,7 +58,7 @@ public class TicketController {
 
         // Verify the user is a teacher/staff
         if (!"admin".equals(role)) {
-            return ResponseEntity.ok(ResultVO.fail("无权限访问"));
+            return ResponseEntity.ok(ResultVO.fail("无权限访问", errors));
         }
 
         // Get all tickets assigned to courses taught by this teacher
@@ -79,7 +79,7 @@ public class TicketController {
         if (replies != null && !replies.isEmpty()) {
             return ResponseEntity.ok(ResultVO.success(replies));
         } else {
-            return ResponseEntity.ok(ResultVO.fail("未找到相关回复或工单不存在"));
+            return ResponseEntity.ok(ResultVO.fail("未找到相关回复或工单不存在", errors));
         }
     }
 
@@ -94,7 +94,7 @@ public class TicketController {
 
         // Verify the user is a teacher/staff
         if (!"admin".equals(role)) {
-            return ResponseEntity.ok(ResultVO.fail("无权限回复"));
+            return ResponseEntity.ok(ResultVO.fail("无权限回复", errors));
         }
 
         String content = replyData.get("content");
@@ -104,7 +104,7 @@ public class TicketController {
         if (replied) {
             return ResponseEntity.ok(ResultVO.success("回复成功"));
         } else {
-            return ResponseEntity.ok(ResultVO.fail("回复失败，工单可能不存在或已关闭"));
+            return ResponseEntity.ok(ResultVO.fail("回复失败，工单可能不存在或已关闭", errors));
         }
     }
 
@@ -114,7 +114,7 @@ public class TicketController {
         if (ticket != null) {
             return ResponseEntity.ok(ResultVO.success(ticket));
         } else {
-            return ResponseEntity.ok(ResultVO.fail("工单不存在"));
+            return ResponseEntity.ok(ResultVO.fail("工单不存在", errors));
         }
     }
 
@@ -131,7 +131,7 @@ public class TicketController {
         if (updated) {
             return ResponseEntity.ok(ResultVO.success("工单更新成功"));
         } else {
-            return ResponseEntity.ok(ResultVO.fail("工单更新失败，可能无权限或工单不存在"));
+            return ResponseEntity.ok(ResultVO.fail("工单更新失败，可能无权限或工单不存在", errors));
         }
     }
 
@@ -147,7 +147,7 @@ public class TicketController {
         if (deleted) {
             return ResponseEntity.ok(ResultVO.success("工单删除成功"));
         } else {
-            return ResponseEntity.ok(ResultVO.fail("工单删除失败，可能无权限或工单不存在"));
+            return ResponseEntity.ok(ResultVO.fail("工单删除失败，可能无权限或工单不存在", errors));
         }
     }
 
@@ -163,7 +163,7 @@ public class TicketController {
         if (updated) {
             return ResponseEntity.ok(ResultVO.success("工单状态更新成功"));
         } else {
-            return ResponseEntity.ok(ResultVO.fail("工单状态更新失败，可能无权限或工单不存在"));
+            return ResponseEntity.ok(ResultVO.fail("工单状态更新失败，可能无权限或工单不存在", errors));
         }
     }
 }
