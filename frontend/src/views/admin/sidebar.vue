@@ -56,7 +56,7 @@ import {
   FolderIcon,
   HomeIcon,
   UsersIcon,
-  AcademicCapIcon,
+  AcademicCapIcon, CheckCircleIcon,
 } from '@heroicons/vue/24/outline'
 
 const navigation = [
@@ -79,17 +79,17 @@ const navigation = [
       { name: '查看学生作答', href: '#', current: false },
     ],
   },
-  // {
-  //   name: 'Learning',
-  //   icon: AcademicCapIcon,
-  //   current: false,
-  //   children: [
-  //     { name: 'Courses', href: '/learning/courses', current: false },
-  //     { name: 'Assignments', href: '/learning/assignments', current: false },
-  //     { name: 'Grades', href: '/learning/grades', current: false },
-  //     { name: 'Resources', href: '/learning/resources', current: false },
-  //   ],
-  // },
+  {
+    name: '公告管理',
+    icon: AcademicCapIcon,
+    current: false,
+    children: [
+      { name: '公告发布', href: '/admin/announcements', current: false },
+      // { name: '', href: '/learning/assignments', current: false },
+      // { name: 'Grades', href: '/learning/grades', current: false },
+      // { name: 'Resources', href: '/learning/resources', current: false },
+    ],
+  },
   { name: '实训课本管理', href: '/admin/books', icon: BookOpenIcon, current: false },
   { name: '文件库管理', href: '/admin/center/filelib', icon: DocumentDuplicateIcon, current: false },
   { name: '修改密码', href: '/admin/center/changePassword', icon: ShieldCheckIcon, current: false }

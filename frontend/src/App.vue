@@ -26,6 +26,8 @@
           </template>
 
           <template v-else-if="userRole === 'admin'">
+            <router-link to="/admin/announcements"
+                         class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">公告管理</router-link>
             <router-link to="/admin/center/courses"
                          class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">课程管理</router-link>
             <router-link to="/admin/books"
@@ -37,6 +39,8 @@
           <template v-else-if="userRole === 'student'">
             <router-link to="/student/center"
                          class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">个人中心</router-link>
+            <router-link to="/announcements"
+                         class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">查看公告</router-link>
           </template>
         </div>
 
@@ -89,6 +93,8 @@
         <template v-else-if="userRole === 'student'">
           <router-link to="/student/center"
                        class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">个人中心</router-link>
+          <router-link to="/announcements"
+                       class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">查看公告</router-link>
           <template v-if="isLoggedIn">
             <button @click="logout"
                     class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-600 hover:bg-gray-50">

@@ -1,17 +1,18 @@
 package com.cherrysigma.practise.controller;
-
+            
 import com.cherrysigma.practise.dto.AnnouncementDTO;
-import com.cherrysigma.practise.entity.Announcement;
 import com.cherrysigma.practise.service.AnnouncementService;
+import com.cherrysigma.practise.util.JwtUtil;
 import com.cherrysigma.practise.vo.ResultVO;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+
+import static com.cherrysigma.practise.util.JwtUtil.getUserIdFromToken;
+import static com.cherrysigma.practise.util.JwtUtil.getRoleFromToken;
 
 @RestController
 @RequestMapping("/api/announcements")
@@ -20,49 +21,123 @@ public class AnnouncementController {
     @Autowired
     private AnnouncementService announcementService;
 
-    // All authenticated users can access this endpoint
-    @GetMapping("/active")
-    public ResponseEntity<ResultVO<List<Announcement>>> getAllActiveAnnouncements() {
-        List<Announcement> announcements = announcementService.getAllActiveAnnouncements();
-        return ResponseEntity.ok(ResultVO.success(announcements));
+    @GetMapping
+    public ResponseEntity<ResultVO<List<AnnouncementDTO>>> getAllAnnouncements(
+            @RequestHeader("Authorization") String token) {
+        try {
+            // Extract user ID from token to verify it's valid
+            Integer userId = getUserIdFromToken(token);
+            if (userId == null) {
+                return ResponseEntity.status(401).body(ResultVO.fail("未授权访问"));
+            }
+
+            List<AnnouncementDTO> announcements = announcementService.getAllAnnouncementsDTO();
+            return ResponseEntity.ok(ResultVO.success(announcements));
+        } catch (Exception e) {
+            return ResponseEntity.ok(ResultVO.fail("获取公告失败: " + e.getMessage()));
+        }
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ResultVO<Announcement>> getAnnouncementById(@PathVariable Integer id) {
-        Announcement announcement = announcementService.getAnnouncementById(id);
-        return ResponseEntity.ok(ResultVO.success(announcement));
-    }
-
-    // Only admin users can access this endpoint (enforced by @PreAuthorize in service)
-    @GetMapping
-    public ResponseEntity<ResultVO<List<Announcement>>> getAllAnnouncements() {
-        List<Announcement> announcements = announcementService.getAllAnnouncements();
-        return ResponseEntity.ok(ResultVO.success(announcements));
-    }
-
-    // Only admin users can access this endpoint (enforced by @PreAuthorize in service)
-    @PostMapping
-    public ResponseEntity<ResultVO<Announcement>> createAnnouncement(@Valid @RequestBody AnnouncementDTO announcementDTO) {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        Integer userId = (Integer) authentication.getPrincipal();
-
-        Announcement announcement = announcementService.createAnnouncement(announcementDTO, userId);
-        return ResponseEntity.ok(ResultVO.success(announcement));
-    }
-
-    // Only admin users can access this endpoint (enforced by @PreAuthorize in service)
-    @PutMapping("/{id}")
-    public ResponseEntity<ResultVO<Announcement>> updateAnnouncement(
+    public ResponseEntity<ResultVO<AnnouncementDTO>> getAnnouncementById(
             @PathVariable Integer id,
-            @Valid @RequestBody AnnouncementDTO announcementDTO) {
-        Announcement announcement = announcementService.updateAnnouncement(id, announcementDTO);
-        return ResponseEntity.ok(ResultVO.success(announcement));
+            @RequestHeader("Authorization") String token) {
+        try {
+            // Extract user ID from token to verify it's valid
+            Integer userId = getUserIdFromToken(token);
+            if (userId == null) {
+                return ResponseEntity.status(401).body(ResultVO.fail("未授权访问"));
+            }
+
+            AnnouncementDTO announcement = announcementService.getAnnouncementDTOById(id);
+            if (announcement != null) {
+                return ResponseEntity.ok(ResultVO.success(announcement));
+            } else {
+                return ResponseEntity.ok(ResultVO.fail("未找到此公告"));
+            }
+        } catch (Exception e) {
+            return ResponseEntity.ok(ResultVO.fail("获取公告失败: " + e.getMessage()));
+        }
     }
 
-    // Only admin users can access this endpoint (enforced by @PreAuthorize in service)
+    @PostMapping
+    public ResponseEntity<ResultVO<Integer>> createAnnouncement(
+            @RequestBody @Validated AnnouncementDTO announcementDTO,
+            @RequestHeader("Authorization") String token) {
+        try {
+            // Extract user ID and role from token
+            Integer userId = getUserIdFromToken(token);
+            if (userId == null) {
+                return ResponseEntity.status(401).body(ResultVO.fail("未授权访问"));
+            }
+
+            String role = getRoleFromToken(token);
+            if (!"admin".equals(role) && !"MANAGER".equals(role)) {
+                return ResponseEntity.ok(ResultVO.fail("权限不足，无法创建公告"));
+            }
+
+            // Get username from token
+            String username = JwtUtil.validateToken(token).getUsername();
+            Integer id = announcementService.createAnnouncement(announcementDTO, username);
+            return ResponseEntity.ok(ResultVO.success(id));
+        } catch (Exception e) {
+            return ResponseEntity.ok(ResultVO.fail("创建公告失败: " + e.getMessage()));
+        }
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ResultVO<Boolean>> updateAnnouncement(
+            @PathVariable Integer id,
+            @RequestBody @Validated AnnouncementDTO announcementDTO,
+            @RequestHeader("Authorization") String token) {
+        try {
+            // Extract user ID and role from token
+            Integer userId = getUserIdFromToken(token);
+            if (userId == null) {
+                return ResponseEntity.status(401).body(ResultVO.fail("未授权访问"));
+            }
+
+            String role = getRoleFromToken(token);
+            if (!"admin".equals(role) && !"MANAGER".equals(role)) {
+                return ResponseEntity.ok(ResultVO.fail("权限不足，无法更新公告"));
+            }
+
+            announcementDTO.setId(id);
+            boolean updated = announcementService.updateAnnouncement(announcementDTO);
+            if (updated) {
+                return ResponseEntity.ok(ResultVO.success(true));
+            } else {
+                return ResponseEntity.ok(ResultVO.fail("未找到此公告或更新失败"));
+            }
+        } catch (Exception e) {
+            return ResponseEntity.ok(ResultVO.fail("更新公告失败: " + e.getMessage()));
+        }
+    }
+
     @DeleteMapping("/{id}")
-    public ResponseEntity<ResultVO<String>> deleteAnnouncement(@PathVariable Integer id) {
-        announcementService.deleteAnnouncement(id);
-        return ResponseEntity.ok(ResultVO.success("公告删除成功"));
+    public ResponseEntity<ResultVO<Boolean>> deleteAnnouncement(
+            @PathVariable Integer id,
+            @RequestHeader("Authorization") String token) {
+        try {
+            // Extract user ID and role from token
+            Integer userId = getUserIdFromToken(token);
+            if (userId == null) {
+                return ResponseEntity.status(401).body(ResultVO.fail("未授权访问"));
+            }
+
+            String role = getRoleFromToken(token);
+            if (!"admin".equals(role)) {
+                return ResponseEntity.ok(ResultVO.fail("权限不足，只有管理员可以删除公告"));
+            }
+
+            boolean deleted = announcementService.deleteAnnouncement(id);
+            if (deleted) {
+                return ResponseEntity.ok(ResultVO.success(true));
+            } else {
+                return ResponseEntity.ok(ResultVO.fail("未找到此公告或删除失败"));
+            }
+        } catch (Exception e) {
+            return ResponseEntity.ok(ResultVO.fail("删除公告失败: " + e.getMessage()));
+        }
     }
 }

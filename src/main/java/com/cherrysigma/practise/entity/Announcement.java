@@ -1,16 +1,28 @@
 package com.cherrysigma.practise.entity;
 
-import lombok.Data;
-import java.time.LocalDateTime;
+    import lombok.AllArgsConstructor;
+    import lombok.Data;
+    import lombok.NoArgsConstructor;
 
-@Data
-public class Announcement {
-    private Integer id;
-    private String title;
-    private String content;
-    private LocalDateTime createdTime;
-    private Integer creatorId;
-    private String creatorName;
-    private LocalDateTime updatedTime;
-    private boolean active;
-}
+    import java.time.LocalDateTime;
+
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public class Announcement {
+        private Integer id;
+
+        private String title;
+
+        private String content;
+
+        private boolean active;
+
+        private LocalDateTime created_time;
+
+        private Integer creatorId;
+
+        private String creator_name;
+
+        private LocalDateTime updatedTime;
+    }

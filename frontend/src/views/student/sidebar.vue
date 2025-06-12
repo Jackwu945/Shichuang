@@ -79,17 +79,17 @@ const navigation = [
       {name: '优秀案例', href: '#', current: false},
     ],
   },
-  // {
-  //   name: 'Learning',
-  //   icon: AcademicCapIcon,
-  //   current: false,
-  //   children: [
-  //     { name: 'Courses', href: '/learning/courses', current: false },
-  //     { name: 'Assignments', href: '/learning/assignments', current: false },
-  //     { name: 'Grades', href: '/learning/grades', current: false },
-  //     { name: 'Resources', href: '/learning/resources', current: false },
-  //   ],
-  // },
+  {
+    name: '公告',
+    icon: AcademicCapIcon,
+    current: false,
+    children: [
+      { name: '查看公告', href: '../../announcements', current: false },
+      // { name: 'Assignments', href: '/learning/assignments', current: false },
+      // { name: 'Grades', href: '/learning/grades', current: false },
+      // { name: 'Resources', href: '/learning/resources', current: false },
+    ],
+  },
   // {name: '实训课本管理', href: '/calendar', icon: BookOpenIcon, current: false},
   // {name: '文件库管理', href: '/documents', icon: DocumentDuplicateIcon, current: false},
   { name: '修改密码', href: '/student/center/changePassword', icon: ShieldCheckIcon, current: false }

@@ -3,6 +3,7 @@ package com.cherrysigma.practise.dao;
 import com.cherrysigma.practise.entity.User;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
@@ -20,5 +21,7 @@ public interface UserMapper {
     User selectByIdentityCard(String identityCard);
     String findNameById(Integer userId);
     String selectNameById(Integer userId);
+    @Select("SELECT * FROM users WHERE username = #{username}")
+    User findByUsername(@Param("username") String username);
 
 }

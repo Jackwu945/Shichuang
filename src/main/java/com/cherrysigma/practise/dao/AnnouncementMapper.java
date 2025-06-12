@@ -1,22 +1,27 @@
 package com.cherrysigma.practise.dao;
-
     import com.cherrysigma.practise.entity.Announcement;
-    import org.apache.ibatis.annotations.Mapper;
+    import org.apache.ibatis.annotations.*;
 
     import java.util.List;
 
     @Mapper
     public interface AnnouncementMapper {
 
-        void insert(Announcement announcement);
+        @Select("SELECT * FROM announcements ORDER BY created_time DESC")
+        List<Announcement> selectAllAnnouncements();
 
-        Announcement findById(Integer id);
+        @Select("SELECT * FROM announcements WHERE id = #{id}")
+        Announcement selectAnnouncementById(@Param("id") Integer id);
 
-        List<Announcement> findAllActive();
+        @Insert("INSERT INTO announcements (title, content, active, created_time, updated_time, creator_id, creator_name) " +
+                "VALUES (#{title}, #{content}, #{active}, #{created_time}, #{updatedTime}, #{creatorId}, #{creator_name})")
+        @Options(useGeneratedKeys = true, keyProperty = "id")
+        int insertAnnouncement(Announcement announcement);
 
-        List<Announcement> findAll();
+        @Update("UPDATE announcements SET title = #{title}, content = #{content}, active = #{active}, " +
+                "updated_time = #{updatedTime} WHERE id = #{id}")
+        int updateAnnouncement(Announcement announcement);
 
-        void update(Announcement announcement);
-
-        void delete(Integer id);
+        @Delete("DELETE FROM announcements WHERE id = #{id}")
+        int deleteAnnouncementById(@Param("id") Integer id);
     }

@@ -50,8 +50,13 @@ const routes = [
     path: '/admin/announcements',
     name: 'AnnouncementManagement',
     component: AnnouncementManagement,
-    meta: { requiresAdmin: true }
   },
+  // {
+  //   path: '/admin/announcement-review',
+  //   name: 'AnnouncementReview',
+  //   component: () => import('../views/admin/AnnouncementReview.vue'),
+  //   meta: { requiresAdmin: true }
+  // },
   {
     path: '/admin/center',
     name: 'admincenter',
