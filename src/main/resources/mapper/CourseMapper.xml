@@ -51,6 +51,8 @@
             book = #{book}
         WHERE id = #{id}
     </update>
+    <update id="countByCourseCode"></update>
+    <update id="updateStatus"></update>
 
     <!-- 删除课程 -->
     <delete id="delete" parameterType="java.lang.Integer">
@@ -110,4 +112,6 @@
            OR description LIKE CONCAT('%', #{keyword}, '%')
         ORDER BY semester DESC, course_code ASC
     </select>
+    <select id="findCourseIdsByTeacherId" resultType="java.lang.Integer"></select>
+    <select id="findNameById" resultType="java.lang.String"></select>
 </mapper>

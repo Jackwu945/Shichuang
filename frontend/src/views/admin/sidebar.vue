@@ -75,8 +75,8 @@ const navigation = [
     icon: FolderIcon,
     current: false,
     children: [
-      { name: '页面A', href: '#', current: false },
-      { name: '页面B', href: '#', current: false },
+      { name: '布置题目', href: '#', current: false },
+      { name: '查看学生作答', href: '#', current: false },
     ],
   },
   // {
@@ -92,6 +92,6 @@ const navigation = [
   // },
   { name: '实训课本管理', href: '/admin/books', icon: BookOpenIcon, current: false },
   { name: '文件库管理', href: '/admin/center/filelib', icon: DocumentDuplicateIcon, current: false },
-  { name: '修改密码', href: '/admin/center/pwd', icon: ShieldCheckIcon, current: false },
+  { name: '修改密码', href: '/admin/center/changePassword', icon: ShieldCheckIcon, current: false }
 ]
 </script>

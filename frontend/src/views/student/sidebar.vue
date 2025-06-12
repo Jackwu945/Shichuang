@@ -75,8 +75,8 @@ const navigation = [
     icon: FolderIcon,
     current: false,
     children: [
-      {name: '页面A', href: '#', current: false},
-      {name: '页面B', href: '#', current: false},
+      {name: '做实训题', href: '../../../code-editor', current: false},
+      {name: '优秀案例', href: '#', current: false},
     ],
   },
   // {
@@ -92,6 +92,6 @@ const navigation = [
   // },
   // {name: '实训课本管理', href: '/calendar', icon: BookOpenIcon, current: false},
   // {name: '文件库管理', href: '/documents', icon: DocumentDuplicateIcon, current: false},
-  {name: '修改密码', href: '/reports', icon: ShieldCheckIcon, current: false},
+  { name: '修改密码', href: '/student/center/changePassword', icon: ShieldCheckIcon, current: false }
 ]
 </script>
