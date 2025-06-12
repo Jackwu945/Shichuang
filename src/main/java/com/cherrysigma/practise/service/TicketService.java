@@ -150,6 +150,7 @@ package com.cherrysigma.practise.service;
         reply.setContent(content);
         reply.setCreateTime(new Date());
         reply.setUpdateTime(new Date());
+        reply.setStatus(1);
         try {
             ticketReplyMapper.insert(reply);
         }
