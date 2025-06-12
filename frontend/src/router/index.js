@@ -57,6 +57,12 @@ const routes = [
     component: adminIndex,
     children: [
       {
+        path: '/admin/books',
+        name: 'BookManagement',
+        component: () => import('../views/admin/BookManagement.vue'),
+        meta: { requiresAuth: true, role: 'ADMIN' }
+      },
+      {
         path: '',              // 空路径，匹配 /admin/center
         component: CenterHomePage,  // 概览页组件
       },
@@ -146,7 +152,6 @@ const routes = [
     name:"CoursesCenter",
     component: CoursesCenter
   },
-
 ]
 
 const router = createRouter({

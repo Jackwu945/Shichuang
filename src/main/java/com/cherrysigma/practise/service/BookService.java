@@ -3,12 +3,15 @@ package com.cherrysigma.practise.service;
 import com.cherrysigma.practise.dto.BookDTO;
 import com.cherrysigma.practise.entity.Book;
 import com.cherrysigma.practise.dao.BookMapper;
+import com.github.pagehelper.PageInfo;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.stream.Collectors;
+
+import com.github.pagehelper.PageHelper;
 
 @Service
 public class BookService {
@@ -29,9 +32,30 @@ public class BookService {
      * 更新图书信息
      */
     public int updateBook(BookDTO bookDTO) {
-        Book book = new Book();
-        BeanUtils.copyProperties(bookDTO, book);
-        return bookMapper.update(book);
+        // 先获取现有图书信息
+        Book existingBook = bookMapper.selectById(bookDTO.getId());
+        if (existingBook == null) {
+            return 0;
+        }
+        
+        // 只更新非空字段
+        if (bookDTO.getTitle() != null) {
+            existingBook.setTitle(bookDTO.getTitle());
+        }
+        if (bookDTO.getAuthor() != null) {
+            existingBook.setAuthor(bookDTO.getAuthor());
+        }
+        if (bookDTO.getIsbn() != null) {
+            existingBook.setIsbn(bookDTO.getIsbn());
+        }
+        if (bookDTO.getPublisher() != null) {
+            existingBook.setPublisher(bookDTO.getPublisher());
+        }
+        if (bookDTO.getCategoryId() != null) {
+            existingBook.setCategoryId(bookDTO.getCategoryId());
+        }
+        
+        return bookMapper.update(existingBook);
     }
 
     /**
@@ -55,52 +79,24 @@ public class BookService {
         return bookDTO;
     }
 
-    /**
-     * 获取所有图书
-     */
-    public List<BookDTO> getAllBooks() {
-        List<Book> books = bookMapper.selectAll();
-        return books.stream()
-                .map(book -> {
-                    BookDTO dto = new BookDTO();
-                    BeanUtils.copyProperties(book, dto);
-                    return dto;
-                })
-                .collect(Collectors.toList());
-    }
-
-    /**
-     * 根据分类查询图书
-     */
-    public List<BookDTO> getBooksByCategory(Integer categoryId) {
-        List<Book> books = bookMapper.selectByCategory(categoryId);
-        return books.stream()
-                .map(book -> {
-                    BookDTO dto = new BookDTO();
-                    BeanUtils.copyProperties(book, dto);
-                    return dto;
-                })
-                .collect(Collectors.toList());
-    }
-
-    /**
-     * 根据书名或作者搜索图书
-     */
-    public List<BookDTO> searchBooks(String keyword) {
-        List<Book> books = bookMapper.search(keyword);
-        return books.stream()
-                .map(book -> {
-                    BookDTO dto = new BookDTO();
-                    BeanUtils.copyProperties(book, dto);
-                    return dto;
-                })
-                .collect(Collectors.toList());
-    }
 
     /**
      * 检查ISBN是否存在
      */
     public boolean isIsbnExists(String isbn) {
         return bookMapper.countByIsbn(isbn) > 0;
+    }
+
+    public PageInfo<BookDTO> queryBooks(String title, String author, Integer categoryId, int pageNum, int pageSize) {
+        PageHelper.startPage(pageNum, pageSize);
+        List<Book> books = bookMapper.queryByConditions(title, author, categoryId);
+        List<BookDTO> bookDTOs = books.stream()
+            .map(book -> {
+                BookDTO dto = new BookDTO();
+                BeanUtils.copyProperties(book, dto);
+                return dto;
+            })
+            .collect(Collectors.toList());
+        return new PageInfo<>(bookDTOs);
     }
 }
