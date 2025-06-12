@@ -17,5 +17,42 @@
     <sql id="Base_Column_List">
         id, title, description, difficulty, examples, constraints, create_time, update_time, deleted
     </sql>
+    <select id="selectList" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM problem
+        <where>
+            <if test="title != null and title != ''">
+                AND title LIKE CONCAT('%', #{title}, '%')
+            </if>
+            <if test="difficulty != null">
+                AND difficulty = #{difficulty}
+            </if>
+        </where>
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectProblemList" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM problems
+        <where>
+            <if test="param.title != null and param.title != ''">
+                AND title LIKE CONCAT('%', #{param.title}, '%')
+            </if>
+            <if test="param.difficulty != null">
+                AND difficulty = #{param.difficulty}
+            </if>
+        </where>
+        ORDER BY id DESC
+    </select>
+
+    <select id="getAllProblems" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM problems
+        WHERE deleted = 0
+        ORDER BY id DESC
+    </select>
 
 </mapper> 

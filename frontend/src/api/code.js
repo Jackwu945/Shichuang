@@ -1,15 +1,15 @@
 import axios from 'axios'
 
-// 创建axios实例
+// Create axios instance
 const api = axios.create({
-    baseURL: '/api',
+    baseURL: 'http://localhost:8080/api/',
     timeout: 30000,
     headers: {
         'Content-Type': 'application/json'
     }
 })
 
-// 请求拦截器
+// Request interceptor
 api.interceptors.request.use(
     config => {
         return config
@@ -19,28 +19,33 @@ api.interceptors.request.use(
     }
 )
 
-// 响应拦截器
+// Response interceptor
 api.interceptors.response.use(
     response => {
         return response.data
     },
     error => {
-        const message = error.response?.data?.message || error.message || '请求失败'
+        const message = error.response?.data?.message || error.message || 'Request failed'
         return Promise.reject(new Error(message))
     }
 )
 
-// 执行代码
+// Execute code
 export const executeCode = async (data) => {
     return await api.post('/code/execute', data)
 }
 
-// 获取题目列表
+// Get problem list
 export const getProblems = async () => {
     return await api.get('/problems')
 }
 
-// 获取题目详情
+// Get problem details
 export const getProblemDetail = async (id) => {
     return await api.get(`/problems/${id}`)
-} 
+}
+
+// Create a new problem
+export const createProblem = async (problemData) => {
+    return await api.post('/problems', problemData)
+}

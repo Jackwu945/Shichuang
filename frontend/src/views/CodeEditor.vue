@@ -3,7 +3,7 @@
     <!-- 顶部工具栏 -->
     <el-header class="header">
       <div class="header-content">
-        <h1>在线代码编辑器</h1>
+        <h1>代码实训</h1>
         <div class="header-actions">
           <el-select v-model="selectedLanguage" placeholder="选择编程语言" style="width: 150px">
             <el-option label="Python" value="python" />
@@ -171,13 +171,18 @@ const loadProblems = async () => {
   loading.value = true
   try {
     const result = await getProblems()
-    problems.value = result.data.map(problem => ({
-      ...problem,
-      // 解析examples字段（数据库中存储为JSON字符串）
-      examples: problem.examples ? JSON.parse(problem.examples) : []
-    }))
-    
-    // 默认选择第一个题目
+    problems.value = result.data.map(problem => {
+      try {
+        // Safely parse examples with error handling
+        const examples = problem.examples ? JSON.parse(problem.examples) : []
+        return { ...problem, examples }
+      } catch (error) {
+        console.error(`Failed to parse examples for problem ${problem.id}:`, error)
+        return { ...problem, examples: [] }
+      }
+    })
+
+    // Default select first problem
     if (problems.value.length > 0) {
       selectedProblem.value = problems.value[0]
     }
@@ -187,7 +192,6 @@ const loadProblems = async () => {
     loading.value = false
   }
 }
-
 // 选择题目
 const selectProblem = (problem) => {
   selectedProblem.value = problem

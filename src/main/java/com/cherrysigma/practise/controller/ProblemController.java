@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/problems")
+@RequestMapping("/api/problems")
 @CrossOrigin(origins = "*")
 public class ProblemController {
 
@@ -18,7 +18,13 @@ public class ProblemController {
 
     @GetMapping
     public ApiResponse<List<Problem>> getAllProblems() {
-        List<Problem> problems = problemService.list();
+        List<Problem> problems = null;
+        try {
+            problems = problemService.getAll();
+        } catch (Exception e) {
+            // print stacker trace for debugging
+            e.printStackTrace();
+        }
         return ApiResponse.success(problems);
     }
 

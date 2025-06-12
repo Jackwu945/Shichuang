@@ -21,6 +21,7 @@ import CoursesCenter from "../views/course/CoursesCenter.vue";
 import ticket from "../views/admin/ticket.vue";
 import ticketSt from "../views/student/ticketSt.vue";
 import filelib from "../views/admin/filelib.vue";
+import CodeEditor from "../views/CodeEditor.vue";
 
 
 const routes = [

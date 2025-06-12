@@ -335,12 +335,12 @@ const updateCourse = async () => {
 const fetchBooks = async () => {
   try {
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-    const response = await axios.get('http://localhost:8080/api/books/all', {
+    const response = await axios.get('http://localhost:8080/api/books', {
       headers: {
         'Authorization': token
       }
     });
-    books.value = response.data.data;
+    books.value = response.data.data.list;
   } catch (err) {
     console.error('Error fetching books:', err);
   }
