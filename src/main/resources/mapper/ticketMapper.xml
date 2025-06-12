@@ -40,6 +40,7 @@
         </where>
         ORDER BY create_time DESC
     </select>
+    <select id="getTicketsByCourseIds" resultType="com.cherrysigma.practise.entity.Ticket"></select>
 
     <update id="update" parameterType="com.cherrysigma.practise.entity.Ticket">
         UPDATE tickets
@@ -51,6 +52,7 @@
         </set>
         WHERE id = #{id}
     </update>
+    <update id="updateById"></update>
 
     <delete id="deleteById" parameterType="java.lang.Integer">
         DELETE FROM tickets WHERE id = #{id}

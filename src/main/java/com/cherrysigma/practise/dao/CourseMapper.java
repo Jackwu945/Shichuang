@@ -43,6 +43,7 @@ public interface CourseMapper {
     int countByCourseCode(String courseCode);
 
     List<Integer> findCourseIdsByTeacherId(Integer teacherId);
+
     String findNameById(Integer courseId);
 
     // 更新课程状态

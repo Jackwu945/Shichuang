@@ -252,4 +252,29 @@ public class UserService {
         return true;
     }
 
+    @Transactional
+public void changePassword(Integer userId, String oldPassword, String newPassword) {
+    // 获取当前用户
+    User user = userMapper.selectById(userId);
+    if (user == null) {
+        throw new BusinessException("用户不存在");
+    }
+
+    // 验证原密码
+    if (!PasswordUtil.verify(oldPassword, user.getPassword(), user.getSalt())) {
+        throw new BusinessException("原密码错误");
+    }
+
+    // 生成新salt和哈希密码
+    String newSalt = UUID.randomUUID().toString();
+    String newHashedPassword = PasswordUtil.hash(newPassword, newSalt);
+
+    // 更新用户信息
+    user.setSalt(newSalt);
+    user.setPassword(newHashedPassword);
+    user.setUpdatedAt(LocalDateTime.now());
+    
+    // 保存到数据库
+    userMapper.updateById(user);
+  }
 }

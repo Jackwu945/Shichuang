@@ -199,4 +199,27 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
             return ResponseEntity.ok(ResultVO.fail("用户不存在"));
         }
     }
+    @PostMapping("/changePassword")
+    public ResponseEntity<ResultVO<String>> changePassword(
+            @RequestHeader("Authorization") String token,
+            @RequestBody Map<String, String> request) {
+        // Remove "Bearer " prefix if present
+        if (token.startsWith("Bearer ")) {
+            token = token.substring(7);
+        }
+    
+        // Extract user ID from token
+        Integer userId;
+        try {
+            userId = JwtUtil.validateToken(token).getUserId();
+        } catch (Exception e) {
+            return ResponseEntity.ok(ResultVO.fail("无效的Token"));
+        }
+    
+        String oldPassword = request.get("oldPassword");
+        String newPassword = request.get("newPassword");
+        
+        userService.changePassword(userId, oldPassword, newPassword);
+        return ResponseEntity.ok(ResultVO.success("密码修改成功"));
+    }
 }
