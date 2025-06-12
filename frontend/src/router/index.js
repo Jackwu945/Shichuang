@@ -165,8 +165,8 @@ const routes = [
     component: CoursesCenter
   },
   {
-    path:"/code-editor",
-    name:"code-edit",
+    path: '/code-editor',
+    name: 'CodeEditor',
     component: CodeEditor
   },
 ]
