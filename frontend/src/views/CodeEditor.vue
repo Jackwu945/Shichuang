@@ -1,128 +1,163 @@
 <template>
-  <div class="home-container">
+  <div class="h-screen flex flex-col">
     <!-- 顶部工具栏 -->
-    <el-header class="header">
-      <div class="header-content">
-        <h1>代码实训</h1>
-        <div class="header-actions">
-          <el-select v-model="selectedLanguage" placeholder="选择编程语言" style="width: 150px">
-            <el-option label="Python" value="python" />
-            <el-option label="C++" value="cpp" />
-            <el-option label="Java" value="java" />
-          </el-select>
-          <el-button type="primary" @click="runCode" :loading="isRunning">
-            <el-icon>
-              <VideoPlay />
-            </el-icon>
-            开始调试
-          </el-button>
-        </div>
+    <header class="bg-white border-b border-gray-200 px-5 h-15 flex items-center justify-between">
+      <h1 class="text-2xl font-bold text-blue-500 m-0">代码实训</h1>
+      <div class="flex items-center gap-4">
+        <button
+            @click="runCode"
+            :disabled="isRunning"
+            class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded transition-colors"
+            :class="{'opacity-70 cursor-not-allowed': isRunning}"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+          </svg>
+          {{ isRunning ? '运行中...' : '开始调试' }}
+        </button>
       </div>
-    </el-header>
+    </header>
 
     <!-- 主内容区域 -->
-    <div class="main-content">
+    <div class="flex flex-1 h-full">
       <!-- 左侧题目列表 -->
-      <div class="left-panel">
-        <el-card class="problem-list-card">
-          <template #header>
-            <div class="card-header">
-              <span>题目列表</span>
+      <div class="w-87 border-r border-gray-200 p-5 flex flex-col gap-5 overflow-y-auto">
+        <!-- 题目列表卡片 -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 flex-shrink-0">
+          <div class="px-4 py-3 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900">题目列表</h3>
+          </div>
+          <div class="p-4">
+            <div v-if="loading" class="text-center py-5">
+              <div class="flex items-center justify-center">
+                <svg class="animate-spin h-5 w-5 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span class="ml-2 text-gray-600">加载题目中...</span>
+              </div>
+              <span class="ml-2 text-gray-600">加载题目中...</span>
             </div>
-          </template>
-          <div class="problem-list">
-            <div v-if="loading" style="text-align: center; padding: 20px;">
-              <el-icon class="is-loading"><Loading /></el-icon>
-              <span style="margin-left: 8px;">加载题目中...</span>
-            </div>
-            <div v-else-if="problems.length === 0" style="text-align: center; padding: 20px; color: #999;">
+            <div v-else-if="problems.length === 0" class="text-center py-5 text-gray-400">
               暂无题目
             </div>
-            <div v-else v-for="problem in problems" :key="problem.id" class="problem-item"
-              :class="{ active: selectedProblem?.id === problem.id }" @click="selectProblem(problem)">
-              <div class="problem-title">{{ problem.title }}</div>
-              <div class="problem-difficulty" :class="problem.difficulty.toLowerCase()">
-                {{ problem.difficulty }}
+            <div v-else class="flex flex-col gap-2">
+              <div
+                  v-for="problem in problems"
+                  :key="problem.id"
+                  class="p-4 border border-gray-200 rounded-lg cursor-pointer transition-all duration-300 flex justify-between items-center hover:border-blue-500 hover:bg-blue-50"
+                  :class="{
+                  'border-blue-500 bg-blue-500 text-white': selectedProblem?.id === problem.id,
+                  'hover:border-blue-500 hover:bg-blue-50': selectedProblem?.id !== problem.id
+                }"
+                  @click="selectProblem(problem)"
+              >
+                <div class="font-medium">{{ problem.title }}</div>
+                <div
+                    class="px-2 py-1 rounded text-xs font-medium"
+                    :class="{
+                    'bg-green-500 text-white': problem.difficulty.toLowerCase() === 'easy' && selectedProblem?.id !== problem.id,
+                    'bg-yellow-500 text-white': problem.difficulty.toLowerCase() === 'medium' && selectedProblem?.id !== problem.id,
+                    'bg-red-500 text-white': problem.difficulty.toLowerCase() === 'hard' && selectedProblem?.id !== problem.id,
+                    'bg-white bg-opacity-30 text-blue-800': selectedProblem?.id === problem.id
+                  }"
+                >
+                  {{ problem.difficulty }}
+                </div>
               </div>
             </div>
           </div>
-        </el-card>
+        </div>
 
-        <!-- 题目详情 -->
-        <el-card v-if="selectedProblem" class="problem-detail-card">
-          <template #header>
-            <div class="card-header">
-              <span>{{ selectedProblem.title }}</span>
+        <!-- 题目详情卡片 -->
+        <div v-if="selectedProblem" class="bg-white rounded-lg shadow-sm border border-gray-200 flex-1 overflow-y-auto">
+          <div class="px-4 py-3 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900">{{ selectedProblem.title }}</h3>
+          </div>
+          <div class="p-4 leading-relaxed">
+            <div class="mb-4">
+              <h4 class="text-blue-500 font-medium mb-2">问题描述：</h4>
+              <p class="text-gray-700">{{ selectedProblem.description }}</p>
             </div>
-          </template>
-          <div class="problem-detail">
-            <div class="problem-description">
-              <h4>问题描述：</h4>
-              <p>{{ selectedProblem.description }}</p>
-            </div>
-            <div class="problem-examples">
-              <h4>示例：</h4>
-              <div v-for="(example, index) in selectedProblem.examples" :key="index" class="example">
-                <div><strong>输入：</strong>{{ example.input }}</div>
+            <div>
+              <h4 class="text-blue-500 font-medium mb-2">示例：</h4>
+              <div
+                  v-for="(example, index) in selectedProblem.examples"
+                  :key="index"
+                  class="bg-gray-50 p-3 rounded mb-3 font-mono text-sm"
+              >
+                <div class="mb-1"><strong>输入：</strong>{{ example.input }}</div>
                 <div><strong>输出：</strong>{{ example.output }}</div>
               </div>
             </div>
           </div>
-        </el-card>
+        </div>
       </div>
 
       <!-- 右侧代码编辑器 -->
-      <div class="right-panel">
-        <el-card class="editor-card">
-          <template #header>
-            <div class="card-header">
-              <span>代码编辑器 - {{ selectedLanguage.toUpperCase() }}</span>
-            </div>
-          </template>
-          <div class="editor-container">
-            <div ref="editorContainer" class="monaco-editor"></div>
+      <div class="flex-1 p-5 flex flex-col gap-5 min-w-0">
+        <!-- 代码编辑器卡片 -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 flex-2 min-h-125 flex flex-col">
+          <div class="px-4 py-3 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900">代码编辑器 - {{ selectedLanguage.toUpperCase() }}</h3>
           </div>
-        </el-card>
+          <div class="flex-1 p-4 flex flex-col h-full">
+            <div ref="editorContainer" class="h-full w-full border border-gray-200 rounded"></div>
+          </div>
+        </div>
 
-        <!-- 运行结果 -->
-        <el-card class="result-card">
-          <template #header>
-            <div class="card-header">
-              <span>运行结果</span>
-              <el-button v-if="executionResult" @click="clearResult" size="small" type="danger">清除</el-button>
-            </div>
-          </template>
-          <div class="result-container">
-            <div v-if="!executionResult" class="no-result">
+        <!-- 运行结果卡片 -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 flex-1 min-h-62 max-h-100 flex flex-col">
+          <div class="px-4 py-3 border-b border-gray-200 flex justify-between items-center">
+            <h3 class="text-lg font-medium text-gray-900">运行结果</h3>
+            <button
+                v-if="executionResult"
+                @click="clearResult"
+                class="px-3 py-1 text-sm bg-red-500 text-white rounded hover:bg-red-600 transition-colors"
+            >
+              清除
+            </button>
+          </div>
+          <div class="p-4 flex-1 overflow-y-auto">
+            <div v-if="!executionResult" class="text-gray-400 text-center py-10 italic">
               点击"开始调试"运行代码
             </div>
-            <div v-else class="result-content">
-              <div class="result-status" :class="executionResult.status">
-                <el-icon v-if="executionResult.status === 'success'">
-                  <SuccessFilled />
-                </el-icon>
-                <el-icon v-else>
-                  <CircleCloseFilled />
-                </el-icon>
+            <div v-else class="py-2">
+              <div
+                  class="flex items-center gap-2 mb-4 font-medium"
+                  :class="{
+            'text-green-500': executionResult.status === 'success',
+            'text-red-500': executionResult.status === 'error'
+          }"
+              >
+                <svg v-if="executionResult.status === 'success'" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                <svg v-else xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                </svg>
                 {{ executionResult.status === 'success' ? '运行成功' : '运行失败' }}
               </div>
-              <div class="result-output">
-                <h4>输出：</h4>
-                <pre>{{ executionResult.output }}</pre>
+
+              <div class="mb-4">
+                <h4 class="text-gray-600 font-medium mb-2">输出：</h4>
+                <pre class="bg-gray-50 p-3 rounded text-sm font-mono leading-relaxed whitespace-pre-wrap">{{ executionResult.output }}</pre>
               </div>
-              <div v-if="executionResult.error" class="result-error">
-                <h4>错误：</h4>
-                <pre>{{ executionResult.error }}</pre>
+
+              <div v-if="executionResult.error" class="mb-4">
+                <h4 class="text-gray-600 font-medium mb-2">错误：</h4>
+                <pre class="bg-red-50 text-red-500 p-3 rounded text-sm font-mono leading-relaxed whitespace-pre-wrap">{{ executionResult.error }}</pre>
               </div>
-              <div class="result-time">
+
+              <div class="text-gray-400 text-xs">
                 执行时间：{{ executionResult.executionTime }}ms
               </div>
             </div>
           </div>
-        </el-card>
+        </div>
+      </div>
       </div>
     </div>
-  </div>
 </template>
 
 <script setup>
@@ -138,7 +173,7 @@ const selectedProblem = ref(null)
 const isRunning = ref(false)
 const executionResult = ref(null)
 const editorContainer = ref(null)
-const problems = ref([]) // 改为空数组，从数据库获取
+const problems = ref([])
 const loading = ref(false)
 let editor = null
 
@@ -173,7 +208,6 @@ const loadProblems = async () => {
     const result = await getProblems()
     problems.value = result.data.map(problem => {
       try {
-        // Safely parse examples with error handling
         const examples = problem.examples ? JSON.parse(problem.examples) : []
         return { ...problem, examples }
       } catch (error) {
@@ -182,7 +216,6 @@ const loadProblems = async () => {
       }
     })
 
-    // Default select first problem
     if (problems.value.length > 0) {
       selectedProblem.value = problems.value[0]
     }
@@ -192,6 +225,7 @@ const loadProblems = async () => {
     loading.value = false
   }
 }
+
 // 选择题目
 const selectProblem = (problem) => {
   selectedProblem.value = problem
@@ -218,7 +252,7 @@ const runCode = async () => {
       language: selectedLanguage.value,
       problemId: selectedProblem.value?.id
     })
-  
+
     executionResult.value = result.data
     if (result.data.status === 'success') {
       ElMessage.success('代码执行成功')
@@ -265,7 +299,6 @@ const initEditor = () => {
     matchBrackets: 'always'
   })
 
-  // 强制刷新编辑器布局
   setTimeout(() => {
     if (editor) {
       editor.layout()
@@ -284,15 +317,12 @@ watch(selectedLanguage, (newLang) => {
 
 // 生命周期
 onMounted(async () => {
-  // 加载题目列表
   await loadProblems()
 
-  // 延迟初始化编辑器，确保DOM已渲染
   setTimeout(() => {
     initEditor()
   }, 200)
 
-  // 监听窗口大小变化
   window.addEventListener('resize', () => {
     if (editor) {
       editor.layout()
@@ -301,14 +331,12 @@ onMounted(async () => {
 })
 
 onUnmounted(() => {
-  // 清理事件监听器
   window.removeEventListener('resize', () => {
     if (editor) {
       editor.layout()
     }
   })
 
-  // 销毁编辑器
   if (editor) {
     editor.dispose()
   }
@@ -316,236 +344,28 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-.home-container {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
+/* 自定义类用于特定的尺寸 */
+.w-87 {
+  width: 350px;
 }
 
-.header {
-  background: #fff;
-  border-bottom: 1px solid #e4e7ed;
-  padding: 0 20px;
+.h-15 {
   height: 60px;
 }
 
-.header-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 100%;
-}
-
-.header-content h1 {
-  margin: 0;
-  color: #409eff;
-  font-size: 24px;
-}
-
-.header-actions {
-  display: flex;
-  gap: 15px;
-  align-items: center;
-}
-
-.main-content {
-  flex: 1;
-  display: flex;
-  height: calc(100vh - 60px);
-}
-
-.left-panel {
-  width: 350px;
-  border-right: 1px solid #e4e7ed;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  overflow-y: auto;
-}
-
-.right-panel {
-  flex: 1;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  min-width: 0;
-}
-
-.problem-list-card {
-  flex-shrink: 0;
-}
-
-.problem-detail-card {
-  flex: 1;
-  overflow-y: auto;
-}
-
-.editor-card {
+.flex-2 {
   flex: 2;
+}
+
+.min-h-125 {
   min-height: 500px;
 }
 
-.result-card {
-  flex: 1;
+.min-h-62 {
   min-height: 250px;
+}
+
+.max-h-100 {
   max-height: 400px;
-}
-
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.problem-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.problem-item {
-  padding: 15px;
-  border: 1px solid #e4e7ed;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.3s;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.problem-item:hover {
-  border-color: #409eff;
-  background: #f0f9ff;
-}
-
-.problem-item.active {
-  border-color: #409eff;
-  background: #409eff;
-  color: white;
-}
-
-.problem-title {
-  font-weight: 500;
-  font-size: 16px;
-}
-
-.problem-difficulty {
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.problem-difficulty.easy {
-  background: #67c23a;
-  color: white;
-}
-
-.problem-difficulty.medium {
-  background: #e6a23c;
-  color: white;
-}
-
-.problem-difficulty.hard {
-  background: #f56c6c;
-  color: white;
-}
-
-.problem-item.active .problem-difficulty {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.problem-detail {
-  line-height: 1.6;
-}
-
-.problem-description h4,
-.problem-examples h4 {
-  margin: 0 0 10px 0;
-  color: #409eff;
-}
-
-.example {
-  background: #f8f9fa;
-  padding: 10px;
-  border-radius: 4px;
-  margin-bottom: 10px;
-  font-family: 'Courier New', monospace;
-}
-
-.editor-container {
-  height: 100%;
-  min-height: 500px;
-}
-
-.monaco-editor {
-  height: 100%;
-  min-height: 500px;
-  border: 1px solid #e4e7ed;
-  border-radius: 4px;
-}
-
-.result-container {
-  height: 100%;
-  overflow-y: auto;
-}
-
-.no-result {
-  color: #909399;
-  text-align: center;
-  padding: 40px;
-  font-style: italic;
-}
-
-.result-content {
-  padding: 10px 0;
-}
-
-.result-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 15px;
-  font-weight: 500;
-}
-
-.result-status.success {
-  color: #67c23a;
-}
-
-.result-status.error {
-  color: #f56c6c;
-}
-
-.result-output h4,
-.result-error h4 {
-  margin: 0 0 8px 0;
-  color: #606266;
-}
-
-.result-output pre,
-.result-error pre {
-  background: #f8f9fa;
-  padding: 10px;
-  border-radius: 4px;
-  margin: 0;
-  white-space: pre-wrap;
-  font-family: 'Courier New', monospace;
-  font-size: 13px;
-  line-height: 1.4;
-}
-
-.result-error pre {
-  background: #fef0f0;
-  color: #f56c6c;
-}
-
-.result-time {
-  margin-top: 10px;
-  color: #909399;
-  font-size: 12px;
 }
 </style>

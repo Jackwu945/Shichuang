@@ -157,6 +157,12 @@ const routes = [
     name:"CoursesCenter",
     component: CoursesCenter
   },
+  {
+    path: '/code-editor',
+    name: 'CodeEditor',
+    component: CodeEditor
+  },
+
 ]
 
 const router = createRouter({
