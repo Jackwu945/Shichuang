@@ -75,8 +75,8 @@ const navigation = [
     icon: FolderIcon,
     current: false,
     children: [
-      {name: '页面A', href: '#', current: false},
-      {name: '页面B', href: '#', current: false},
+      {name: '做实训题', href: '../../../code-editor', current: false},
+      {name: '优秀案例', href: '#', current: false},
     ],
   },
   // {
