@@ -1,0 +1,4 @@
+INSERT INTO `user_roles` (`id`, `role_name`, `role_code`, `description`, `permissions`, `is_active`, `created_at`, `updated_at`) VALUES (1, '管理员', 'admin', '系统管理员，拥有全部权限', NULL, 1, '2025-05-28 10:25:56', '2025-05-28 10:25:56');
+INSERT INTO `user_roles` (`id`, `role_name`, `role_code`, `description`, `permissions`, `is_active`, `created_at`, `updated_at`) VALUES (2, '教师', 'teacher', '教师用户，可创建和管理案例', NULL, 1, '2025-05-28 10:25:56', '2025-05-28 10:25:56');
+INSERT INTO `user_roles` (`id`, `role_name`, `role_code`, `description`, `permissions`, `is_active`, `created_at`, `updated_at`) VALUES (3, '学生', 'student', '学生用户，可参与实训案例', NULL, 1, '2025-05-28 10:25:56', '2025-05-28 10:25:56');
+INSERT INTO `user_roles` (`id`, `role_name`, `role_code`, `description`, `permissions`, `is_active`, `created_at`, `updated_at`) VALUES (4, '企业导师', 'mentor', '企业导师，可指导学生实训', NULL, 1, '2025-05-28 10:25:56', '2025-05-28 10:25:56');
