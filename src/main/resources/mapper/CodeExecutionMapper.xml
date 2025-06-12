@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cherrysigma.practise.dao.CodeExecutionMapper">
+
+    <resultMap id="BaseResultMap" type="com.cherrysigma.practise.entity.CodeExecution">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="language" property="language" jdbcType="VARCHAR"/>
+        <result column="code" property="code" jdbcType="LONGVARCHAR"/>
+        <result column="input" property="input" jdbcType="LONGVARCHAR"/>
+        <result column="output" property="output" jdbcType="LONGVARCHAR"/>
+        <result column="error" property="error" jdbcType="LONGVARCHAR"/>
+        <result column="status" property="status" jdbcType="VARCHAR"/>
+        <result column="execution_time" property="executionTime" jdbcType="BIGINT"/>
+        <result column="memory_usage" property="memoryUsage" jdbcType="BIGINT"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+        <result column="deleted" property="deleted" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, language, code, input, output, error, status, execution_time, memory_usage, create_time, update_time, deleted
+    </sql>
+
+</mapper> 
