@@ -39,7 +39,6 @@
             登录
           </router-link>
         </div>
-
         <div v-else-if="userRole === 'student'" class="flex justify-center space-x-4">
           <button
               @click="enrollCourse"
