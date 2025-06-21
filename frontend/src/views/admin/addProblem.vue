@@ -51,9 +51,9 @@ const generateProblemWithAI = async () => {
       problem.value.title = aiData.title || problem.value.title;
       problem.value.description = aiData.description || '';
       problem.value.constraints = aiData.constraints || '';
-      problem.value.examples = (aiData.testCases || []).map((tc) => ({
-        input: tc.input,
-        output: tc.output
+      problem.value.examples = problem.value.examples = aiData.testCases.map(tc => ({
+        input: typeof tc.input === 'object' ? JSON.stringify(tc.input) : tc.input,
+        output: typeof tc.output === 'object' ? JSON.stringify(tc.output) : tc.output
       }));
       success.value = 'AI 生成成功，可继续修改后提交';
     } else {

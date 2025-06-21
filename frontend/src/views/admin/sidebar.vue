@@ -76,7 +76,7 @@ const navigation = [
     current: false,
     children: [
       { name: '布置题目', href: '/admin/center/addProblem', current: false },
-      { name: '查看学生作答', href: '#', current: false },
+      { name: '查看学生作答', href: '/admin/center/codeInsight', current: false },
     ],
   },
   {

@@ -48,7 +48,7 @@
       <!-- 左侧题目列表 -->
       <div class="w-87 border-r border-gray-200 p-5 flex flex-col gap-5 overflow-y-auto">
         <!-- 题目列表卡片 -->
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200 flex-shrink-0">
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 flex-shrink-0 problem-list">
           <div class="px-4 py-3 border-b border-gray-200">
             <h3 class="text-lg font-medium text-gray-900">题目列表</h3>
           </div>
@@ -61,7 +61,6 @@
                 </svg>
                 <span class="ml-2 text-gray-600">加载题目中...</span>
               </div>
-              <span class="ml-2 text-gray-600">加载题目中...</span>
             </div>
             <div v-else-if="problems.length === 0" class="text-center py-5 text-gray-400">
               暂无题目
@@ -72,20 +71,20 @@
                   :key="problem.id"
                   class="p-4 border border-gray-200 rounded-lg cursor-pointer transition-all duration-300 flex justify-between items-center hover:border-blue-500 hover:bg-blue-50"
                   :class="{
-                  'border-blue-500 bg-blue-500 text-white': selectedProblem?.id === problem.id,
-                  'hover:border-blue-500 hover:bg-blue-50': selectedProblem?.id !== problem.id
-                }"
+            'border-blue-500 bg-blue-500 text-white': selectedProblem?.id === problem.id,
+            'hover:border-blue-500 hover:bg-blue-50': selectedProblem?.id !== problem.id
+          }"
                   @click="selectProblem(problem)"
               >
                 <div class="font-medium">{{ problem.title }}</div>
                 <div
                     class="px-2 py-1 rounded text-xs font-medium"
                     :class="{
-                    'bg-green-500 text-white': problem.difficulty.toLowerCase() === 'easy' && selectedProblem?.id !== problem.id,
-                    'bg-yellow-500 text-white': problem.difficulty.toLowerCase() === 'medium' && selectedProblem?.id !== problem.id,
-                    'bg-red-500 text-white': problem.difficulty.toLowerCase() === 'hard' && selectedProblem?.id !== problem.id,
-                    'bg-white bg-opacity-30 text-blue-800': selectedProblem?.id === problem.id
-                  }"
+              'bg-green-500 text-white': problem.difficulty.toLowerCase() === 'easy' && selectedProblem?.id !== problem.id,
+              'bg-yellow-500 text-white': problem.difficulty.toLowerCase() === 'medium' && selectedProblem?.id !== problem.id,
+              'bg-red-500 text-white': problem.difficulty.toLowerCase() === 'hard' && selectedProblem?.id !== problem.id,
+              'bg-white bg-opacity-30 text-blue-800': selectedProblem?.id === problem.id
+            }"
                 >
                   {{ problem.difficulty }}
                 </div>
@@ -93,7 +92,6 @@
             </div>
           </div>
         </div>
-
         <!-- 题目详情卡片 -->
         <div v-if="selectedProblem" class="bg-white rounded-lg shadow-sm border border-gray-200 flex-1 overflow-y-auto">
           <div class="px-4 py-3 border-b border-gray-200">
@@ -397,6 +395,26 @@ onUnmounted(() => {
 /* 自定义类用于特定的尺寸 */
 .w-87 {
   width: 350px;
+  max-height: 100%; /* Ensure it doesn't exceed the parent height */
+}
+
+.problem-list {
+  max-height: 400px; /* Set a maximum height for the problem list */
+  overflow-y: auto; /* Enable vertical scrolling */
+  padding-right: 8px; /* Add padding for better scroll visibility */
+}
+
+.problem-list::-webkit-scrollbar {
+  width: 6px; /* Customize scrollbar width */
+}
+
+.problem-list::-webkit-scrollbar-thumb {
+  background-color: #cbd5e0; /* Customize scrollbar color */
+  border-radius: 3px;
+}
+
+.problem-list::-webkit-scrollbar-thumb:hover {
+  background-color: #a0aec0; /* Darker color on hover */
 }
 
 .h-15 {

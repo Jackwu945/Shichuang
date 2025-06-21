@@ -28,6 +28,9 @@ Requirements:
 5. Output only valid JSON, do not wrap it with ```json or any markdown formatting.Do not include explanation, only output the JSON structure.
 6. Use Chinese to generate the question and others except of testCases.
 7. Return testCases as a **real JSON array**, not as a string.
+8. Choose input/output formatting according to standard algorithm problem styles:
+                  - Use line-based or tabular input for 2D arrays
+                  - Use traditional competition-style inputs
 Topic hint: %s
 """.formatted(difficulty, prompt);
     }
