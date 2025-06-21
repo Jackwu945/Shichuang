@@ -8,16 +8,26 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 import com.github.pagehelper.PageHelper;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 public class BookService {
 
     @Autowired
     private BookMapper bookMapper;
+    @Autowired
+    private FileStorageService fileStorageService;
+
 
     /**
      * 添加新图书
@@ -32,27 +42,20 @@ public class BookService {
      * 更新图书信息
      */
     public int updateBook(BookDTO bookDTO) {
-        // 先获取现有图书信息
         Book existingBook = bookMapper.selectById(bookDTO.getId());
         if (existingBook == null) {
             return 0;
         }
         
-        // 只更新非空字段
-        if (bookDTO.getTitle() != null) {
-            existingBook.setTitle(bookDTO.getTitle());
-        }
-        if (bookDTO.getAuthor() != null) {
-            existingBook.setAuthor(bookDTO.getAuthor());
-        }
-        if (bookDTO.getIsbn() != null) {
-            existingBook.setIsbn(bookDTO.getIsbn());
-        }
-        if (bookDTO.getPublisher() != null) {
-            existingBook.setPublisher(bookDTO.getPublisher());
-        }
-        if (bookDTO.getCategoryId() != null) {
-            existingBook.setCategoryId(bookDTO.getCategoryId());
+        // 更新所有字段，包括图片URL
+        existingBook.setTitle(bookDTO.getTitle());
+        existingBook.setAuthor(bookDTO.getAuthor());
+        existingBook.setIsbn(bookDTO.getIsbn());
+        existingBook.setPublisher(bookDTO.getPublisher());
+        existingBook.setCategoryId(bookDTO.getCategoryId());
+        
+        if (bookDTO.getImageUrl() != null) {
+            existingBook.setImageUrl(bookDTO.getImageUrl());
         }
         
         return bookMapper.update(existingBook);
@@ -99,4 +102,21 @@ public class BookService {
             .collect(Collectors.toList());
         return new PageInfo<>(bookDTOs);
     }
+
+    /**
+     * 查询所有图书（不分页）
+     */
+    public List<BookDTO> getAllBooks() {
+        List<Book> books = bookMapper.selectAllBooks();
+        return books.stream()
+                .map(book -> {
+                    BookDTO dto = new BookDTO();
+                    BeanUtils.copyProperties(book, dto);
+                    return dto;
+                })
+                .collect(Collectors.toList());
+    }
+
+
+
 }

@@ -24,7 +24,16 @@ public class BookDTO {
 
     private LocalDateTime createdAt;
 
+    private String imageUrl; // 新增封面图片URL字段
+
     // Getters and setters
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
     public Integer getId() {
         return id;
     }
