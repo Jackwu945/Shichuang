@@ -23,6 +23,7 @@ import ticketSt from "../views/student/ticketSt.vue";
 import filelib from "../views/admin/filelib.vue";
 import CodeEditor from "../views/CodeEditor.vue";
 import codeInsight from "../views/admin/codeInsight.vue";
+import addProblem from "../views/admin/addProblem.vue";
 
 
 const routes = [
@@ -103,6 +104,11 @@ const routes = [
         name: 'CodeInsight',
         component: codeInsight
       },
+      {
+        path:"addProblem",
+        name:"addProblem",
+        component: addProblem
+      }
     ]
   },
   {
@@ -151,7 +157,7 @@ const routes = [
         name: 'ChangePasswords',
         component: () => import('../views/ChangePassword.vue'),
         meta: { requiresAuth: true }
-      }
+      },
     ]
   },
   // 404 页面

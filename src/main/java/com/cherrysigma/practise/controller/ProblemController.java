@@ -1,12 +1,14 @@
 package com.cherrysigma.practise.controller;
 
-import com.cherrysigma.practise.vo.ApiResponse;
 import com.cherrysigma.practise.entity.Problem;
 import com.cherrysigma.practise.service.ProblemService;
+import com.cherrysigma.practise.vo.ApiResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/problems")
@@ -18,14 +20,13 @@ public class ProblemController {
 
     @GetMapping
     public ApiResponse<List<Problem>> getAllProblems() {
-        List<Problem> problems = null;
         try {
-            problems = problemService.getAll();
+            List<Problem> problems = problemService.getAll();
+            return ApiResponse.success(problems);
         } catch (Exception e) {
-            // print stacker trace for debugging
             e.printStackTrace();
+            return ApiResponse.error("获取题目列表失败");
         }
-        return ApiResponse.success(problems);
     }
 
     @GetMapping("/{id}")
@@ -39,11 +40,115 @@ public class ProblemController {
 
     @PostMapping
     public ApiResponse<Problem> createProblem(@RequestBody Problem problem) {
-        boolean success = problemService.save(problem);
-        if (success) {
-            return ApiResponse.success("题目创建成功", problem);
-        } else {
-            return ApiResponse.error("题目创建失败");
+        try {
+            boolean success = problemService.save(problem);
+            if (success) {
+                return ApiResponse.success("题目创建成功", problem);
+            } else {
+                return ApiResponse.error("题目创建失败");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ApiResponse.error("题目创建失败: " + e.getMessage());
+        }
+    }
+
+    @PutMapping("/{id}")
+    public ApiResponse<Problem> updateProblem(@PathVariable Long id, @RequestBody Problem problem) {
+        try {
+            problem.setId(id);
+            boolean success = problemService.updateById(problem);
+            if (success) {
+                return ApiResponse.success("题目更新成功", problem);
+            } else {
+                return ApiResponse.error("题目更新失败");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ApiResponse.error("题目更新失败: " + e.getMessage());
+        }
+    }
+
+    @DeleteMapping("/{id}")
+    public ApiResponse<Void> deleteProblem(@PathVariable Long id) {
+        try {
+            boolean success = problemService.removeById(id);
+            if (success) {
+                return ApiResponse.success("题目删除成功", null);
+            } else {
+                return ApiResponse.error("题目删除失败");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ApiResponse.error("题目删除失败: " + e.getMessage());
+        }
+    }
+
+    @GetMapping("/course/{courseId}")
+    public ApiResponse<List<Problem>> getProblemsByCourse(@PathVariable Long courseId) {
+        try {
+            List<Problem> problems = problemService.getProblemsByCourse(courseId);
+            return ApiResponse.success(problems);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ApiResponse.error("获取课程题目失败: " + e.getMessage());
+        }
+    }
+
+    @GetMapping("/teacher/{teacherId}")
+    public ApiResponse<List<Problem>> getProblemsByTeacher(@PathVariable Long teacherId) {
+        try {
+            List<Problem> problems = problemService.getProblemsByTeacher(teacherId);
+            return ApiResponse.success(problems);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ApiResponse.error("获取教师题目失败: " + e.getMessage());
+        }
+    }
+
+    @GetMapping("/details")
+    public ApiResponse<List<Map<String, Object>>> getProblemWithDetails() {
+        try {
+            List<Map<String, Object>> problems = problemService.getProblemWithDetails();
+            return ApiResponse.success(problems);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ApiResponse.error("获取题目详情失败: " + e.getMessage());
+        }
+    }
+
+    @GetMapping("/stats")
+    public ApiResponse<Map<String, Object>> getProblemsStats() {
+        try {
+            Map<String, Object> stats = new HashMap<>();
+            long totalProblems = problemService.count();
+            stats.put("totalProblems", totalProblems);
+            return ApiResponse.success(stats);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ApiResponse.error("获取题目统计失败: " + e.getMessage());
+        }
+    }
+
+    @GetMapping("/search")
+    public ApiResponse<List<Problem>> searchProblems(
+            @RequestParam(required = false) String title,
+            @RequestParam(required = false) String difficulty,
+            @RequestParam(required = false) Long courseId,
+            @RequestParam(required = false) Long teacherId) {
+
+        Map<String, Object> params = new HashMap<>();
+        if (title != null && !title.isEmpty()) params.put("title", title);
+        if (difficulty != null && !difficulty.isEmpty()) params.put("difficulty", difficulty);
+        if (courseId != null) params.put("courseId", courseId);
+        if (teacherId != null) params.put("teacherId", teacherId);
+
+        try {
+            List<Problem> problems = problemService.listByCondition(params);
+            return ApiResponse.success(problems);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ApiResponse.error("搜索题目失败: " + e.getMessage());
         }
     }
 }
