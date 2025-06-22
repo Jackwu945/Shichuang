@@ -23,6 +23,10 @@ public class Problem {
 
     private String constraints;
 
+    private Long courseId;
+
+    private Long teacherId;
+
     @TableField(fill = FieldFill.INSERT)
     private LocalDateTime createTime;
 
@@ -31,4 +35,4 @@ public class Problem {
 
     @TableLogic
     private Integer deleted;
-} 
+}

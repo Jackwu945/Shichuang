@@ -12,39 +12,44 @@
         <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
         <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
         <result column="deleted" property="deleted" jdbcType="INTEGER"/>
+        <result column="course_id" property="courseId" jdbcType="BIGINT"/>
+        <result column="teacher_id" property="teacherId" jdbcType="BIGINT"/>
     </resultMap>
 
     <sql id="Base_Column_List">
-        id, title, description, difficulty, examples, constraints, create_time, update_time, deleted
+        id, title, description, difficulty, examples, constraints, create_time, update_time, deleted, course_id, teacher_id
     </sql>
-    <select id="selectList" resultMap="BaseResultMap">
-        SELECT
-        <include refid="Base_Column_List"/>
-        FROM problem
-        <where>
-            <if test="title != null and title != ''">
-                AND title LIKE CONCAT('%', #{title}, '%')
-            </if>
-            <if test="difficulty != null">
-                AND difficulty = #{difficulty}
-            </if>
-        </where>
-        ORDER BY id DESC
-    </select>
+
+    <!-- Add this inside your mapper element -->
+    <insert id="insert" parameterType="com.cherrysigma.practise.entity.Problem" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO problems (
+            title, description, difficulty, examples, constraints,
+            create_time, update_time, deleted, course_id, teacher_id
+        )
+        VALUES (
+                   #{title}, #{description}, #{difficulty}, #{examples}, #{constraints},
+                   NOW(), NOW(), 0, #{courseId}, #{teacherId}
+               )
+    </insert>
 
     <select id="selectProblemList" resultMap="BaseResultMap">
         SELECT
         <include refid="Base_Column_List"/>
         FROM problems
-        <where>
-            <if test="param.title != null and param.title != ''">
-                AND title LIKE CONCAT('%', #{param.title}, '%')
-            </if>
-            <if test="param.difficulty != null">
-                AND difficulty = #{param.difficulty}
-            </if>
-        </where>
-        ORDER BY id DESC
+        WHERE deleted = 0
+        <if test="param.title != null and param.title != ''">
+            AND title LIKE CONCAT('%', #{param.title}, '%')
+        </if>
+        <if test="param.difficulty != null and param.difficulty != ''">
+            AND difficulty = #{param.difficulty}
+        </if>
+        <if test="param.courseId != null">
+            AND course_id = #{param.courseId}
+        </if>
+        <if test="param.teacherId != null">
+            AND teacher_id = #{param.teacherId}
+        </if>
+        ORDER BY create_time DESC
     </select>
 
     <select id="getAllProblems" resultMap="BaseResultMap">
@@ -52,7 +57,22 @@
         <include refid="Base_Column_List"/>
         FROM problems
         WHERE deleted = 0
-        ORDER BY id DESC
+        ORDER BY create_time DESC
     </select>
 
-</mapper> 
+    <select id="getProblemsByCourseId" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM problems
+        WHERE course_id = #{courseId} AND deleted = 0
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="getProblemsByTeacherId" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM problems
+        WHERE teacher_id = #{teacherId} AND deleted = 0
+        ORDER BY create_time DESC
+    </select>
+</mapper>

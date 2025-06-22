@@ -66,7 +66,7 @@ const formatDate = (dateString) => {
         </tbody>
       </table>
 
-      <div v-if="submissions.length === 0" class="no-data">
+      <div v-if="submissions && submissions.length === 0" class="no-data">
         暂无提交记录
       </div>
     </div>

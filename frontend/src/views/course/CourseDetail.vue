@@ -44,13 +44,22 @@
               @click="enrollCourse"
               :disabled="isEnrolled"
               :class="[
-        'px-6 py-2 rounded font-semibold',
-        isEnrolled
-          ? 'bg-gray-300 text-gray-600 cursor-not-allowed'
-          : 'bg-green-500 hover:bg-green-600 text-white'
-      ]"
+      'px-6 py-2 rounded font-semibold relative',
+      isEnrolled
+        ? 'bg-gray-300 text-gray-600 cursor-not-allowed'
+        : 'bg-green-500 hover:bg-green-600 text-white'
+    ]"
+              :title="isEnrolled ? '如需退课，请前往我的课程' : '选课后才能查看课程资料'"
           >
-            {{ isEnrolled ? '已选课' : '选课' }}
+          {{ isEnrolled ? '已选课' : '选课' }}
+          <!-- Tooltip that appears on hover when enrolled -->
+          <span
+              v-if="isEnrolled"
+              class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-1 bg-gray-800 text-white text-xs rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity"
+              style="opacity: 0; pointer-events: none;"
+          >
+        如需退课，请前往"我的课程"
+    </span>
           </button>
 
           <button
@@ -102,6 +111,69 @@
               {{ tab.name }}
             </li>
           </ul>
+
+          <div v-if="activeTab === 'exercises'" class="course-exercises">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">课程练习</h3>
+
+            <!-- Not logged in -->
+            <div v-if="!isLoggedIn" class="py-8 text-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <p class="text-gray-600 mb-3">请登录后查看课程练习</p>
+              <router-link to="/login" class="inline-block bg-blue-500 hover:bg-blue-600 text-white font-semibold px-4 py-2 rounded">
+                登录
+              </router-link>
+            </div>
+
+            <!-- Student not enrolled -->
+            <div v-else-if="userRole === 'student' && !isEnrolled" class="py-8 text-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              <p class="text-gray-600 mb-3">选课后才能查看课程练习</p>
+              <button
+                  @click="enrollCourse"
+                  class="inline-block bg-green-500 hover:bg-green-600 text-white font-semibold px-4 py-2 rounded"
+              >
+                立即选课
+              </button>
+            </div>
+
+            <!-- Enrolled student or teacher can see exercises -->
+            <div v-else class="py-4">
+              <div class="mb-6">
+                <router-link
+                    :to="`/code-editor?courseid=${course.id}`"
+                    class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                  </svg>
+                  进入编程实验室
+                </router-link>
+              </div>
+
+              <div class="bg-blue-50 rounded-lg p-4 mb-4">
+                <div class="flex items-start">
+                  <div class="flex-shrink-0">
+                    <svg class="h-5 w-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                    </svg>
+                  </div>
+                  <div class="ml-3">
+                    <h3 class="text-sm font-medium text-blue-800">关于课程练习</h3>
+                    <div class="mt-2 text-sm text-blue-700">
+                      <p>
+                        在编程实验室中，您可以进行编程练习，提交代码并获取即时反馈。点击上方按钮进入编程环境。
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div v-if="activeTab === 'materials'" class="course-materials">
             <h3 class="text-lg font-semibold text-gray-800 mb-4">课程资料</h3>
 
@@ -305,6 +377,7 @@ const materialError = ref('');
 const isTeacherOfCourse = ref(false);
 
 const course = ref({
+  id:'',
   imageUrl: '',
   name: 'Loading...',
   teacherName: '',
@@ -531,6 +604,7 @@ onMounted(() => {
 
 const tabs = ref([
   { id: 'materials', name: '课程资料' },
+  { id: 'exercises', name: '课程练习' },
   { id: 'outline', name: '课程大纲' },
   // Add more tabs as needed
 ]);
@@ -626,7 +700,7 @@ const enrollCourse = async () => {
     });
     isEnrolled.value = true;
     course.value.enrolledCount++;
-    alert('选课成功！');
+    alert('选课成功！如需其他课程操作，请移步课程中心！');
   } catch (err) {
     alert('选课失败: ' + (err.response?.data?.message || err.message));
   }

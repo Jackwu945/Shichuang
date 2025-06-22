@@ -17,7 +17,7 @@ public class FileUploadController {
 
     @PostMapping("/upload/image")  // 图片上传：头像、课程封面等
     public ResponseEntity<String> uploadImage(@RequestParam("file") MultipartFile file) {
-        final long MAX_FSIZE = 1024 * 1024; // 1MB
+        final long MAX_FSIZE = 1024 * 1024 * 5; // 5MB
         // check file size
         if (file.getSize() > MAX_FSIZE) {
             throw new BusinessException("文件大小超过限制，最大允许1MB");

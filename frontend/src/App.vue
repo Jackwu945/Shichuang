@@ -1,6 +1,6 @@
 <template>
-  <div class="h-16">
-    <nav class="bg-white shadow-md px-6 py-4">
+  <div>
+    <nav class="bg-white shadow-md px-6 py-2">
       <div class="container mx-auto flex flex-wrap items-center justify-between">
         <div class="flex items-center">
           <span class="text-xl font-bold text-blue-600">实创星途</span>
@@ -16,13 +16,6 @@
           <router-link to="/books"
                        class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium"
                        active-class="text-blue-600 font-bold border-b-2 border-blue-600">图书库</router-link>
-          <router-link to="/code-editor"
-                       class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium"
-                       active-class="text-blue-600 font-bold border-b-2 border-blue-600">代码编辑器</router-link>
-          <!-- Welcome message for logged in users -->
-          <div v-if="isLoggedIn && userName" class="px-3 py-2 text-blue-600 font-medium">
-            {{ getTimeBasedGreeting() }}！{{ userName }}
-          </div>
 
           <template v-if="!isLoggedIn">
             <router-link to="/login"
@@ -39,25 +32,57 @@
             <router-link to="/admin/books"
                          class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium"
                          active-class="text-blue-600 font-bold border-b-2 border-blue-600">图书管理</router-link>
-            <router-link to="/admin/center"
+            <router-link to="/admin/center/codeInsight"
                          class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium"
-                         >管理员中心</router-link>
+                         active-class="text-blue-600 font-bold border-b-2 border-blue-600">实训管理</router-link>
           </template>
 
           <template v-else-if="userRole === 'student'">
             <router-link to="/student/center"
                          class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium">个人中心</router-link>
+            <router-link to="/code-editor"
+                         class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium"
+                         active-class="text-blue-600 font-bold border-b-2 border-blue-600">代码练习</router-link>
             <router-link to="/announcements"
                          class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">查看公告</router-link>
           </template>
         </div>
 
         <template v-if="isLoggedIn">
-          <button @click="logout"
-                  class="px-3 py-2 text-gray-700 hover:text-red-600 transition-colors duration-300 font-medium">
-            退出登录
-          </button>
+          <div class="relative group px-3 py-2 cursor-pointer text-blue-600 font-medium">
+            <div class="flex items-center space-x-1">
+              <span>{{ getTimeBasedGreeting() }}！{{ userName }}</span>
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.293l3.71-4.06a.75.75 0 111.08 1.04l-4.25 4.65a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+              </svg>
+            </div>
+
+            <!-- Dropdown menu -->
+            <div class="dropdown-menu hidden group-hover:block">
+              <router-link
+                  v-if="userRole === 'admin'"
+                  to="/admin/center"
+                  class="block"
+              >
+                管理员中心
+              </router-link>
+              <router-link
+                  v-else-if="userRole === 'student'"
+                  to="/student/center"
+                  class="block"
+              >
+                学生中心
+              </router-link>
+              <button
+                  @click="logout"
+                  class="block"
+              >
+                退出登录
+              </button>
+            </div>
+          </div>
         </template>
+
       </div>
 
       <div class="md:hidden">
@@ -94,8 +119,6 @@
                        class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">公告管理</router-link>
           <router-link to="/admin/books"
                        class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">图书管理</router-link>
-          <router-link to="/admin/center"
-                       class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">管理员中心</router-link>
         </template>
 
         <template v-else-if="userRole === 'student'">
@@ -202,3 +225,53 @@ onMounted(() => {
   checkLoginStatus();
 });
 </script>
+<style>
+/* Dropdown menu container */
+.group:hover .group-hover\\:block {
+  display: block;
+}
+
+.group-hover\\:block {
+  display: none;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  margin-top: 0.5rem;
+  width: 12rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.375rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 50;
+  overflow: hidden;
+}
+
+/* Dropdown menu items */
+.dropdown-menu a,
+.dropdown-menu button {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+  color: #4a5568;
+  background-color: #ffffff;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu button:hover {
+  background-color: #f7fafc;
+  color: #2b6cb0;
+}
+
+.dropdown-menu a:focus,
+.dropdown-menu button:focus {
+  outline: none;
+  background-color: #ebf8ff;
+  color: #2c5282;
+}
+</style>

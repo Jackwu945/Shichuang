@@ -19,36 +19,60 @@
     const toggleFavorite = async (course) => {
       try {
         const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-        const action = course.favorite ? 'unfavorite' : 'favorite';
 
-        const response = await axios.get(`http://localhost:8080/api/enrollments/student/fav/status/${action}`, null, {
-          headers: {
-            'Authorization': token
-          },
-          params: {
-            courseId: course.id
-          }
-        });
-
-        if (response.data && response.data.success) {
-          // Update local data
-          if (action === 'favorite') {
-            course.favorite = true;
-            // Add to favorites if not already there
-            if (!favoriteCourses.value.some(c => c.id === course.id)) {
-              favoriteCourses.value.push(course);
-            }
-          } else {
-            course.favorite = false;
-            // Remove from favorites
+        if (course.favorite) {
+          // Remove from favorites
+          await axios.delete(`http://localhost:8080/api/enrollments/student/fav/${course.id}`, {
+            headers: { Authorization: token }
+          });
+          course.favorite = false;
+          // Remove from favorites list if we're on the favorites tab
+          if (activeTab.value === 'favorites') {
             favoriteCourses.value = favoriteCourses.value.filter(c => c.id !== course.id);
           }
         } else {
-          error.value = response.data?.message || `${action === 'favorite' ? '收藏' : '取消收藏'}课程失败`;
+          // Add to favorites
+          await axios.post(`http://localhost:8080/api/enrollments/student/fav/add/${course.id}`, {}, {
+            headers: { Authorization: token }
+          });
+          course.favorite = true;
+          // Add to favorites list if not already there
+          if (!favoriteCourses.value.some(c => c.id === course.id)) {
+            favoriteCourses.value.push(course);
+          }
         }
       } catch (err) {
-        console.error(`Error toggling favorite status:`, err);
-        error.value = '操作失败';
+        console.error('Error toggling favorite status:', err);
+        alert('操作失败: ' + (err.response?.data?.message || err.message));
+      }
+    };
+
+    const unenrollFromCourse = async (course) => {
+      try {
+        if (!confirm(`确定要退出课程"${course.courseName}"吗？`)) {
+          return;
+        }
+
+        const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
+
+        // Call the API endpoint to unenroll
+        await axios.delete(`http://localhost:8080/api/enrollments/unenroll/${course.id}`, {
+          headers: { Authorization: token }
+        });
+
+        // Remove the course from enrolledCourses list
+        enrolledCourses.value = enrolledCourses.value.filter(c => c.id !== course.id);
+
+        // If the course is also in favorites, update its enrolled status
+        const favoriteIndex = favoriteCourses.value.findIndex(c => c.id === course.id);
+        if (favoriteIndex !== -1) {
+          favoriteCourses.value[favoriteIndex].enrolled = false;
+        }
+
+        alert('退课成功');
+      } catch (err) {
+        console.error('Error unenrolling from course:', err);
+        alert('退课失败: ' + (err.response?.data?.message || err.message));
       }
     };
 
@@ -210,10 +234,16 @@
                   <div>{{ course.currentStudents || 0 }}/{{ course.maxStudents }}</div>
                 </div>
 
-                <div class="mt-4 pt-4 border-t border-gray-100">
+                <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between">
                   <button
-                    @click="navigateToCourseDetail(course.id)"
-                    class="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md text-center"
+                      @click.stop="unenrollFromCourse(course)"
+                      class="py-2 px-3 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 rounded-md text-sm"
+                  >
+                    退课
+                  </button>
+                  <button
+                      @click="navigateToCourseDetail(course.id)"
+                      class="py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-md text-center"
                   >
                     学习课程
                   </button>
