@@ -70,6 +70,11 @@ const routes = [
         component: () => import('../views/admin/BookManagement.vue'),
       },
       {
+        path: '/admin/categories',
+        name: 'CategoryManagement',
+        component: () => import('../views/admin/Categories.vue'),
+      },
+      {
         path: '',              // 空路径，匹配 /admin/center
         component: CenterHomePage,  // 概览页组件
       },

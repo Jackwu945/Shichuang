@@ -3,29 +3,19 @@
 <mapper namespace="com.cherrysigma.practise.dao.BookMapper">
 
     <insert id="insert" parameterType="com.cherrysigma.practise.entity.Book" useGeneratedKeys="true" keyProperty="id">
-        INSERT INTO books(title, author, isbn, publisher, category_id)
-        VALUES(#{title}, #{author}, #{isbn}, #{publisher}, #{categoryId})
+        INSERT INTO books(title, author, isbn, publisher, category_id, image_url)
+        VALUES(#{title}, #{author}, #{isbn}, #{publisher}, #{categoryId}, #{imageUrl})
     </insert>
 
     <update id="update" parameterType="com.cherrysigma.practise.entity.Book">
         UPDATE books
-        <set>
-            <if test="title != null">
-                title = #{title},
-            </if>
-            <if test="author != null">
-                author = #{author},
-            </if>
-            <if test="publisher != null">
-                publisher = #{publisher},
-            </if>
-            <if test="isbn != null">
-                isbn = #{isbn},
-            </if>
-            <if test="categoryId != null">
-                category_id = #{categoryId},
-            </if>
-        </set>
+        SET
+            title = #{title},
+            author = #{author},
+            isbn = #{isbn},
+            publisher = #{publisher},
+            category_id = #{categoryId},
+            image_url = #{imageUrl}
         WHERE id = #{id}
     </update>
 
@@ -41,14 +31,24 @@
             isbn,
             publisher,
             category_id as categoryId,
-            created_at as createdAt
+            created_at as createdAt,
+            image_url as imageUrl
         FROM books
         WHERE id = #{id}
     </select>
 
 
     <select id="queryByConditions" resultType="com.cherrysigma.practise.entity.Book">
-        SELECT * FROM books
+        SELECT 
+            id,
+            title,
+            author,
+            isbn,
+            publisher,
+            category_id as categoryId,
+            created_at as createdAt,
+            image_url as imageUrl
+        FROM books
         <where>
             <if test="title != null and title != ''">
                 AND title LIKE CONCAT('%', #{title}, '%')
@@ -65,6 +65,20 @@
 
     <select id="countByIsbn" parameterType="java.lang.String" resultType="java.lang.Integer">
         SELECT COUNT(*) FROM books WHERE isbn = #{isbn}
+    </select>
+
+    <!-- 新增查询所有图书的SQL -->
+    <select id="selectAllBooks" resultType="com.cherrysigma.practise.entity.Book">
+        SELECT
+            id,
+            title,
+            author,
+            isbn,
+            publisher,
+            category_id as categoryId,
+            created_at as createdAt,
+            image_url as imageUrl
+        FROM books
     </select>
 
 </mapper>
