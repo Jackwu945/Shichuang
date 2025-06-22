@@ -23,7 +23,7 @@ public class EnrollController {
     private StudentCourseService studentCourseService;
 
     /**
-     * Check if a student is enrolled in a specific course
+     * 查询学生是否已选修某课程
      */
     @GetMapping("/student/status/{courseId}")
     public ResultVO<Boolean> checkEnrollmentStatus(@PathVariable Long courseId,
@@ -37,7 +37,7 @@ public class EnrollController {
     }
 
     /**
-     * Check if a student has favorited a specific course
+     * 检查学生是否已收藏某课程
      */
     @GetMapping("/student/fav/status/{courseId}")
     public ResultVO<Boolean> checkFavoriteStatus(@PathVariable Long courseId,
@@ -54,7 +54,7 @@ public class EnrollController {
     }
 
     /**
-     * Enroll a student in a course
+     * 学生选修课程
      */
     @PostMapping("/enroll/{courseId}")
     public ResultVO<Void> enrollCourse(@PathVariable Long courseId,
@@ -72,7 +72,25 @@ public class EnrollController {
     }
 
     /**
-     * Remove a course from student's favorites
+     * 学生退出课程
+     */
+    @DeleteMapping("/unenroll/{courseId}")
+    public ResultVO<Void> unenrollFromCourse(@PathVariable Long courseId,
+                                             @RequestHeader("Authorization") String token) {
+        Integer userId = JwtUtil.getUserIdFromToken(token);
+        if (userId == null) {
+            return ResultVO.fail("未授权访问");
+        }
+        boolean success = studentCourseService.unenrollStudent(userId.longValue(), courseId);
+        if (success) {
+            return ResultVO.success(null);
+        } else {
+            return ResultVO.fail("退课失败");
+        }
+    }
+
+    /**
+     * 删除学生收藏的课程
      */
     @DeleteMapping("/student/fav/{courseId}")
     public ResultVO<Boolean> removeFavorite(@PathVariable Long courseId,
@@ -90,7 +108,7 @@ public class EnrollController {
     }
 
     /**
-     * Add a course to student's favorites
+     * 增加学生收藏的课程
      */
     @PostMapping("/student/fav/add/{courseId}")
     public ResultVO<Boolean> addFavorite(@PathVariable Long courseId,
@@ -107,7 +125,7 @@ public class EnrollController {
         }
     }
     /**
-     * Get all favorite courses for a student
+     * 获取学生收藏的课程列表
      */
     @GetMapping("/student/fav")
     public ResultVO<List<CourseDTO>> getFavoritesByStudent(
@@ -120,7 +138,7 @@ public class EnrollController {
         return ResultVO.success(favorites);
     }
     /**
-     * Get all courses for a student
+     * 获取学生选修的课程列表
      */
     @GetMapping("/student/courses")
     public ResultVO<List<CourseDTO>> getStudentCourses(

@@ -82,7 +82,6 @@ const login = async () => {
       error.value = response.data.message || '登陆失败';
     }
   } catch (err) {
-    alert(err)
     error.value = err.response?.data?.message || '网络故障，请稍后再试';
   }
 };

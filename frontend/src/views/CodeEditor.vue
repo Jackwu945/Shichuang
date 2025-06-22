@@ -4,6 +4,27 @@
     <header class="bg-white border-b border-gray-200 px-5 h-15 flex items-center justify-between">
       <h1 class="text-2xl font-bold text-blue-500 m-0">代码实训</h1>
       <div class="flex items-center gap-4">
+        <div class="flex items-center gap-4">
+          <!-- 模式选择下拉框 -->
+          <div class="relative mode-dropdown">
+            <template v-if="showCourseDropdown">
+              <select
+                  v-model="selectedCourse"
+                  class="flex items-center gap-2 bg-white border border-gray-300 rounded px-4 py-2 text-gray-700 hover:bg-gray-50"
+              >
+                <option v-for="course in courses" :key="course.value" :value="course.value">
+                  {{ course.label }}
+                </option>
+              </select>
+            </template>
+            <template v-else>
+              <div class="flex items-center gap-2 bg-white border border-gray-300 rounded px-4 py-2 text-gray-700">
+                课程: {{ courseName }}
+              </div>
+            </template>
+          </div>
+
+          <!-- 语言选择下拉框 -->
           <div class="relative language-dropdown">
             <button
                 @click="showLanguageDropdown = !showLanguageDropdown"
@@ -29,6 +50,7 @@
               </div>
             </div>
           </div>
+        </div>
         <button
             @click="runCode"
             :disabled="isRunning"
@@ -71,20 +93,21 @@
                   :key="problem.id"
                   class="p-4 border border-gray-200 rounded-lg cursor-pointer transition-all duration-300 flex justify-between items-center hover:border-blue-500 hover:bg-blue-50"
                   :class="{
-            'border-blue-500 bg-blue-500 text-white': selectedProblem?.id === problem.id,
-            'hover:border-blue-500 hover:bg-blue-50': selectedProblem?.id !== problem.id
-          }"
+        'border-blue-500 bg-blue-500 text-white': selectedProblem?.id === problem.id,
+        'hover:border-blue-500 hover:bg-blue-50': selectedProblem?.id !== problem.id
+      }"
                   @click="selectProblem(problem)"
               >
                 <div class="font-medium">{{ problem.title }}</div>
                 <div
+                    v-if="problem.id !== 'free'"
                     class="px-2 py-1 rounded text-xs font-medium"
                     :class="{
-              'bg-green-500 text-white': problem.difficulty.toLowerCase() === 'easy' && selectedProblem?.id !== problem.id,
-              'bg-yellow-500 text-white': problem.difficulty.toLowerCase() === 'medium' && selectedProblem?.id !== problem.id,
-              'bg-red-500 text-white': problem.difficulty.toLowerCase() === 'hard' && selectedProblem?.id !== problem.id,
-              'bg-white bg-opacity-30 text-blue-800': selectedProblem?.id === problem.id
-            }"
+          'bg-green-500 text-white': problem.difficulty.toLowerCase() === 'easy' && selectedProblem?.id !== problem.id,
+          'bg-yellow-500 text-white': problem.difficulty.toLowerCase() === 'medium' && selectedProblem?.id !== problem.id,
+          'bg-red-500 text-white': problem.difficulty.toLowerCase() === 'hard' && selectedProblem?.id !== problem.id,
+          'bg-white bg-opacity-30 text-blue-800': selectedProblem?.id === problem.id
+        }"
                 >
                   {{ problem.difficulty }}
                 </div>
@@ -102,7 +125,7 @@
               <h4 class="text-blue-500 font-medium mb-2">问题描述：</h4>
               <p class="text-gray-700">{{ selectedProblem.description }}</p>
             </div>
-            <div>
+            <div v-if="selectedProblem.id !== 'free' && selectedProblem.examples && selectedProblem.examples.length > 0">
               <h4 class="text-blue-500 font-medium mb-2">示例：</h4>
               <div
                   v-for="(example, index) in selectedProblem.examples"
@@ -184,11 +207,11 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, watch } from 'vue'
 import * as monaco from 'monaco-editor'
-import { VideoPlay, SuccessFilled, CircleCloseFilled, Loading } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
-import { executeCode, getProblems } from '../api/code'
+import {executeCode, getProblems, getProblemsByCourseId, getStudentCourses} from '../api/code'
+import { ref, onMounted, onUnmounted, watch, computed } from 'vue'
+import { useRoute } from 'vue-router'
 
 // 响应式数据
 const selectedLanguage = ref('python')
@@ -198,16 +221,30 @@ const executionResult = ref(null)
 const editorContainer = ref(null)
 const problems = ref([])
 const loading = ref(false)
+const courses = ref([{ label: '自由模式', value: 'free' }]) // Default option
+// Get the current route
+const route = useRoute()
 let editor = null
+// Modified course selection handling
+const showCourseDropdown = ref(true) // Control dropdown visibility
+const courseName = ref('自由模式') // For displaying course name when dropdown is hidden
+
 // For dropdown functionality
 const showLanguageDropdown = ref(false)
 
+// Check for CourseId parameter in URL
+const getInitialCourseId = () => {
+  const courseId = route.query.courseid
+  return courseId || 'free'
+}
+const selectedCourse = ref(getInitialCourseId()) // Default selected value
 // Method to select language and hide dropdown
 const selectLanguage = (lang) => {
   selectedLanguage.value = lang
   showLanguageDropdown.value = false
   event.stopPropagation() // Add this line
 }
+
 
 
 // 默认代码模板
@@ -258,6 +295,8 @@ const loadProblems = async () => {
     loading.value = false
   }
 }
+
+
 
 // 选择题目
 const selectProblem = (problem) => {
@@ -355,39 +394,124 @@ watch(selectedLanguage, (newLang) => {
   }
 })
 
+// Load problems based on selected course
+const loadProblemsByCourse = async (courseId) => {
+  loading.value = true
+  try {
+    if (courseId === 'free') {
+      // Free mode - show only one task
+      problems.value = [{
+        id: 'free',
+        title: '自由模式',
+        description: '在自由模式下，您可以编写任何代码并运行，无需解决特定问题。',
+        difficulty: 'Easy',
+        examples: []
+      }]
+      selectedProblem.value = problems.value[0]
+    } else {
+      // Course mode - fetch problems for the selected course
+      const result = await getProblemsByCourseId(courseId)
+
+      if (result && result.data) {
+        // Ensure we're processing the data correctly
+        const problemList = Array.isArray(result.data) ? result.data : []
+
+        problems.value = problemList.map(problem => {
+          try {
+            const examples = problem.examples ? JSON.parse(problem.examples) : []
+            return { ...problem, examples }
+          } catch (error) {
+            console.error(`Failed to parse examples for problem ${problem.id}:`, error)
+            return { ...problem, examples: [] }
+          }
+        })
+
+        // Select the first problem if available
+        if (problems.value.length > 0) {
+          selectedProblem.value = problems.value[0]
+        } else {
+          selectedProblem.value = null
+        }
+      } else {
+        problems.value = []
+        selectedProblem.value = null
+        console.error('Invalid response format:', result)
+      }
+    }
+  } catch (error) {
+    console.error('Error loading problems:', error)
+    ElMessage.error('加载题目失败：' + error.message)
+    problems.value = []
+    selectedProblem.value = null
+  } finally {
+    loading.value = false
+  }
+}
+
+// Watch for course selection changes
+watch(selectedCourse, (newCourseId) => {
+  loadProblemsByCourse(newCourseId);
+});
+
 // 生命周期
 onMounted(async () => {
-  // Add to onMounted
+  // Add click handler for dropdown
   document.addEventListener('click', (e) => {
     const dropdown = document.querySelector('.language-dropdown')
     if (dropdown && !dropdown.contains(e.target)) {
       showLanguageDropdown.value = false
     }
   })
-  await loadProblems()
 
+
+  // Fetch student courses
+  try {
+    const result = await getStudentCourses()
+    // Ensure result.data is an array
+    if (Array.isArray(result.data)) {
+      const fetchedCourses = result.data.map(course => ({
+        label: course.courseName,
+        value: course.id
+      }))
+      courses.value = [{ label: '自由模式', value: 'free' }].concat(fetchedCourses)
+
+      // Check if CourseId from URL exists in the fetched courses
+      const courseIdFromUrl = route.query.CourseId
+      if (courseIdFromUrl) {
+        const matchingCourse = courses.value.find(c => c.value.toString() === courseIdFromUrl.toString())
+
+        if (matchingCourse) {
+          // Valid course ID found
+          selectedCourse.value = matchingCourse.value
+          courseName.value = matchingCourse.label
+          showCourseDropdown.value = false
+        } else {
+          // Invalid course ID - default to free mode
+          selectedCourse.value = 'free'
+          showCourseDropdown.value = true
+        }
+      }
+    } else {
+      console.error('Expected an array but got:', typeof result.data, result.data)
+    }
+  } catch (error) {
+    console.error('Failed to load courses:', error)
+  }
+
+  // Load problems based on the initially selected course
+  await loadProblemsByCourse(selectedCourse.value)
+
+  // Initialize editor
   setTimeout(() => {
     initEditor()
   }, 200)
 
+  // Add resize handler
   window.addEventListener('resize', () => {
     if (editor) {
       editor.layout()
     }
   })
-})
-
-onUnmounted(() => {
-  window.removeEventListener('resize', () => {
-    if (editor) {
-      editor.layout()
-    }
-  })
-
-  if (editor) {
-    editor.dispose()
-  }
-  document.removeEventListener('click', () => {})
 })
 </script>
 
@@ -435,5 +559,16 @@ onUnmounted(() => {
 
 .max-h-100 {
   max-height: 400px;
+}
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.gap-4 {
+  gap: 1rem; /* Adjust spacing as needed */
 }
 </style>

@@ -55,4 +55,20 @@ package com.cherrysigma.practise.service;
             }
             return false;
         }
+        /**
+         * 学生退出课程
+         * @param studentId 学生ID
+         * @param courseId 课程ID
+         * @return 退课是否成功
+         */
+        public boolean unenrollStudent(Long studentId, Long courseId) {
+            // Check if student is enrolled in the course
+            if (!isStudentEnrolled(studentId, courseId)) {
+                return false;
+            }
+
+            // Remove the enrollment
+            int result = studentCourseMapper.deleteStudentCourseRecord(studentId, courseId);
+            return result > 0;
+        }
     }
