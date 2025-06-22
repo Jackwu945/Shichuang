@@ -43,18 +43,15 @@
           </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200">
-          <tr v-for="book in books" :key="book.id"><!-- 在表格中修改图片显示 -->
-            <!-- 在表格中修改图片显示 -->
+          <tr v-for="book in books" :key="book.id">
             <td class="px-6 py-4 whitespace-nowrap">
-              <div class="h-16 w-16 rounded-md overflow-hidden">
-                <img v-if="book.imageUrl" :src="getBookImageUrl(book.imageUrl)" class="h-full w-full object-cover"
-                  alt="封面" />
-                <div v-else class="h-full w-full bg-gray-200 flex items-center justify-center rounded-md">
-                  <!-- 默认占位符 -->
-                </div>
+              <div class="h-16 w-16 rounded-md overflow-hidden flex items-center justify-center bg-gray-100">
+                <img v-if="book.imageUrl" :src="getBookImageUrl(book.imageUrl)" class="h-full w-full object-cover" alt="封面" />
+                <svg v-else class="h-10 w-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
               </div>
             </td>
-
             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ book.title }}</td>
             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ book.author }}</td>
             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ book.publisher }}</td>
@@ -129,7 +126,7 @@
               class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
           </div>
 
-          <!-- 新增图片上传组件 -->
+          <!-- 图片上传组件 -->
           <div class="mb-4">
             <label class="block text-gray-700 text-sm font-bold mb-2">封面图片</label>
             <div class="flex items-center">
@@ -138,14 +135,12 @@
                 class="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300">
                 选择图片
               </button>
-              <div v-if="previewImage" class="ml-4">
-                <img :src="previewImage" class="h-20 w-20 object-cover rounded-md">
-              </div>
-              <div v-else-if="currentBook.imageUrl" class="ml-4">
-                <img
-                    :src="getBookImageUrl(currentBook.imageUrl)"
-                    class="h-20 w-20 object-cover rounded-md"
-                />
+              <div class="ml-4 h-20 w-20 rounded-md overflow-hidden flex items-center justify-center bg-gray-100">
+                <img v-if="previewImage" :src="previewImage" class="h-full w-full object-cover">
+                <img v-else-if="currentBook.imageUrl" :src="getBookImageUrl(currentBook.imageUrl)" class="h-full w-full object-cover">
+                <svg v-else class="h-10 w-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
               </div>
             </div>
           </div>
@@ -162,7 +157,6 @@
         </form>
       </div>
     </div>
-
   </div>
 </template>
 
@@ -197,6 +191,9 @@ const searchParams = ref({
   author: '',
   categoryId: null
 });
+
+const previewImage = ref('');
+const imageFile = ref(null);
 
 // 获取图书列表
 const fetchBooks = async () => {
@@ -301,7 +298,6 @@ const updateBook = async () => {
   }
 };
 
-// 修改submitForm方法
 const submitForm = async () => {
   if (showAddModal.value) {
     await addBook();
@@ -320,7 +316,6 @@ const editBook = (book) => {
     categoryId: book.categoryId || '',
     imageUrl: book.imageUrl || ''
   };
-  // 重置imageFile和previewImage
   imageFile.value = null;
   previewImage.value = '';
   showEditModal.value = true;
@@ -351,14 +346,12 @@ const prevPage = () => {
   }
 };
 
-// 修改下一页按钮的条件判断
 const nextPage = () => {
   if (currentPage.value * pageSize.value < total.value) {
     currentPage.value++;
     fetchBooks();
   }
 };
-
 
 // 模态框控制
 const closeModal = () => {
@@ -374,43 +367,8 @@ const closeModal = () => {
     imageUrl: ''
   };
   previewImage.value = '';
+  imageFile.value = null;
 };
-onMounted(() => {
-  fetchBooks();
-});
-
-const handleImageUpload = async (id) => {
-  const fileInput = document.createElement('input');
-  fileInput.type = 'file';
-  fileInput.accept = 'image/*';
-
-  fileInput.onchange = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    const formData = new FormData();
-    formData.append('file', file);
-
-    try {
-      const response = await axios.post(`http://localhost:8080/api/books/upload-image/${id}`, formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data'
-        }
-      });
-
-      if (response.data.success) {
-        fetchBooks();
-      }
-    } catch (error) {
-      console.error('图片上传失败', error);
-    }
-  };
-
-  fileInput.click();
-};
-
-const previewImage = ref('');
-const imageFile = ref(null);
 
 const handleFileChange = (e) => {
   const file = e.target.files[0];
@@ -420,137 +378,12 @@ const handleFileChange = (e) => {
   }
 };
 
-
-
+onMounted(() => {
+  fetchBooks();
+});
 </script>
 
 <style scoped>
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-/* 表格样式 */
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-thead {
-  background-color: #f8fafc;
-}
-
-th {
-  padding: 12px 16px;
-  text-align: left;
-  font-weight: 600;
-  color: #64748b;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-td {
-  padding: 12px 16px;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-tr:hover {
-  background-color: #f8fafc;
-}
-
-/* 按钮样式 */
-button {
-  transition: all 0.2s ease;
-}
-
-.btn-primary {
-  background-color: #3b82f6;
-  color: white;
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-weight: 500;
-}
-
-.btn-primary:hover {
-  background-color: #2563eb;
-}
-
-/* 输入框样式 */
-input {
-  border: 1px solid #e2e8f0;
-  padding: 8px 12px;
-  border-radius: 4px;
-  width: 100%;
-}
-
-input:focus {
-  outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
-}
-
-/* 模态框样式 */
-.modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 50;
-}
-
-.modal-content {
-  background-color: white;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  width: 100%;
-  max-width: 500px;
-  padding: 24px;
-}
-
-/* 加载动画 */
-.loading-spinner {
-  border: 2px solid rgba(59, 130, 246, 0.2);
-  border-radius: 50%;
-  border-top-color: #3b82f6;
-  animation: spin 1s ease-in-out infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* 错误提示 */
-.error-message {
-  background-color: #fee2e2;
-  border-left: 4px solid #ef4444;
-  color: #b91c1c;
-  padding: 12px;
-  margin-bottom: 16px;
-}
-
-/* 分页按钮 */
-.pagination-btn {
-  padding: 6px 12px;
-  border: 1px solid #e2e8f0;
-  background-color: white;
-  color: #334155;
-}
-
-.pagination-btn:hover:not(:disabled) {
-  background-color: #f1f5f9;
-}
-
-.pagination-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 .container {
   max-width: 1200px;
   margin: 0 auto;

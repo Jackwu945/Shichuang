@@ -69,7 +69,7 @@ onMounted(() => {
 
     <!-- Books grid -->
     <div v-else class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-      <div v-for="book in books" :key="book.id" class="bg-white rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:shadow-xl hover:-translate-y-1">
+      <div v-for="book in books" :key="book.id" class="bg-white rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col h-full">
         <!-- Book cover -->
         <div class="bg-gradient-to-r from-blue-100 to-indigo-100 h-48 flex items-center justify-center">
           <img v-if="book.imageUrl" :src="getBookImageUrl(book.imageUrl)" class="h-full w-full object-cover" />
@@ -79,20 +79,27 @@ onMounted(() => {
         </div>
 
         <!-- Book details -->
-        <div class="p-4">
-          <h3 class="text-xl font-semibold text-gray-800 mb-2 line-clamp-2">{{ book.title }}</h3>
-          <div class="text-gray-600 text-sm mb-3">
-            <div class="mb-1"><span class="font-medium">作者:</span> {{ book.author }}</div>
-            <div class="mb-1"><span class="font-medium">出版社:</span> {{ book.publisher }}</div>
-            <div><span class="font-medium">ISBN:</span> {{ book.isbn }}</div>
+        <div class="p-4 flex-grow flex flex-col">
+          <!-- 标题部分 -->
+          <div class="mb-4">
+            <h3 class="text-xl font-semibold text-gray-800 line-clamp-2">{{ book.title }}</h3>
           </div>
+          
+          <!-- 详细信息部分 -->
+          <div class="mt-auto pt-4 border-t border-gray-100">
+            <div class="text-gray-600 text-sm space-y-1">
+              <p class="text-gray-600 mt-1"><span class="font-medium">作者:</span> {{ book.author }}</p>
+              <p class="line-clamp-1"><span class="font-medium">出版社:</span> {{ book.publisher }}</p>
+              <p class="line-clamp-1"><span class="font-medium">ISBN:</span> {{ book.isbn }}</p>
+            </div>
 
-          <div class="mt-4 flex justify-end">
-            <button
-              class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-300"
-              @click="viewDetails(book)">
-              查看详情
-            </button>
+            <div class="mt-4 flex justify-end">
+              <button
+                class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-300"
+                @click="viewDetails(book)">
+                查看详情
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -132,5 +139,20 @@ onMounted(() => {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.flex-grow {
+  flex-grow: 1;
+}
+
+.h-full {
+  height: 100%;
 }
 </style>
