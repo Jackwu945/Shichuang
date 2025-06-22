@@ -85,13 +85,18 @@ const navigation = [
     current: false,
     children: [
       { name: '公告发布', href: '/admin/announcements', current: false },
-      // { name: '', href: '/learning/assignments', current: false },
-      // { name: 'Grades', href: '/learning/grades', current: false },
-      // { name: 'Resources', href: '/learning/resources', current: false },
     ],
   },
   { name: '学生代码查看', href: '/admin/center/codeInsight', icon: ComputerDesktopIcon, current: false },
-  { name: '实训课本管理', href: '/admin/books', icon: BookOpenIcon, current: false },
+  {
+    name: '实训课本管理',
+    icon: BookOpenIcon,
+    current: false,
+    children: [
+      { name: '图书管理', href: '/admin/books', current: false },
+      { name: '类别管理', href: '/admin/categories', current: false } // 新增类别管理导航项
+    ]
+  },
   { name: '文件库管理', href: '/admin/center/filelib', icon: DocumentDuplicateIcon, current: false },
   { name: '修改密码', href: '/admin/center/changePassword', icon: ShieldCheckIcon, current: false }
 ]
