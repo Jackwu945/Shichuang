@@ -64,7 +64,7 @@ const formData = ref({
 // 获取类别列表
 const fetchCategories = async () => {
   try {
-    const response = await axios.get('http://localhost:8080/api/category')
+    const response = await axios.get('/api/category')
     categories.value = response.data.data
   } catch (error) {
     console.error('获取类别列表失败:', error)
@@ -94,9 +94,9 @@ const closeModal = () => {
 const submitForm = async () => {
   try {
     if (isEditing.value) {
-      await axios.put('http://localhost:8080/api/category', formData.value)
+      await axios.put('/api/category', formData.value)
     } else {
-      await axios.post('http://localhost:8080/api/category', formData.value)
+      await axios.post('/api/category', formData.value)
     }
     await fetchCategories()
     closeModal()
@@ -109,7 +109,7 @@ const submitForm = async () => {
 const deleteCategory = async (id) => {
   if (confirm('确定要删除这个类别吗？')) {
     try {
-      await axios.delete(`http://localhost:8080/api/category/${id}`)
+      await axios.delete(`/api/category/${id}`)
       await fetchCategories()
     } catch (error) {
       console.error('删除类别失败:', error)

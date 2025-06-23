@@ -8,7 +8,7 @@ const error = ref(null);
 
 onMounted(async () => {
   try {
-    const response = await axios.get('http://localhost:8080/api/code/admin/getSubmissions');
+    const response = await axios.get('/api/code/admin/getSubmissions');
     submissions.value = response.data.data;
     loading.value = false;
   } catch (err) {

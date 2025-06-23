@@ -22,7 +22,7 @@
 
         if (course.favorite) {
           // Remove from favorites
-          await axios.delete(`http://localhost:8080/api/enrollments/student/fav/${course.id}`, {
+          await axios.delete(`/api/enrollments/student/fav/${course.id}`, {
             headers: { Authorization: token }
           });
           course.favorite = false;
@@ -32,7 +32,7 @@
           }
         } else {
           // Add to favorites
-          await axios.post(`http://localhost:8080/api/enrollments/student/fav/add/${course.id}`, {}, {
+          await axios.post(`/api/enrollments/student/fav/add/${course.id}`, {}, {
             headers: { Authorization: token }
           });
           course.favorite = true;
@@ -56,7 +56,7 @@
         const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
 
         // Call the API endpoint to unenroll
-        await axios.delete(`http://localhost:8080/api/enrollments/unenroll/${course.id}`, {
+        await axios.delete(`/api/enrollments/unenroll/${course.id}`, {
           headers: { Authorization: token }
         });
 
@@ -81,7 +81,7 @@
       try {
         loading.value = true;
         const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-        const response = await axios.get('http://localhost:8080/api/enrollments/student/courses', {
+        const response = await axios.get('/api/enrollments/student/courses', {
           headers: {
             'Authorization': token
           }
@@ -99,7 +99,7 @@
     const fetchFavoriteCourses = async () => {
       try {
         const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-        const response = await axios.get('http://localhost:8080/api/enrollments/student/fav', {
+        const response = await axios.get('/api/enrollments/student/fav', {
           headers: {
             'Authorization': token
           }
@@ -204,7 +204,7 @@
               <!-- 课程图片 -->
               <div class="w-full h-40 overflow-hidden relative">
                 <img
-                    :src="course.imageUrl ? `http://localhost:8080/uploads/${course.imageUrl}` : '/images/default-course.png'"
+                    :src="course.imageUrl ? `/uploads/${course.imageUrl}` : '/images/default-course.png'"
                     alt="课程封面"
                     class="w-full h-full object-cover"
                 >
@@ -274,7 +274,7 @@
               <!-- 课程图片 -->
               <div class="w-full h-40 overflow-hidden relative">
                 <img
-                    :src="course.imageUrl ? `http://localhost:8080/uploads/${course.imageUrl}` : '/images/default-course.png'"
+                    :src="course.imageUrl ? `/uploads/${course.imageUrl}` : '/images/default-course.png'"
                     alt="课程封面"
                     class="w-full h-full object-cover"
                 >

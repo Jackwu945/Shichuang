@@ -30,7 +30,7 @@ const generateProblemWithAI = async () => {
   try {
     const token = getToken();
     const aiRes = await axios.post(
-        'http://localhost:8080/api/ai/generate-question',
+        '/api/ai/generate-question',
         {
           prompt: problem.value.title,
           difficulty: problem.value.difficulty
@@ -87,7 +87,7 @@ const fetchData = async () => {
     const token = getToken();
 
     // Get current user information
-    const userResponse = await axios.get('http://localhost:8080/api/users/info', {
+    const userResponse = await axios.get('/api/users/info', {
       headers: { 'Authorization': token }
     });
 
@@ -97,7 +97,7 @@ const fetchData = async () => {
     }
 
     // Get courses taught by this teacher
-    const coursesResponse = await axios.get('http://localhost:8080/api/courses/taught', {
+    const coursesResponse = await axios.get('/api/courses/taught', {
       headers: { 'Authorization': token }
     });
 
@@ -143,7 +143,7 @@ const submitProblem = async () => {
     };
 
     const token = getToken();
-    const response = await axios.post('http://localhost:8080/api/problems', formattedProblem, {
+    const response = await axios.post('/api/problems', formattedProblem, {
       headers: {
         'Authorization': token,
         'Content-Type': 'application/json'

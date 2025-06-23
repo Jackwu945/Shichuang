@@ -27,7 +27,7 @@ const fetchFiles = async () => {
       return;
     }
 
-    const response = await axios.get('http://localhost:8080/api/course-materials/teacher/materials', {
+    const response = await axios.get('/api/course-materials/teacher/materials', {
       headers: { Authorization: token }
     });
 
@@ -65,7 +65,7 @@ const formatDate = (dateString) => {
 const downloadFile = async (fileId, fileName) => {
   try {
     const token = getToken();
-    const response = await axios.get(`http://localhost:8080/api/files/download/${fileId}`, {
+    const response = await axios.get(`/api/files/download/${fileId}`, {
       headers: { Authorization: token },
       responseType: 'blob'
     });
@@ -92,7 +92,7 @@ const deleteFile = async (fileId) => {
 
   try {
     const token = getToken();
-    const response = await axios.delete(`http://localhost:8080/api/course-materials/${fileId}`, {
+    const response = await axios.delete(`/api/course-materials/${fileId}`, {
       headers: { Authorization: token }
     });
 

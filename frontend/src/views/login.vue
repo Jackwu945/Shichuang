@@ -64,7 +64,7 @@ const router = useRouter();
 
 const login = async () => {
   try {
-    const response = await axios.post('http://localhost:8080/api/users/login', {
+    const response = await axios.post('/api/users/login', {
       loginName: username.value,
       password: password.value
     });

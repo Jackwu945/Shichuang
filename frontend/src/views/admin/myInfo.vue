@@ -56,7 +56,7 @@
         const formData = new FormData();
         formData.append('file', avatarFile.value);
 
-        const uploadResponse = await axios.post('http://localhost:8080/api/files/upload/image', formData, {
+        const uploadResponse = await axios.post('/api/files/upload/image', formData, {
           headers: {
             'Authorization': token,
             'Content-Type': 'multipart/form-data'
@@ -72,7 +72,7 @@
         const fileUrl = uploadResponse.data;
 
         // Phase 2: Update the user's avatar with the returned URL
-        const updateResponse = await axios.post('http://localhost:8080/api/users/avatar', null, {
+        const updateResponse = await axios.post('/api/users/avatar', null, {
           headers: { 'Authorization': token },
           params: { 'avatarUrl': fileUrl }
         });
@@ -104,7 +104,7 @@
       error.value = '';
       try {
         const token = getCookie('token');
-        const response = await axios.get('http://localhost:8080/api/users/my', {
+        const response = await axios.get('/api/users/my', {
           headers: {
             Authorization: token
           }
@@ -133,7 +133,7 @@
       success.value = '';
       try {
         const token = getCookie('token');
-        const response = await axios.post('http://localhost:8080/api/users/update', editingInfo.value, {
+        const response = await axios.post('/api/users/update', editingInfo.value, {
           headers: {
             Authorization: token
           }
@@ -190,7 +190,7 @@
               <div class="relative">
                 <div @click="showAvatarModal = true" class="cursor-pointer group">
                   <img
-                      :src="userInfo.avatarUrl ? `http://localhost:8080/uploads/${userInfo.avatarUrl}` : '/images/default-avatar.png'"
+                      :src="userInfo.avatarUrl ? `/uploads/${userInfo.avatarUrl}` : '/images/default-avatar.png'"
                     alt=""
                     class="w-24 h-24 rounded-full object-cover border-2 border-gray-200 transition-all duration-300 group-hover:opacity-80"
                   />

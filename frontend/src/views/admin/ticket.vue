@@ -66,7 +66,7 @@ const fetchTickets = async () => {
       return;
     }
 
-    const response = await axios.get('http://localhost:8080/api/tickets/teacher', {
+    const response = await axios.get('/api/tickets/teacher', {
       headers: {
         Authorization: userInfo.token
       }
@@ -88,7 +88,7 @@ const fetchCourses = async () => {
       return;
     }
 
-    const response = await axios.get('http://localhost:8080/api/courses/taught', {
+    const response = await axios.get('/api/courses/taught', {
       headers: {
         Authorization: userInfo.token
       }
@@ -126,7 +126,7 @@ const submitReply = async () => {
       return;
     }
 
-    const response = await axios.post(`http://localhost:8080/api/tickets/${selectedTicket.value.id}/reply`, {
+    const response = await axios.post(`/api/tickets/${selectedTicket.value.id}/reply`, {
       content: replyContent.value,
       status: 1 // Set status to replied
     }, {
@@ -164,7 +164,7 @@ const resolveTicket = async () => {
       return;
     }
 
-    await axios.patch(`http://localhost:8080/api/tickets/${selectedTicket.value.id}/status`, null, {
+    await axios.patch(`/api/tickets/${selectedTicket.value.id}/status`, null, {
       params: { status: '2' }, // Set status to resolved
       headers: {
         Authorization: userInfo.token
@@ -193,7 +193,7 @@ const closeTicket = async () => {
       return;
     }
 
-    await axios.patch(`http://localhost:8080/api/tickets/${selectedTicket.value.id}/status`, null, {
+    await axios.patch(`/api/tickets/${selectedTicket.value.id}/status`, null, {
       params: { status: '3' }, // Set status to closed
       headers: {
         Authorization: userInfo.token

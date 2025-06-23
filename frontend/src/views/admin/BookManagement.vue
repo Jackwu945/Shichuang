@@ -254,7 +254,7 @@ const allBooks = ref([]); // 新增：存储所有图书数据
 // 获取所有图书数据（用于计算总记录数）
 const fetchAllBooks = async () => {
   try {
-    const response = await axios.get('http://localhost:8080/api/books/all');
+    const response = await axios.get('/api/books/all');
     if (response.data.success) {
       allBooks.value = response.data.data;
       total.value = allBooks.value.length; // 设置总记录数为所有图书的数量
@@ -272,7 +272,7 @@ const fetchTotalCount = async () => {
     if (searchParams.value.author) params.author = searchParams.value.author;
     if (searchParams.value.categoryId) params.categoryId = searchParams.value.categoryId;
 
-    const response = await axios.get('http://localhost:8080/api/books/count', { params });
+    const response = await axios.get('/api/books/count', { params });
 
     if (response.data.success) {
       total.value = response.data.data;
@@ -296,14 +296,14 @@ const fetchBooks = async () => {
     if (searchParams.value.author) params.author = searchParams.value.author;
     if (searchParams.value.categoryId) params.categoryId = searchParams.value.categoryId;
 
-    const response = await axios.get('http://localhost:8080/api/books', { params });
+    const response = await axios.get('/api/books', { params });
 
     if (response.data.success) {
       // 获取图书数据后，为每条记录获取类别名称
       const booksWithCategories = await Promise.all(response.data.data.list.map(async book => {
         if (book.categoryId) {
           try {
-            const categoryResponse = await axios.get(`http://localhost:8080/api/category/${book.categoryId}`);
+            const categoryResponse = await axios.get(`/api/category/${book.categoryId}`);
             if (categoryResponse.data.success) {
               book.categoryName = categoryResponse.data.data.name;
             }
@@ -335,7 +335,7 @@ const categories = ref([]);
 
 const fetchCategories = async () => {
   try {
-    const response = await axios.get('http://localhost:8080/api/category');
+    const response = await axios.get('/api/category');
     if (response.data.success) {
       categories.value = response.data.data;
     }
@@ -362,7 +362,7 @@ const resetPageAndFetch = async () => {
 };
 
 const getBookImageUrl = (fileName) => {
-  return `http://localhost:8080/uploads/${fileName}`;
+  return `/uploads/${fileName}`;
 };
 
 const showAddModal = ref(false);
@@ -442,7 +442,7 @@ const addBook = async () => {
     }
 
     const response = await axios.post(
-      'http://localhost:8080/api/books/add',
+      '/api/books/add',
       formData,
       {
         headers: {
@@ -482,7 +482,7 @@ const updateBook = async () => {
     }
 
     const response = await axios.post(
-      'http://localhost:8080/api/books/update',
+      '/api/books/update',
       formData,
       {
         headers: {
@@ -536,7 +536,7 @@ const confirmDeleteBook = (id) => {
 const deleteBook = async () => {
   try {
     const response = await axios.delete(
-      `http://localhost:8080/api/books?id=${bookToDeleteId.value}`
+      `/api/books?id=${bookToDeleteId.value}`
     );
     if (response.data.success) {
       // 检查是否需要回到上一页

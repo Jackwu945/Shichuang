@@ -14,6 +14,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 import java.util.Collections;
+import java.util.List;
 
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
@@ -24,6 +25,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
 
         String header = request.getHeader("Authorization");
+        String path = request.getRequestURI();
+        if (isWhitelisted(path)) {
+            filterChain.doFilter(request, response);
+            return;
+        }
 
         if (header == null || !header.startsWith("Bearer ")) {
             filterChain.doFilter(request, response);
@@ -49,4 +55,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             response.getWriter().write(objectMapper.writeValueAsString(error));
         }
     }
+    private static final List<String> WHITE_LIST = List.of(
+            "/api/**",
+            "/uploads/**",
+            "/api/public",
+            "/api/public/"
+    );
+
+    private boolean isWhitelisted(String path) {
+        return WHITE_LIST.stream().anyMatch(path::startsWith);
+    }
+
 }

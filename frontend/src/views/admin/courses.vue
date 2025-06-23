@@ -58,7 +58,7 @@ const fetchCourseMaterials = async (courseId) => {
     materialLoading.value = true;
     materialError.value = '';
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-    const response = await axios.get(`http://localhost:8080/api/course-materials/admin/list/${courseId}`, {
+    const response = await axios.get(`/api/course-materials/admin/list/${courseId}`, {
       headers: {
         'Authorization': token
       }
@@ -99,7 +99,7 @@ const uploadCourseMaterial = async () => {
     formData.append('file', materialFile.value);
 
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-    const uploadResponse = await axios.post('http://localhost:8080/api/files/upload/file', formData, {
+    const uploadResponse = await axios.post('/api/files/upload/file', formData, {
       headers: {
         'Authorization': token,
         'Content-Type': 'multipart/form-data'
@@ -122,7 +122,7 @@ const uploadCourseMaterial = async () => {
     materialData.append('sortOrder', newMaterial.value.sortOrder || 0);
 
     // This endpoint needs to be created in your CourseMaterialController
-    const materialResponse = await axios.post('http://localhost:8080/api/course-materials/upload',
+    const materialResponse = await axios.post('/api/course-materials/upload',
         materialData,
         {
           headers: {
@@ -157,7 +157,7 @@ const toggleMaterialVisibility = async (material) => {
   try {
     materialError.value = '';
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-    await axios.put(`http://localhost:8080/api/course-materials/${material.id}`, {
+    await axios.put(`/api/course-materials/${material.id}`, {
       title: material.title,
       description: material.description,
       isVisible: !material.isVisible,
@@ -182,7 +182,7 @@ const deleteMaterial = async (materialId) => {
   try {
     materialError.value = '';
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-    await axios.delete(`http://localhost:8080/api/course-materials/${materialId}`, {
+    await axios.delete(`/api/course-materials/${materialId}`, {
       headers: {
         'Authorization': token
       }
@@ -198,7 +198,7 @@ const deleteMaterial = async (materialId) => {
 
 // Download course material
 const downloadMaterial = (material) => {
-  window.open(`http://localhost:8080/api/course-materials/download/${material.id}`, '_blank');
+  window.open(`/api/course-materials/download/${material.id}`, '_blank');
 };
 
 // Toggle upload form visibility
@@ -236,7 +236,7 @@ const openEditModal = async (course) => {
   try {
     // Fetch full course details if needed
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-    const response = await axios.get(`http://localhost:8080/api/courses/detail/${course.id}`, {
+    const response = await axios.get(`/api/courses/detail/${course.id}`, {
       headers: {
         'Authorization': token
       }
@@ -250,7 +250,7 @@ const openEditModal = async (course) => {
 
     // Set image preview if available
     if (courseDetails.imageUrl) {
-      courseImagePreviewEdit.value = `http://localhost:8080/uploads/${courseDetails.imageUrl}`;
+      courseImagePreviewEdit.value = `/uploads/${courseDetails.imageUrl}`;
     } else {
       courseImagePreviewEdit.value = null;
     }
@@ -307,7 +307,7 @@ const updateCourse = async () => {
       formData.append('file', courseImageFileEdit.value);
 
       const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-      const response = await axios.post('http://localhost:8080/api/files/upload/image', formData, {
+      const response = await axios.post('/api/files/upload/image', formData, {
         headers: {
           'Authorization': token,
           'Content-Type': 'multipart/form-data'
@@ -324,7 +324,7 @@ const updateCourse = async () => {
     editingCourse.value.book = selectedBookForEdit.value;
 
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-    const response = await axios.post('http://localhost:8080/api/courses/update', editingCourse.value, {
+    const response = await axios.post('/api/courses/update', editingCourse.value, {
       headers: {
         'Authorization': token,
         'Content-Type': 'application/json'
@@ -348,7 +348,7 @@ const updateCourse = async () => {
 const fetchBooks = async () => {
   try {
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-    const response = await axios.get('http://localhost:8080/api/books', {
+    const response = await axios.get('/api/books', {
       headers: {
         'Authorization': token
       }
@@ -363,7 +363,7 @@ const fetchBooks = async () => {
 const deleteCourse = async () => {
   try {
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-    const response = await axios.post('http://localhost:8080/api/courses/delete', null, {
+    const response = await axios.post('/api/courses/delete', null, {
       headers: {
         'Authorization': token
       },
@@ -406,7 +406,7 @@ const fetchCourses = async () => {
   try {
     loading.value = true;
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-    const response = await axios.get('http://localhost:8080/api/courses/taught', {
+    const response = await axios.get('/api/courses/taught', {
       headers: {
         'Authorization': token
       }
@@ -455,7 +455,7 @@ const uploadCourseImage = async () => {
     formData.append('file', courseImageFile.value);
 
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-    const response = await axios.post('http://localhost:8080/api/files/upload/image', formData, {
+    const response = await axios.post('/api/files/upload/image', formData, {
       headers: {
         'Authorization': token,
         'Content-Type': 'multipart/form-data'
@@ -482,7 +482,7 @@ const submitCourse = async () => {
     newCourse.value.book = selectedBook.value;
 
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-    const response = await axios.post('http://localhost:8080/api/courses/add-by-teacher', newCourse.value, {
+    const response = await axios.post('/api/courses/add-by-teacher', newCourse.value, {
       headers: {
         'Authorization': token,
         'Content-Type': 'application/json'
@@ -584,7 +584,7 @@ onMounted(() => {
         <!-- 课程图片 -->
         <div class="w-full h-40 overflow-hidden">
           <img
-              :src="course.imageUrl ? `http://localhost:8080/uploads/${course.imageUrl}` : '/images/default-course.png'"
+              :src="course.imageUrl ? `/uploads/${course.imageUrl}` : '/images/default-course.png'"
               alt="课程封面"
               class="w-full h-full object-cover"
           >

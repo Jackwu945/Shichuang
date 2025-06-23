@@ -75,7 +75,7 @@ const changePassword = async () => {
     loading.value = true;
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
     
-    const response = await axios.post('http://localhost:8080/api/users/changePassword', {
+    const response = await axios.post('/api/users/changePassword', {
       oldPassword: form.value.oldPassword,  
       newPassword: form.value.newPassword
     }, {

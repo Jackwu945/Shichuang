@@ -61,7 +61,7 @@ const fetchReplies = async (ticketId) => {
       return;
     }
 
-    const response = await axios.get(`http://localhost:8080/api/tickets/${ticketId}/replies`, {
+    const response = await axios.get(`/api/tickets/${ticketId}/replies`, {
       headers: { 'Authorization': userInfo.token }
     });
 
@@ -91,7 +91,7 @@ const fetchTickets = async () => {
       return;
     }
 
-    const response = await axios.get('http://localhost:8080/api/tickets', {
+    const response = await axios.get('/api/tickets', {
       headers: { 'Authorization': userInfo.token },
       params: { studentId: userInfo.userId }
     });
@@ -122,7 +122,7 @@ const fetchCourses = async () => {
       return;
     }
 
-    const response = await axios.get('http://localhost:8080/api/enrollments/student/courses', {
+    const response = await axios.get('/api/enrollments/student/courses', {
       headers: { 'Authorization': userInfo.token }
     });
 
@@ -178,7 +178,7 @@ const submitTicket = async () => {
       return;
     }
 
-    const response = await axios.post('http://localhost:8080/api/tickets', {
+    const response = await axios.post('/api/tickets', {
       title: title.value,
       content: content.value,
       courseId: selectedCourseId.value,

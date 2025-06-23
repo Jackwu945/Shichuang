@@ -154,7 +154,7 @@ const fetchAnnouncements = async () => {
   try {
     loading.value = true;
     const token = getCookie('token');
-    const response = await axios.get('http://localhost:8080/api/announcements', {
+    const response = await axios.get('/api/announcements', {
       headers: { Authorization: `${token}` }
     });
 
@@ -177,9 +177,9 @@ const saveAnnouncement = async () => {
     let response;
 
     if (isEditing.value) {
-      response = await axios.put(`http://localhost:8080/api/announcements/${editingId.value}`, form.value, { headers });
+      response = await axios.put(`/api/announcements/${editingId.value}`, form.value, { headers });
     } else {
-      response = await axios.post('http://localhost:8080/api/announcements', form.value, { headers });
+      response = await axios.post('/api/announcements', form.value, { headers });
     }
 
     if (response.data.success) {
@@ -225,7 +225,7 @@ const deleteAnnouncement = async (id) => {
 
   try {
     const token = getCookie('token');
-    const response = await axios.delete(`http://localhost:8080/api/announcements/${id}`, {
+    const response = await axios.delete(`/api/announcements/${id}`, {
       headers: { Authorization: `${token}` }
     });
 

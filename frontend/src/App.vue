@@ -171,14 +171,14 @@ const checkLoginStatus = async () => {
     }
 
     // Get user role
-    const roleRes = await axios.get('http://localhost:8080/api/users/role', {
+    const roleRes = await axios.get('/api/users/role', {
       headers: {
         Authorization: `${token}`
       }
     });
 
     // Get user info including name
-    const userInfoRes = await axios.get('http://localhost:8080/api/users/info', {
+    const userInfoRes = await axios.get('/api/users/info', {
       headers: {
         Authorization: `${token}`
       }

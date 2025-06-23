@@ -97,7 +97,7 @@ const fetchAnnouncements = async () => {
   try {
     loading.value = true;
     const token = getCookie('token');
-    const response = await axios.get('http://localhost:8080/api/announcements', {
+    const response = await axios.get('/api/announcements', {
       headers: { Authorization: `${token}` }
     });
 

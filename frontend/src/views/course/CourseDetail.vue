@@ -420,7 +420,7 @@ const uploadCourseMaterial = async () => {
     formData.append('file', materialFile.value);
 
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-    const uploadResponse = await axios.post('http://localhost:8080/api/files/upload', formData, {
+    const uploadResponse = await axios.post('/api/files/upload', formData, {
       headers: {
         'Authorization': token,
         'Content-Type': 'multipart/form-data'
@@ -443,7 +443,7 @@ const uploadCourseMaterial = async () => {
     materialData.append('fileType', materialFile.value.type);
     materialData.append('fileSize', materialFile.value.size);
 
-    const materialResponse = await axios.post('http://localhost:8080/api/course-materials/upload',
+    const materialResponse = await axios.post('/api/course-materials/upload',
         materialData,
         {
           headers: {
@@ -490,7 +490,7 @@ const checkIfTeacherOfCourse = async () => {
     }
 
     // Get user role from the role endpoint
-    const response = await axios.get("http://localhost:8080/api/users/role", {
+    const response = await axios.get("/api/users/role", {
       headers: { Authorization: token }
     });
 
@@ -500,7 +500,7 @@ const checkIfTeacherOfCourse = async () => {
       // Check if user is a teacher
       if (userRole === 'admin') {
         // For teachers, we need to verify they're teaching this specific course
-        const courseTeacherResponse = await axios.get(`http://localhost:8080/api/courses/is-teacher/${course.value.id}`, {
+        const courseTeacherResponse = await axios.get(`/api/courses/is-teacher/${course.value.id}`, {
           headers: { Authorization: token }
         });
 
@@ -526,7 +526,7 @@ const fetchCourseMaterials = async () => {
   materialsLoading.value = true;
   try {
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-    const response = await axios.get(`http://localhost:8080/api/course-materials/list/${course.value.id}`, {
+    const response = await axios.get(`/api/course-materials/list/${course.value.id}`, {
       headers: { Authorization: token }
     });
 
@@ -546,12 +546,12 @@ const downloadMaterial = async (material) => {
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
 
     // Request to download and increment count
-    await axios.post(`http://localhost:8080/api/course-materials/download/${material.id}`, {}, {
+    await axios.post(`/api/course-materials/download/${material.id}`, {}, {
       headers: { Authorization: token }
     });
 
     // Trigger file download
-    window.open(`http://localhost:8080/uploads/${material.filePath}`, '_blank');
+    window.open(`/uploads/${material.filePath}`, '_blank');
   } catch (err) {
     console.error('Error downloading material:', err);
     alert('下载失败: ' + (err.response?.data?.message || err.message));
@@ -564,7 +564,7 @@ const deleteMaterial = async (materialId) => {
 
   try {
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-    await axios.delete(`http://localhost:8080/api/course-materials/${materialId}`, {
+    await axios.delete(`/api/course-materials/${materialId}`, {
       headers: { Authorization: token }
     });
 
@@ -629,7 +629,7 @@ const checkAuthStatus = async () => {
       return;
     }
 
-    const res = await axios.get('http://localhost:8080/api/users/role', {
+    const res = await axios.get('/api/users/role', {
       headers: {
         Authorization: `${token}`
       }
@@ -655,7 +655,7 @@ const checkAuthStatus = async () => {
 const fetchBookDetails = async (bookId) => {
   try {
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-    const response = await axios.get(`http://localhost:8080/api/books/detail/${bookId}`, {
+    const response = await axios.get(`/api/books/detail/${bookId}`, {
       headers: { Authorization: token }
     });
 
@@ -670,7 +670,7 @@ const fetchBookDetails = async (bookId) => {
 // Function to check if student is enrolled
 const checkEnrollmentStatus = async (courseId, token) => {
   try {
-    const res = await axios.get(`http://localhost:8080/api/enrollments/student/status/${courseId}`, {
+    const res = await axios.get(`/api/enrollments/student/status/${courseId}`, {
       headers: { Authorization: token }
     });
     isEnrolled.value = res.data.data;
@@ -682,7 +682,7 @@ const checkEnrollmentStatus = async (courseId, token) => {
 // Function to check if student has favorited the course
 const checkFavoriteStatus = async (courseId, token) => {
   try {
-    const res = await axios.get(`http://localhost:8080/api/enrollments/student/fav/status/${courseId}`, {
+    const res = await axios.get(`/api/enrollments/student/fav/status/${courseId}`, {
       headers: { Authorization: token }
     });
     isFavorite.value = res.data.data;
@@ -695,7 +695,7 @@ const checkFavoriteStatus = async (courseId, token) => {
 const enrollCourse = async () => {
   try {
     const token = document.cookie.split('; ').find(row => row.startsWith('token=')).split('=')[1];
-    await axios.post(`http://localhost:8080/api/enrollments/enroll/${course.value.id}`, {}, {
+    await axios.post(`/api/enrollments/enroll/${course.value.id}`, {}, {
       headers: { Authorization: token }
     });
     isEnrolled.value = true;
@@ -711,13 +711,13 @@ const toggleFavorite = async () => {
   try {
     const token = document.cookie.split('; ').find(row => row.startsWith('token=')).split('=')[1];
     if (isFavorite.value) {
-      await axios.delete(`http://localhost:8080/api/enrollments/student/fav/${course.value.id}`, {
+      await axios.delete(`/api/enrollments/student/fav/${course.value.id}`, {
         headers: { Authorization: token }
       });
       isFavorite.value = false;
       course.value.favoriteCount--;
     } else {
-      await axios.post(`http://localhost:8080/api/enrollments/student/fav/add/${course.value.id}`, {}, {
+      await axios.post(`/api/enrollments/student/fav/add/${course.value.id}`, {}, {
         headers: { Authorization: token }
       });
       isFavorite.value = true;
@@ -740,7 +740,7 @@ const fetchCourse = async () => {
       return;
     }
 
-    const response = await axios.get(`http://localhost:8080/api/courses/detail/${courseCode}`);
+    const response = await axios.get(`/api/courses/detail/${courseCode}`);
 
     if (response.data.success && response.data.data) {
       const courseData = response.data.data;
@@ -759,7 +759,7 @@ const fetchCourse = async () => {
         description: courseData.description,
         enrolledCount: courseData.enrolledCount,
         favoriteCount: courseData.favoriteCount,
-        imageUrl: courseData.imageUrl ? `http://localhost:8080/uploads/${courseData.imageUrl}` : 'https://http.cat/404',
+        imageUrl: courseData.imageUrl ? `/uploads/${courseData.imageUrl}` : 'https://http.cat/404',
         book: null, // Include the book field
         recommendedBooks: [],
         outline: []
