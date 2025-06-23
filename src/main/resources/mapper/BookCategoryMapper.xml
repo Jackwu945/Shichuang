@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 书籍类别数据访问映射文件 -->
+<mapper namespace="com.cherrysigma.practise.dao.BookCategoryMapper">
+    <resultMap id="BookCategoryMap" type="com.cherrysigma.practise.entity.BookCategory">
+        <id column="id" property="id" jdbcType="INTEGER"/>
+        <result column="name" property="name" jdbcType="VARCHAR"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+        <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="BookCategoryMap">
+        SELECT 
+            id, name, created_at, updated_at
+        FROM book_category
+    </select>
+
+    <select id="findById" parameterType="java.lang.Integer" resultMap="BookCategoryMap">
+        SELECT
+            id, name, created_at, updated_at
+        FROM book_category
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.cherrysigma.practise.entity.BookCategory" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO book_category
+        (name, created_at, updated_at)
+        VALUES (#{name}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <update id="update" parameterType="com.cherrysigma.practise.entity.BookCategory">
+        UPDATE book_category
+        SET
+            name = #{name},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Integer">
+        DELETE FROM book_category
+        WHERE id = #{id}
+    </delete>
+</mapper>

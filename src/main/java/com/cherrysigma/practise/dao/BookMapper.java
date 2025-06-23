@@ -39,4 +39,9 @@ public interface BookMapper {
      * 根据ISBN查询数量（用于检查唯一性）
      */
     int countByIsbn(String isbn);
+
+    /**
+     * 查询所有图书
+     */
+    List<Book> selectAllBooks();
 }
