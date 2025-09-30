@@ -13,6 +13,11 @@ export default defineConfig({
         target: 'http://localhost:8080/api',
         changeOrigin: true,
         rewrite: path => path.replace(/^\/api/, '')
+      },
+      '/uploads': {
+        target: 'http://localhost:8080/uploads',
+        changeOrigin: true,
+        rewrite: path => path.replace(/^\/uploads/, '')
       }
     }
   },
