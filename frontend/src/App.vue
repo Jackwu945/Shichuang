@@ -23,16 +23,16 @@
                          active-class="text-blue-600 font-bold border-b-2 border-blue-600">登录</router-link>
           </template>
 
-          <template v-else-if="userRole === 'admin'">
-            <router-link to="/admin/announcements"
+          <template v-else-if="userRole === 'teacher'">
+            <router-link to="/teacher/announcements"
                          class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">公告管理</router-link>
-            <router-link to="/admin/center/courses"
+            <router-link to="/teacher/center/courses"
                          class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium"
                          active-class="text-blue-600 font-bold border-b-2 border-blue-600">课程管理</router-link>
-            <router-link to="/admin/books"
+            <router-link to="/teacher/books"
                          class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium"
                          active-class="text-blue-600 font-bold border-b-2 border-blue-600">图书管理</router-link>
-            <router-link to="/admin/center/codeInsight"
+            <router-link to="/teacher/center/codeInsight"
                          class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium"
                          active-class="text-blue-600 font-bold border-b-2 border-blue-600">实训管理</router-link>
           </template>
@@ -60,8 +60,8 @@
             <!-- Dropdown menu -->
             <div class="dropdown-menu hidden group-hover:block">
               <router-link
-                  v-if="userRole === 'admin'"
-                  to="/admin/center"
+                  v-if="userRole === 'teacher'"
+                  to="/teacher/center"
                   class="block"
               >
                 管理员中心
@@ -114,10 +114,10 @@
                        class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">登录</router-link>
         </template>
 
-        <template v-else-if="userRole === 'admin'">
-          <router-link to="/admin/announcements"
+        <template v-else-if="userRole === 'teacher'">
+          <router-link to="/teacher/announcements"
                        class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">公告管理</router-link>
-          <router-link to="/admin/books"
+          <router-link to="/teacher/books"
                        class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">图书管理</router-link>
         </template>
 

@@ -32,7 +32,7 @@ public class CodeExecutionController {
             return ApiResponse.error("代码执行失败: " + e.getMessage());
         }
     }
-    @GetMapping("/admin/getSubmissions")
+    @GetMapping("/teacher/getSubmissions")
     public ApiResponse<List<CodeExecution>> getAllSubmissions() {
         try {
             log.info("获取所有代码提交记录");

@@ -1,16 +1,10 @@
-<template>
-  <div v-if="isAdmin" class="p-8">
-    <h1 class="text-2xl font-bold text-gray-800 mb-4">👑 用户管理示例区域</h1>
-    <p class="text-gray-600">只有管理员可以看到这个内容。</p>
-  </div>
-</template>
-
 <script setup>
+import Sidebar from './Sidebar.vue'
 import { ref, onMounted } from 'vue';
 import axios from 'axios';
 import { useRouter } from 'vue-router';
 
-const isAdmin = ref(false);
+const isteacher = ref(false);
 const router = useRouter();
 
 onMounted(async () => {
@@ -28,9 +22,10 @@ onMounted(async () => {
       }
     });
 
-    if (res.data.success === true && res.data.data === "admin") {
-      isAdmin.value = true;
+    if (res.data.success === true && res.data.data === "teacher") {
+      isteacher.value = true;
     } else {
+      alert("您没有权限访问此页面");
       await router.push('/');
     }
   } catch (err) {
@@ -39,4 +34,16 @@ onMounted(async () => {
     router.push('/');
   }
 });
+
 </script>
+
+<template>
+  <div class="flex h-screen">
+    <Sidebar />
+    <main class="flex-1 overflow-y-auto p-6 bg-gray-50">
+      <router-view />
+    </main>
+  </div>
+</template>
+
+<style scoped></style>

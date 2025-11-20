@@ -72,7 +72,7 @@ public class AnnouncementController {
             }
 
             String role = getRoleFromToken(token);
-            if (!"admin".equals(role) && !"MANAGER".equals(role)) {
+            if (!"teacher".equals(role) && !"MANAGER".equals(role)) {
                 return ResponseEntity.ok(ResultVO.fail("权限不足，无法创建公告"));
             }
 
@@ -98,7 +98,7 @@ public class AnnouncementController {
             }
 
             String role = getRoleFromToken(token);
-            if (!"admin".equals(role) && !"MANAGER".equals(role)) {
+            if (!"teacher".equals(role) && !"MANAGER".equals(role)) {
                 return ResponseEntity.ok(ResultVO.fail("权限不足，无法更新公告"));
             }
 
@@ -126,7 +126,7 @@ public class AnnouncementController {
             }
 
             String role = getRoleFromToken(token);
-            if (!"admin".equals(role)) {
+            if (!"teacher".equals(role)) {
                 return ResponseEntity.ok(ResultVO.fail("权限不足，只有管理员可以删除公告"));
             }
 

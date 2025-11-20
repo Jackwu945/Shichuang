@@ -24,7 +24,7 @@ public class UserController {
     @PostMapping("/register")
     public ResponseEntity<ResultVO<User>> register(@Valid @RequestBody RegistrationDTO registrationDTO) {
         User user = userService.register(registrationDTO);
-        // Don't return sensitive information like password and salt
+        // 返回数据要脱敏
         user.setPassword(null);
         user.setSalt(null);
         return ResponseEntity.ok(ResultVO.success(user));
@@ -62,7 +62,6 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
 
     return ResponseEntity.ok(ResultVO.success(result));
 }
-
     @GetMapping("/{id}")
     public ResponseEntity<ResultVO<User>> getUserById(@PathVariable("id") Integer id) {
         User user = userService.getUserById(id);

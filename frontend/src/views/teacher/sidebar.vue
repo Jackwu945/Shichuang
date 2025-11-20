@@ -60,14 +60,14 @@ import {
 } from '@heroicons/vue/24/outline'
 
 const navigation = [
-  { name: '个人信息', href: '/admin/center/myInfo', icon: HomeIcon, current: true },
+  { name: '个人信息', href: '/teacher/center/myInfo', icon: HomeIcon, current: true },
   {
     name: '实训课程',
     icon: AcademicCapIcon,
     current: false,
     children: [
-      { name: '我的课程', href: '/admin/center/courses', current: false },
-      { name: '学生提问', href: '/admin/center/qa', current: false },
+      { name: '我的课程', href: '/teacher/center/courses', current: false },
+      { name: '学生提问', href: '/teacher/center/qa', current: false },
     ],
   },
   {
@@ -75,8 +75,8 @@ const navigation = [
     icon: FolderIcon,
     current: false,
     children: [
-      { name: '布置题目', href: '/admin/center/addProblem', current: false },
-      { name: '查看学生作答', href: '/admin/center/codeInsight', current: false },
+      { name: '布置题目', href: '/teacher/center/addProblem', current: false },
+      { name: '查看学生作答', href: '/teacher/center/codeInsight', current: false },
     ],
   },
   {
@@ -84,20 +84,20 @@ const navigation = [
     icon: AcademicCapIcon,
     current: false,
     children: [
-      { name: '公告发布', href: '/admin/announcements', current: false },
+      { name: '公告发布', href: '/teacher/announcements', current: false },
     ],
   },
-  { name: '学生代码查看', href: '/admin/center/codeInsight', icon: ComputerDesktopIcon, current: false },
+  { name: '学生代码查看', href: '/teacher/center/codeInsight', icon: ComputerDesktopIcon, current: false },
   {
     name: '实训课本管理',
     icon: BookOpenIcon,
     current: false,
     children: [
-      { name: '图书管理', href: '/admin/books', current: false },
-      { name: '类别管理', href: '/admin/categories', current: false } // 新增类别管理导航项
+      { name: '图书管理', href: '/teacher/books', current: false },
+      { name: '类别管理', href: '/teacher/categories', current: false } // 新增类别管理导航项
     ]
   },
-  { name: '文件库管理', href: '/admin/center/filelib', icon: DocumentDuplicateIcon, current: false },
-  { name: '修改密码', href: '/admin/center/changePassword', icon: ShieldCheckIcon, current: false }
+  { name: '文件库管理', href: '/teacher/center/filelib', icon: DocumentDuplicateIcon, current: false },
+  { name: '修改密码', href: '/teacher/center/changePassword', icon: ShieldCheckIcon, current: false }
 ]
 </script>

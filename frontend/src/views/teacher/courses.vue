@@ -58,7 +58,7 @@ const fetchCourseMaterials = async (courseId) => {
     materialLoading.value = true;
     materialError.value = '';
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
-    const response = await axios.get(`/api/course-materials/admin/list/${courseId}`, {
+    const response = await axios.get(`/api/course-materials/teacher/list/${courseId}`, {
       headers: {
         'Authorization': token
       }

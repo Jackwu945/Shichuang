@@ -10,16 +10,13 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        target: 'http://localhost:8080/api',
-        changeOrigin: true,
-        rewrite: path => path.replace(/^\/api/, '')
+        target: 'http://localhost:8083',
+        changeOrigin: true
       },
       '/uploads': {
-        target: 'http://localhost:8080/uploads',
-        changeOrigin: true,
-        rewrite: path => path.replace(/^\/uploads/, '')
+        target: 'http://localhost:8083',
+        changeOrigin: true
       }
     }
   },
-
 })

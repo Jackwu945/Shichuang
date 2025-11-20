@@ -3,27 +3,27 @@ import Home from '../views/Home.vue'
 import Login from '../views/Login.vue'
 import AnnouncementList from '../views/AnnouncementList.vue'
 import AnnouncementDetail from '../views/AnnouncementDetail.vue'
-import AnnouncementManagement from '../views/admin/AnnouncementManagement.vue'
+import AnnouncementManagement from '../views/teacher/AnnouncementManagement.vue'
 import Register from "../views/register.vue";
-import UserManagement from "../views/admin/UserManagement.vue";
+import UserManagement from "../views/teacher/UserManagement.vue";
 import BookDetail from "../views/BookDetail.vue";
 import studentIndex from "../views/student/studentIndex.vue";
-import adminIndex from "../views/admin/adminIndex.vue";
-import myInfoAdmin from "../views/admin/myInfo.vue";
+import teacherIndex from "../views/teacher/teacherIndex.vue";
+import myInfoteacher from "../views/teacher/myInfo.vue";
 import myInfoSt from "../views/student/myInfo.vue";
-import CenterHomePage from "../views/admin/CenterHome.vue";
+import CenterHomePage from "../views/teacher/CenterHome.vue";
 import CenterHomePageSt from "../views/student/CenterHome.vue";
-import Courses_teacher from "../views/admin/courses.vue";
+import Courses_teacher from "../views/teacher/courses.vue";
 import CourseDetail from "../views/course/CourseDetail.vue";
 import myCoursesSt from "../views/student/courses.vue";
 import NotFound from "../views/NotFound.vue";
 import CoursesCenter from "../views/course/CoursesCenter.vue";
-import ticket from "../views/admin/ticket.vue";
+import ticket from "../views/teacher/ticket.vue";
 import ticketSt from "../views/student/ticketSt.vue";
-import filelib from "../views/admin/filelib.vue";
+import filelib from "../views/teacher/filelib.vue";
 import CodeEditor from "../views/CodeEditor.vue";
-import codeInsight from "../views/admin/codeInsight.vue";
-import addProblem from "../views/admin/addProblem.vue";
+import codeInsight from "../views/teacher/codeInsight.vue";
+import addProblem from "../views/teacher/addProblem.vue";
 
 
 const routes = [
@@ -49,39 +49,39 @@ const routes = [
     props: true
   },
   {
-    path: '/admin/announcements',
+    path: '/teacher/announcements',
     name: 'AnnouncementManagement',
     component: AnnouncementManagement,
   },
   // {
-  //   path: '/admin/announcement-review',
+  //   path: '/teacher/announcement-review',
   //   name: 'AnnouncementReview',
-  //   component: () => import('../views/admin/AnnouncementReview.vue'),
-  //   meta: { requiresAdmin: true }
+  //   component: () => import('../views/teacher/AnnouncementReview.vue'),
+  //   meta: { requiresteacher: true }
   // },
   {
-    path: '/admin/center',
-    name: 'admincenter',
-    component: adminIndex,
+    path: '/teacher/center',
+    name: 'teachercenter',
+    component: teacherIndex,
     children: [
       {
-        path: '/admin/books',
+        path: '/teacher/books',
         name: 'BookManagement',
-        component: () => import('../views/admin/BookManagement.vue'),
+        component: () => import('../views/teacher/BookManagement.vue'),
       },
       {
-        path: '/admin/categories',
+        path: '/teacher/categories',
         name: 'CategoryManagement',
-        component: () => import('../views/admin/Categories.vue'),
+        component: () => import('../views/teacher/Categories.vue'),
       },
       {
-        path: '',              // 空路径，匹配 /admin/center
+        path: '',              // 空路径，匹配 /teacher/center
         component: CenterHomePage,  // 概览页组件
       },
       {
         path: 'myinfo',
-        name: 'adminInfo',
-        component: myInfoAdmin
+        name: 'teacherInfo',
+        component: myInfoteacher
       },
       {
         path: 'courses',
@@ -99,7 +99,7 @@ const routes = [
         component: filelib
       },
       {
-        path: '/admin/center/changePassword',
+        path: '/teacher/center/changePassword',
         name: 'ChangePassword',
         component: () => import('../views/ChangePassword.vue'),
         meta: { requiresAuth: true }
@@ -117,10 +117,10 @@ const routes = [
     ]
   },
   {
-    path: '/admin/UserManagement',
+    path: '/teacher/UserManagement',
     name: 'UserManagement',
     component: UserManagement,
-    meta: { requiresAdmin: true }
+    meta: { requiresteacher: true }
   },
   {
     path: '/register',
@@ -203,7 +203,7 @@ const router = createRouter({
 // router.beforeEach((to, from, next) => {
 //   const token = localStorage.getItem('token')
 //   const userRole = localStorage.getItem('userRole')
-//   if (to.meta.requiresAdmin && (!token || userRole !== 'admin')) {
+//   if (to.meta.requiresteacher && (!token || userRole !== 'teacher')) {
 //     next('/login')
 //   } else {
 //     next()

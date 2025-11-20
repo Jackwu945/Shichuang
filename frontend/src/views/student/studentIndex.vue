@@ -4,7 +4,7 @@ import { ref, onMounted } from 'vue';
 import axios from 'axios';
 import { useRouter } from 'vue-router';
 
-const isAdmin = ref(false);
+const isteacher = ref(false);
 const router = useRouter();
 
 onMounted(async () => {
@@ -23,7 +23,7 @@ onMounted(async () => {
     });
 
     if (res.data.success === true && res.data.data === "student") {
-      isAdmin.value = true;
+      isteacher.value = true;
     } else {
       alert("您没有权限访问此页面");
       await router.push('/');

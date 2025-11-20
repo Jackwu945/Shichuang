@@ -71,7 +71,7 @@
           </button>
         </div>
 
-        <div v-else-if="userRole === 'admin'" class="flex justify-center">
+        <div v-else-if="userRole === 'teacher'" class="flex justify-center">
           <p class="text-lg text-gray-700">您是教师，可以查看课程详情</p>
           <!-- Teacher-specific actions can be added here in the future -->
         </div>
@@ -267,8 +267,8 @@
                     <button @click="downloadMaterial(material)" class="text-blue-600 hover:text-blue-900 mr-3">
                       下载
                     </button>
-                    <!-- Teacher/Admin actions -->
-                    <template v-if="userRole === 'teacher' && isTeacherOfCourse || userRole === 'admin'">
+                    <!-- Teacher/teacher actions -->
+                    <template v-if="userRole === 'teacher' && isTeacherOfCourse || userRole === 'teacher'">
                       <button @click="deleteMaterial(material.id)" class="text-red-600 hover:text-red-900">
                         删除
                       </button>
@@ -279,7 +279,7 @@
               </table>
 
               <!-- Upload button for teachers -->
-              <div v-if="userRole === 'teacher' && isTeacherOfCourse || userRole === 'admin'" class="mt-4 flex justify-end">
+              <div v-if="userRole === 'teacher' && isTeacherOfCourse || userRole === 'teacher'" class="mt-4 flex justify-end">
                 <button
                     @click="showUploadMaterialModal = true"
                     class="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-4 py-2 rounded flex items-center"
@@ -498,7 +498,7 @@ const checkIfTeacherOfCourse = async () => {
       const userRole = response.data.data;
 
       // Check if user is a teacher
-      if (userRole === 'admin') {
+      if (userRole === 'teacher') {
         // For teachers, we need to verify they're teaching this specific course
         const courseTeacherResponse = await axios.get(`/api/courses/is-teacher/${course.value.id}`, {
           headers: { Authorization: token }
