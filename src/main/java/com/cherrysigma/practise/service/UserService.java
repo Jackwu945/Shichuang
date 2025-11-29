@@ -149,13 +149,14 @@ public class UserService {
         }
 
         // Update avatar
-        existingUser.setAvatar_Url(avatarUrl);
+        existingUser.setAvatarUrl(avatarUrl);
         existingUser.setUpdatedAt(LocalDateTime.now());
 
         // Save to database
         userMapper.updateById(existingUser);
 
-        return existingUser;
+        // Return fresh copy from DB to ensure callers get persisted values
+        return userMapper.selectById(userId);
     }
 
     @Transactional

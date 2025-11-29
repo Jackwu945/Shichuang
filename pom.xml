@@ -126,6 +126,14 @@
             <version>1.4.6</version>
         </dependency>
 
+        <!-- Cloud R2/S3 client removed from pom (add when enabling R2). -->
+        <!-- AWS SDK v2 S3 (enable when using R2). Pin a stable version; if your network uses a private repo, ensure Maven can fetch it. -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>s3</artifactId>
+            <version>2.20.121</version>
+        </dependency>
+
         <!-- Test -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

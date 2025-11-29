@@ -50,5 +50,14 @@ public class User {
     private Boolean enabled;
 
     @TableField("avatar_url")
-    private String avatar_Url;  // 别问为什么这么写，问就是之前堆的屎导致不这么写会报错
+    private String avatarUrl;
+
+    // Backward-compatible accessor for MyBatis or any code expecting property named 'avatar_Url'
+    public String getAvatar_Url() {
+        return this.avatarUrl;
+    }
+
+    public void setAvatar_Url(String avatar_Url) {
+        this.avatarUrl = avatar_Url;
+    }
 }
