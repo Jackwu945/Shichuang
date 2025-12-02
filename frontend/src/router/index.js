@@ -191,6 +191,47 @@ const routes = [
     name: 'CodeEditor',
     component: CodeEditor
   },
+  // StarLink 短链接系统路由
+  {
+    path: '/starlink',
+    redirect: '/starlink/dashboard',
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/starlink/dashboard',
+    name: 'StarLinkDashboard',
+    component: () => import('../views/slk/Dashboard.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/starlink/cards',
+    name: 'CardList',
+    component: () => import('../views/slk/CardList.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/starlink/cards/create',
+    name: 'CardCreate',
+    component: () => import('../views/slk/CardCreate.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/starlink/qrcode',
+    name: 'QRCodeGenerator',
+    component: () => import('../views/slk/QRCodeGenerator.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/starlink/stats/:shortCode',
+    name: 'Statistics',
+    component: () => import('../views/slk/Statistics.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/starlink/error',
+    name: 'StarLinkError',
+    component: () => import('../views/slk/Error.vue')
+  },
 ]
 
 const router = createRouter({
@@ -209,5 +250,31 @@ const router = createRouter({
 //     next()
 //   }
 // })
+
+// Navigation guard for protected routes
+router.beforeEach((to, from, next) => {
+  const token = localStorage.getItem('token') || getCookie('token')
+  const userRole = localStorage.getItem('userRole')
+
+  // 检查 StarLink 相关路由的认证
+  if (to.meta.requiresAuth && !token) {
+    next('/login')
+    return
+  }
+
+  if (to.meta.requiresteacher && (!token || userRole !== 'teacher')) {
+    next('/login')
+  } else {
+    next()
+  }
+})
+
+// Helper function to get cookie
+function getCookie(name) {
+  const value = `; ${document.cookie}`
+  const parts = value.split(`; ${name}=`)
+  if (parts.length === 2) return parts.pop().split(';').shift()
+  return null
+}
 
 export default router

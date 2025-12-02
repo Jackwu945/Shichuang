@@ -77,6 +77,14 @@ public class JwtUtil {
             throw new BusinessException("Invalid or expired token");
         }
     }
+    public static String getUsernameFromToken(String token) {
+        try {
+            Claims claims = validateToken(token);
+            return claims.getUsername();
+        } catch (Exception e) {
+            throw new BusinessException("Invalid or expired token");
+        }
+    }
     // Custom claims class for easier access to token information
     public static class Claims {
         private Integer userId;
