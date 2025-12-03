@@ -48,7 +48,7 @@ public class FileStorageService implements StorageService {
     public org.springframework.core.io.Resource loadAsResource(String path) {
         try {
             System.out.println("Loading file from: " + Paths.get(uploadDir).resolve(path).toString());
-            java.nio.file.Path resolved = java.nio.file.Paths.get(uploadDir).resolve(path).normalize();
+            Path resolved = Paths.get(uploadDir).resolve(path).normalize();
             org.springframework.core.io.Resource resource = new org.springframework.core.io.UrlResource(resolved.toUri());
             if (resource.exists()) {
                 return resource;

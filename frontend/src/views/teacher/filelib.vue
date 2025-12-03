@@ -65,7 +65,20 @@ const formatDate = (dateString) => {
 const downloadFile = async (fileId, fileName) => {
   try {
     const token = getToken();
-    const response = await axios.get(`/api/files/download/${fileId}`, {
+
+    // 首先获取文件信息以获得实际存储的文件路径
+    const fileInfo = files.value.find(f => f.id === fileId);
+    if (!fileInfo) {
+      alert('文件信息不存在');
+      return;
+    }
+
+    // 使用后端的 /uploads/{filename} 接口
+    // 假设 fileInfo 中有 filePath 字段存储了文件路径
+    const filePath = fileInfo.filePath || fileName;
+    const downloadUrl = `/uploads/${filePath}`;
+
+    const response = await axios.get(downloadUrl, {
       headers: { Authorization: token },
       responseType: 'blob'
     });
@@ -78,9 +91,10 @@ const downloadFile = async (fileId, fileName) => {
     document.body.appendChild(link);
     link.click();
     link.remove();
+    window.URL.revokeObjectURL(url);
   } catch (err) {
     console.error('Error downloading file:', err);
-    alert('下载文件失败');
+    alert('下载文件失败: ' + (err.response?.data?.message || err.message));
   }
 };
 

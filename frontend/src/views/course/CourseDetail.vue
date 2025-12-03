@@ -319,34 +319,110 @@
         <h3 class="text-lg font-medium text-gray-900 mb-4">上传课程资料</h3>
 
         <div class="mb-4">
-          <label class="block text-sm font-medium text-gray-700 mb-1">选择文件</label>
-          <input type="file" @change="handleFileChange" class="w-full border border-gray-300 rounded p-2" />
+          <label class="block text-sm font-medium text-gray-700 mb-2">选择文件 <span class="text-red-500">*</span></label>
+
+          <!-- Custom file input with better UX -->
+          <div class="relative">
+            <input
+              type="file"
+              @change="handleFileChange"
+              ref="fileInput"
+              class="hidden"
+              id="material-file-input"
+            />
+
+            <label
+              for="material-file-input"
+              class="flex items-center justify-center w-full px-4 py-3 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition-colors"
+              :class="{ 'border-blue-500 bg-blue-50': materialFile }"
+            >
+              <div class="text-center">
+                <svg v-if="!materialFile" xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-gray-400 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+
+                <div v-if="materialFile" class="flex items-center justify-center mb-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
+
+                <p v-if="!materialFile" class="text-sm text-gray-500">
+                  <span class="text-blue-600 font-medium">点击选择文件</span> 或拖拽文件到此处
+                </p>
+                <p v-else class="text-sm font-medium text-blue-600">
+                  {{ materialFile.name }}
+                </p>
+                <p v-if="materialFile" class="text-xs text-gray-500 mt-1">
+                  {{ formatFileSize(materialFile.size) }}
+                </p>
+                <p v-if="!materialFile" class="text-xs text-gray-400 mt-1">
+                  支持常见文档格式（PDF、Word、Excel、PPT等）
+                </p>
+              </div>
+            </label>
+
+            <!-- Remove file button -->
+            <button
+              v-if="materialFile"
+              @click="clearFile"
+              type="button"
+              class="absolute top-2 right-2 p-1 bg-white rounded-full shadow-md hover:bg-red-50 transition-colors"
+              title="移除文件"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-500" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+              </svg>
+            </button>
+          </div>
         </div>
 
         <div class="mb-4">
-          <label class="block text-sm font-medium text-gray-700 mb-1">标题</label>
-          <input v-model="newMaterial.title" type="text" class="w-full border border-gray-300 rounded p-2" />
+          <label class="block text-sm font-medium text-gray-700 mb-1">资料标题 <span class="text-red-500">*</span></label>
+          <input
+            v-model="newMaterial.title"
+            type="text"
+            placeholder="请输入资料标题"
+            class="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+          />
         </div>
 
         <div class="mb-4">
-          <label class="block text-sm font-medium text-gray-700 mb-1">描述</label>
-          <textarea v-model="newMaterial.description" class="w-full border border-gray-300 rounded p-2" rows="3"></textarea>
+          <label class="block text-sm font-medium text-gray-700 mb-1">资料描述</label>
+          <textarea
+            v-model="newMaterial.description"
+            placeholder="选填：简要描述资料内容"
+            class="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all resize-none"
+            rows="3"
+          ></textarea>
         </div>
 
-        <div v-if="materialError" class="mb-4 text-red-500">{{ materialError }}</div>
+        <div v-if="materialError" class="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg flex items-start">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-500 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+          </svg>
+          <span class="text-sm text-red-700">{{ materialError }}</span>
+        </div>
 
         <div class="flex justify-end gap-3">
           <button
               @click="closeUploadModal"
-              class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50"
+              type="button"
+              class="px-4 py-2 border border-gray-300 rounded-lg shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors"
           >
             取消
           </button>
           <button
               @click="uploadCourseMaterial"
-              class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+              type="button"
+              :disabled="!materialFile || uploadingMaterial"
+              class="px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors flex items-center"
           >
-            上传
+            <svg v-if="uploadingMaterial" class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            {{ uploadingMaterial ? '上传中...' : '确认上传' }}
           </button>
         </div>
       </div>
@@ -375,6 +451,7 @@ const materialFile = ref(null);
 const newMaterial = ref({ title: '', description: '' });
 const materialError = ref('');
 const isTeacherOfCourse = ref(false);
+const uploadingMaterial = ref(false);
 
 const course = ref({
   id:'',
@@ -390,29 +467,52 @@ const course = ref({
 
 // File input handler
 const handleFileChange = (event) => {
-  materialFile.value = event.target.files[0];
+  const file = event.target.files[0];
+  if (!file) return;
+
+  materialFile.value = file;
+  materialError.value = '';
 
   // Auto-fill title with filename if empty
   if (!newMaterial.value.title) {
     // Remove extension from filename
-    const fileName = materialFile.value.name.split('.').slice(0, -1).join('.');
+    const fileName = file.name.split('.').slice(0, -1).join('.');
     newMaterial.value.title = fileName;
   }
+};
+
+// Clear selected file
+const clearFile = () => {
+  materialFile.value = null;
+  if (fileInput.value) {
+    fileInput.value.value = '';
+  }
+  materialError.value = '';
+};
+
+// Format file size for display
+const formatFileSize = (bytes) => {
+  if (bytes === 0) return '0 Bytes';
+  const k = 1024;
+  const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
 };
 
 // Upload material function
 const uploadCourseMaterial = async () => {
   if (!materialFile.value) {
-    materialError.value = '请选择文件';
+    materialError.value = '请选择要上传的文件';
     return;
   }
 
   if (!newMaterial.value.title.trim()) {
-    materialError.value = '请输入标题';
+    materialError.value = '请输入资料标题';
     return;
   }
 
   materialError.value = '';
+  uploadingMaterial.value = true;
 
   try {
     // Step 1: Upload the file to get a file path
@@ -460,15 +560,15 @@ const uploadCourseMaterial = async () => {
     await fetchCourseMaterials();
 
     // Reset form and close modal
-    materialFile.value = null;
-    newMaterial.value = { title: '', description: '' };
-    showUploadMaterialModal.value = false;
+    closeUploadModal();
 
     alert('上传成功！');
 
   } catch (err) {
     console.error('Error uploading course material:', err);
-    materialError.value = err.message || '上传课程资料失败';
+    materialError.value = err.response?.data?.message || err.message || '上传课程资料失败';
+  } finally {
+    uploadingMaterial.value = false;
   }
 };
 
@@ -476,8 +576,12 @@ const uploadCourseMaterial = async () => {
 const closeUploadModal = () => {
   showUploadMaterialModal.value = false;
   materialFile.value = null;
+  if (fileInput.value) {
+    fileInput.value.value = '';
+  }
   newMaterial.value = { title: '', description: '' };
   materialError.value = '';
+  uploadingMaterial.value = false;
 };
 
 // Check if current user is the teacher of this course
@@ -546,7 +650,7 @@ const downloadMaterial = async (material) => {
     const token = document.cookie.replace(/(?:(?:^|.*;\s*)token\s*=\s*([^;]*).*$)|^.*$/, "$1");
 
     // Request to download and increment count
-    await axios.post(`/api/course-materials/download/${material.id}`, {}, {
+    await axios.get(`/api/course-materials/download/${material.id}`, {}, {
       headers: { Authorization: token }
     });
 

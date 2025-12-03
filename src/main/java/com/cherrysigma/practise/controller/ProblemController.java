@@ -1,8 +1,10 @@
 package com.cherrysigma.practise.controller;
 
+import com.cherrysigma.practise.dto.ProblemDTO;
 import com.cherrysigma.practise.entity.Problem;
 import com.cherrysigma.practise.service.ProblemService;
 import com.cherrysigma.practise.vo.ApiResponse;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -39,8 +41,19 @@ public class ProblemController {
     }
 
     @PostMapping
-    public ApiResponse<Problem> createProblem(@RequestBody Problem problem) {
+    public ApiResponse<Problem> createProblem(@RequestBody ProblemDTO problemDTO) {
         try {
+            System.out.println("接收到的 ProblemDTO: " + problemDTO);
+            System.out.println("examples 类型: " + (problemDTO.getExamplesRaw() != null ? problemDTO.getExamplesRaw().getClass() : "null"));
+
+            // 将 DTO 转换为 Entity
+            Problem problem = new Problem();
+            BeanUtils.copyProperties(problemDTO, problem);
+            // 设置 examples 字段（处理数组或字符串）
+            problem.setExamples(problemDTO.getExamples());
+
+            System.out.println("转换后的 Problem: " + problem);
+
             boolean success = problemService.save(problem);
             if (success) {
                 return ApiResponse.success("题目创建成功", problem);

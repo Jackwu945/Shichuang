@@ -46,11 +46,22 @@ public class EnrollController {
         if (userId == null) {
             return ResultVO.fail("未授权访问");
         }
-        // Implement this method in StudentFavoriteService
-        List<StudentFavoriteCourse> favorites = studentFavoriteService.getFavoritesByStudent(userId.longValue());
-        Boolean isFavorite = favorites.stream()
-                .anyMatch(favorite -> favorite.getCourse_id().equals(courseId));
-        return ResultVO.success(isFavorite);
+
+        try {
+            List<StudentFavoriteCourse> favorites = studentFavoriteService.getFavoritesByStudent(userId.longValue());
+
+            // 添加空值安全检查
+            Boolean isFavorite = favorites.stream()
+                    .filter(favorite -> favorite != null && favorite.getCourse_id() != null)
+                    .anyMatch(favorite -> favorite.getCourse_id().equals(courseId));
+
+            return ResultVO.success(isFavorite);
+        } catch (Exception e) {
+            // 记录异常日志
+            System.err.println("检查收藏状态失败: " + e.getMessage());
+            e.printStackTrace();
+            return ResultVO.success(false); // 出错时返回未收藏
+        }
     }
 
     /**
@@ -99,11 +110,18 @@ public class EnrollController {
         if (userId == null) {
             return ResultVO.fail("未授权访问");
         }
-        boolean success = studentFavoriteService.removeFavorite(userId.longValue(), courseId.intValue());
-        if (success) {
-            return ResultVO.success(true);
-        } else {
-            return ResultVO.fail("取消收藏失败");
+
+        try {
+            boolean success = studentFavoriteService.removeFavorite(userId.longValue(), courseId.intValue());
+            if (success) {
+                return ResultVO.success(true);
+            } else {
+                return ResultVO.fail("取消收藏失败");
+            }
+        } catch (Exception e) {
+            System.err.println("取消收藏失败: " + e.getMessage());
+            e.printStackTrace();
+            return ResultVO.fail("取消收藏失败: " + e.getMessage());
         }
     }
 
@@ -117,13 +135,21 @@ public class EnrollController {
         if (userId == null) {
             return ResultVO.fail("未授权访问");
         }
-        boolean success = studentFavoriteService.addFavorite(userId.longValue(), courseId);
-        if (success) {
-            return ResultVO.success(true);
-        } else {
-            return ResultVO.fail("添加收藏失败");
+
+        try {
+            boolean success = studentFavoriteService.addFavorite(userId.longValue(), courseId);
+            if (success) {
+                return ResultVO.success(true);
+            } else {
+                return ResultVO.fail("添加收藏失败");
+            }
+        } catch (Exception e) {
+            System.err.println("添加收藏失败: " + e.getMessage());
+            e.printStackTrace();
+            return ResultVO.fail("添加收藏失败: " + e.getMessage());
         }
     }
+
     /**
      * 获取学生收藏的课程列表
      */

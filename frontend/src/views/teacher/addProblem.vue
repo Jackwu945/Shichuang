@@ -136,10 +136,12 @@ const submitProblem = async () => {
       return;
     }
 
-    // Format examples as JSON string
+    // Format examples as JSON string (确保是字符串)
     const formattedProblem = {
       ...problem.value,
-      examples: JSON.stringify(problem.value.examples)
+      examples: typeof problem.value.examples === 'string'
+        ? problem.value.examples
+        : JSON.stringify(problem.value.examples)
     };
 
     const token = getToken();

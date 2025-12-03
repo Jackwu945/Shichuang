@@ -15,6 +15,9 @@ import org.springframework.web.bind.annotation.*;
 
 import jakarta.servlet.http.HttpServletRequest;
 import java.io.IOException;
+import java.io.InputStream;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 @RestController
@@ -76,7 +79,42 @@ public class CourseMaterialController {
         Resource resource = courseMaterialService.loadFileAsResource(material.getFilePath());
 
         // Try to determine file's content type
-        String contentType = request.getServletContext().getMimeType(resource.getFile().getAbsolutePath());
+        String contentType = null;
+        try {
+            // 优先尝试从 URL 获取 content type（OSS 场景）
+            contentType = resource.getURL().openConnection().getContentType();
+        } catch (Exception e) {
+            // 如果失败，尝试从文件扩展名推断
+            String fileName = material.getFileName().toLowerCase();
+            if (fileName.endsWith(".pdf")) {
+                contentType = "application/pdf";
+            } else if (fileName.endsWith(".doc")) {
+                contentType = "application/msword";
+            } else if (fileName.endsWith(".docx")) {
+                contentType = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+            } else if (fileName.endsWith(".xls")) {
+                contentType = "application/vnd.ms-excel";
+            } else if (fileName.endsWith(".xlsx")) {
+                contentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+            } else if (fileName.endsWith(".ppt")) {
+                contentType = "application/vnd.ms-powerpoint";
+            } else if (fileName.endsWith(".pptx")) {
+                contentType = "application/vnd.openxmlformats-officedocument.presentationml.presentation";
+            } else if (fileName.endsWith(".txt")) {
+                contentType = "text/plain";
+            } else if (fileName.endsWith(".jpg") || fileName.endsWith(".jpeg")) {
+                contentType = "image/jpeg";
+            } else if (fileName.endsWith(".png")) {
+                contentType = "image/png";
+            } else if (fileName.endsWith(".gif")) {
+                contentType = "image/gif";
+            } else if (fileName.endsWith(".zip")) {
+                contentType = "application/zip";
+            } else if (fileName.endsWith(".rar")) {
+                contentType = "application/x-rar-compressed";
+            }
+        }
+
         if (contentType == null) {
             contentType = "application/octet-stream";
         }
@@ -84,9 +122,14 @@ public class CourseMaterialController {
         // Increment download count
         courseMaterialService.incrementDownloadCount(id);
 
+        // 对文件名进行 URL 编码以支持中文
+        String encodedFileName = URLEncoder.encode(material.getFileName(), StandardCharsets.UTF_8)
+                .replaceAll("\\+", "%20");
+
         return ResponseEntity.ok()
                 .contentType(MediaType.parseMediaType(contentType))
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + material.getFileName() + "\"")
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                    "attachment; filename=\"" + material.getFileName() + "\"; filename*=UTF-8''" + encodedFileName)
                 .body(resource);
     }
 
