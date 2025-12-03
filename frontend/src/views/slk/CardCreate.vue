@@ -2,7 +2,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { cardApi } from '../../api/card.js'
 import { useRouter } from 'vue-router'
-import ShareModal from '../components/ShareModal.vue'
+import ShareModal from './ShareModal.vue'
 
 const router = useRouter()
 

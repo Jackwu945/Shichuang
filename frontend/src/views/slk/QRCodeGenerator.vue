@@ -64,6 +64,9 @@ const onSelectLink = () => {
     }
 }
 
+// 添加弹窗控制
+const showQRModal = ref(false)
+
 // 生成直链二维码
 const generateQRCode = async () => {
     if (!longUrl.value) {
@@ -73,20 +76,33 @@ const generateQRCode = async () => {
 
     loading.value = true
     try {
-        const response = await qrcodeApi.generateDirectQRCode({
-            targetUrl: longUrl.value,
-            platform: platform.value
+        // 调用卡片链接创建接口
+        const response = await qrcodeApi.createCardLink({
+            longUrl: longUrl.value,
+            title: '二维码链接',
+            subtitle: '',
+            description: `通过二维码生成器创建`,
+            coverImage: '',
+            useDefaultImage: true,
+            directJump: true,  // 直接跳转，不显示卡片页面
+            cardType: 'qrcode',
+            targetPlatform: platform.value,
+            createdBy: getCookie('username') || 'anonymous',
+            remarks: '二维码生成器创建'
         })
 
         if (response.code === 200) {
             generatedResult.value = response.data
             shortCode.value = response.data.shortCode
-            qrCodeUrl.value = response.data.qrCodeUrl
-            step.value = 2
+            // 使用后端的二维码接口URL
+            qrCodeUrl.value = qrcodeApi.getCardQRCodeUrl(response.data.shortCode)
+            // 显示弹窗
+            showQRModal.value = true
         } else {
             alert('生成失败: ' + response.message)
         }
     } catch (error) {
+        console.error('生成失败:', error)
         alert('生成失败: ' + (error.response?.data?.message || error.message))
     } finally {
         loading.value = false
@@ -102,20 +118,36 @@ const copyLink = (url) => {
 // 下载二维码
 const downloadQRCode = async () => {
     try {
-        const response = await fetch(qrCodeUrl.value)
-        const blob = await response.blob()
-        const url = window.URL.createObjectURL(blob)
-        const link = document.createElement('a')
-        link.href = url
-        link.download = `qrcode_${shortCode.value}.png`
-        document.body.appendChild(link)
-        link.click()
-        document.body.removeChild(link)
-        window.URL.revokeObjectURL(url)
+        // 创建临时 canvas 来下载图片
+        const img = new Image()
+        img.crossOrigin = 'anonymous'
+        img.src = qrCodeUrl.value
+
+        img.onload = () => {
+            const canvas = document.createElement('canvas')
+            canvas.width = img.width
+            canvas.height = img.height
+            const ctx = canvas.getContext('2d')
+            ctx.drawImage(img, 0, 0)
+
+            canvas.toBlob((blob) => {
+                const url = URL.createObjectURL(blob)
+                const link = document.createElement('a')
+                link.href = url
+                link.download = `qrcode_${shortCode.value}.png`
+                link.click()
+                URL.revokeObjectURL(url)
+            }, 'image/png')
+        }
     } catch (error) {
         console.error('下载失败:', error)
         alert('下载失败，请重试')
     }
+}
+
+// 关闭弹窗
+const closeModal = () => {
+    showQRModal.value = false
 }
 
 // 重新生成
@@ -125,6 +157,7 @@ const reset = () => {
     qrCodeUrl.value = ''
     generatedResult.value = null
     selectedLink.value = ''
+    showQRModal.value = false
     step.value = 1
 }
 
@@ -325,7 +358,7 @@ onMounted(() => {
                 </div>
             </div>
 
-            <!-- 步骤2: 显示结果 -->
+            <!-- 步骤2: 显示结果 (保留原有逻辑) -->
             <div v-if="step === 2" class="bg-white rounded-2xl shadow-xl p-8">
                 <div class="text-center">
                     <div class="text-6xl mb-4">✅</div>
@@ -338,7 +371,6 @@ onMounted(() => {
                             :src="qrCodeUrl"
                             alt="二维码"
                             class="w-80 h-80 mx-auto bg-white p-4 rounded-xl shadow-lg"
-                            crossorigin="anonymous"
                         />
                     </div>
 
@@ -411,6 +443,109 @@ onMounted(() => {
                             <div class="text-center">
                                 <div class="text-3xl mb-2">📱</div>
                                 <p class="font-medium">扫码访问</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 二维码弹窗 -->
+        <div
+            v-if="showQRModal"
+            class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+            @click.self="closeModal"
+        >
+            <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                <!-- 弹窗头部 -->
+                <div class="sticky top-0 bg-white border-b border-gray-200 px-8 py-6 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">✅ 二维码生成成功</h2>
+                        <p class="text-sm text-gray-600 mt-1">扫描下方二维码或复制链接分享</p>
+                    </div>
+                    <button
+                        @click="closeModal"
+                        class="text-gray-400 hover:text-gray-600 text-3xl font-light"
+                    >
+                        ×
+                    </button>
+                </div>
+
+                <!-- 弹窗内容 -->
+                <div class="px-8 py-6">
+                    <!-- 二维码展示 -->
+                    <div class="bg-gradient-to-br from-green-50 to-blue-50 rounded-2xl p-8 mb-6">
+                        <img
+                            :src="qrCodeUrl"
+                            alt="二维码"
+                            class="w-64 h-64 mx-auto bg-white p-4 rounded-xl shadow-lg"
+                        />
+                    </div>
+
+                    <!-- 短链接信息 -->
+                    <div class="bg-gray-50 rounded-xl p-5 mb-6">
+                        <p class="text-sm text-gray-600 mb-3 font-medium">🔗 短链接</p>
+                        <div class="flex items-center gap-3">
+                            <input
+                                :value="generatedResult?.shortUrl"
+                                readonly
+                                class="flex-1 px-4 py-3 bg-white border border-gray-200 rounded-lg font-mono text-blue-600 text-sm"
+                            />
+                            <button
+                                @click="copyLink(generatedResult?.shortUrl)"
+                                class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium whitespace-nowrap"
+                            >
+                                📋 复制
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 短代码信息 -->
+                    <div class="bg-gray-50 rounded-xl p-5 mb-6">
+                        <p class="text-sm text-gray-600 mb-2 font-medium">📌 短代码</p>
+                        <p class="text-2xl font-bold text-gray-800">{{ shortCode }}</p>
+                    </div>
+
+                    <!-- 原始链接 -->
+                    <div class="bg-gray-50 rounded-xl p-5 mb-6">
+                        <p class="text-sm text-gray-600 mb-2 font-medium">🎯 原始链接</p>
+                        <p class="text-sm text-gray-800 break-all leading-relaxed">{{ longUrl }}</p>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <button
+                            @click="downloadQRCode"
+                            class="py-4 bg-blue-600 text-white rounded-xl hover:bg-blue-700 font-semibold transition shadow-lg"
+                        >
+                            💾 下载二维码
+                        </button>
+                        <button
+                            @click="reset"
+                            class="py-4 bg-green-600 text-white rounded-xl hover:bg-green-700 font-semibold transition shadow-lg"
+                        >
+                            🔄 再生成一个
+                        </button>
+                    </div>
+
+                    <!-- 分享提示 -->
+                    <div class="bg-gradient-to-r from-green-100 to-blue-100 rounded-xl p-5">
+                        <h3 class="font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                            <span class="text-xl">📤</span>
+                            分享方式
+                        </h3>
+                        <div class="grid grid-cols-3 gap-4 text-sm">
+                            <div class="text-center">
+                                <div class="text-2xl mb-2">💬</div>
+                                <p class="font-medium text-gray-700">微信分享</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl mb-2">🐧</div>
+                                <p class="font-medium text-gray-700">QQ分享</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl mb-2">📱</div>
+                                <p class="font-medium text-gray-700">扫码访问</p>
                             </div>
                         </div>
                     </div>

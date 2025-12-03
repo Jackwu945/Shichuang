@@ -32,15 +32,26 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
-                .cors(cors -> cors.configurationSource(corsConfigurationSource())) // Enable CORS
+                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+                        // ========== 卡片链接公开访问（最高优先级）==========
+                        // 卡片跳转页面 - 必须公开访问（扫码/点击短链接）
+                        .requestMatchers("/c/**").permitAll()
+                        // 卡片二维码图片 - 必须公开访问
+                        .requestMatchers("/api/cards/*/qrcode").permitAll()
+                        // 卡片分享统计 - 公开访问（无需认证）
+                        .requestMatchers(HttpMethod.POST, "/api/cards/*/share").permitAll()
+
+                        // ========== 其他公开API ==========
                         .requestMatchers("/api/**").permitAll()
                         .requestMatchers("/api").permitAll()
                         .requestMatchers("/api/files/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/public/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/public/**").permitAll()
                         .requestMatchers("/uploads/**").permitAll()
+
+                        // 其他请求需要认证
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter(), UsernamePasswordAuthenticationFilter.class);

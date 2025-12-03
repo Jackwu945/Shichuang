@@ -96,27 +96,18 @@ export const linkApi = {
         return `${API_BASE_URL}/api/links/${shortCode}/qrcode`
     },
 
-    /**
-     * 获取统计数据
-     * GET /api/stats/{shortCode}
-     */
-    getStats: (shortCode) => {
+    /** 获取基础统计数据 GET /api/stats/{shortCode} */
+    getBasicStats: (shortCode) => {
         return apiClient.get(`/api/stats/${shortCode}`)
     },
 
-    /**
-     * 获取访问趋势（7天）
-     * GET /api/stats/{shortCode}/trend/7days
-     */
-    getTrend7Days: (shortCode) => {
+    /** 获取访问趋势（7天） GET /api/stats/{shortCode}/trend/7days */
+    get7DaysTrend: (shortCode) => {
         return apiClient.get(`/api/stats/${shortCode}/trend/7days`)
     },
 
-    /**
-     * 获取访问趋势（30天）
-     * GET /api/stats/{shortCode}/trend/30days
-     */
-    getTrend30Days: (shortCode) => {
+    /** 获取访问趋势（30天） GET /api/stats/{shortCode}/trend/30days */
+    get30DaysTrend: (shortCode) => {
         return apiClient.get(`/api/stats/${shortCode}/trend/30days`)
     },
 

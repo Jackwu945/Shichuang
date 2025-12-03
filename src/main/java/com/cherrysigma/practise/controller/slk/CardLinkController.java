@@ -4,7 +4,7 @@ import com.cherrysigma.practise.dto.slk.ApiResponse;
 import com.cherrysigma.practise.dto.slk.CardLinkResponse;
 import com.cherrysigma.practise.dto.slk.CreateCardLinkRequest;
 import com.cherrysigma.practise.model.CardLink;
-import com.cherrysigma.practise.service.card.CardLinkService;
+import com.cherrysigma.practise.service.slk.card.CardLinkService;
 import com.cherrysigma.practise.service.image.ImageUploadService;
 import com.cherrysigma.practise.service.qrcode.QRCodeService;
 import com.cherrysigma.practise.util.JwtUtil;
@@ -40,7 +40,7 @@ public class CardLinkController {
     @Autowired
     private QRCodeService qrCodeService;
 
-    @Value("${server.base-url:http://localhost:8080}")
+    @Value("${server.base-url:http://tkg.su}")
     private String baseUrl;
 
     /**

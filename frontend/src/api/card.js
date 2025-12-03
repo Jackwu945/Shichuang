@@ -1,7 +1,5 @@
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
-
 // Helper function to get cookie
 const getCookie = (name) => {
     const value = `; ${document.cookie}`
@@ -12,7 +10,7 @@ const getCookie = (name) => {
 
 // 创建 axios 实例
 const api = axios.create({
-    baseURL: API_BASE_URL,
+    baseURL: '/api',
     timeout: 10000,
     headers: {
         'Content-Type': 'application/json'

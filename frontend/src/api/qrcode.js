@@ -17,7 +17,7 @@ const apiClient = axios.create({
     headers: {
         'Content-Type': 'application/json'
     },
-    withCredentials: true  // 重要：允许携带 Cookie
+    withCredentials: true
 })
 
 // 请求拦截器：添加 Token
@@ -25,7 +25,6 @@ apiClient.interceptors.request.use(
     config => {
         const token = getCookie('token')
         if (token) {
-            // 添加 Bearer 前缀
             config.headers.Authorization = `Bearer ${token}`
         }
         return config
@@ -49,10 +48,19 @@ apiClient.interceptors.response.use(
 
 export const qrcodeApi = {
     /**
-     * 生成直链二维码
-     * POST /api/qrcode/direct
+     * 创建卡片链接（用于生成二维码）
+     * POST /api/cards
      */
-    generateDirectQRCode: (data) => {
-        return apiClient.post('/api/qrcode/direct', data)
+    createCardLink: (data) => {
+        return apiClient.post('/api/cards', data)
+    },
+
+    /**
+     * 获取卡片二维码图片URL
+     * @param {string} shortCode - 短代码
+     * @returns {string} 二维码图片URL
+     */
+    getCardQRCodeUrl(shortCode) {
+        return `${API_BASE_URL}/api/cards/${shortCode}/qrcode?t=${Date.now()}`
     }
 }

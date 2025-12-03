@@ -1,7 +1,7 @@
 package com.cherrysigma.practise.controller.slk;
 
 import com.cherrysigma.practise.model.CardLink;
-import com.cherrysigma.practise.service.card.CardLinkService;
+import com.cherrysigma.practise.service.slk.card.CardLinkService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
@@ -18,6 +18,8 @@ import java.io.IOException;
 /**
  * 卡片视图控制器
  * 处理卡片跳转页面的显示和直跳逻辑
+ *
+ * 注意：此控制器的所有路径必须在 SecurityConfig 中配置为 permitAll()
  */
 @Controller
 public class CardViewController {
@@ -34,6 +36,9 @@ public class CardViewController {
      * 卡片跳转页面
      * GET /c/{shortCode}
      * 
+     * 【重要】此接口必须公开访问，不需要认证
+     * 用途：用户扫描二维码或点击短链接后访问
+     *
      * 逻辑：
      * - directJump=true: 直接302重定向到目标URL（QQ群、微信群、学习通等）
      * - directJump=false: 显示精美的卡片页面，用户点击按钮后跳转
@@ -45,35 +50,53 @@ public class CardViewController {
             HttpServletResponse response,
             Model model) {
         
+        logger.info("收到卡片访问请求: shortCode={}, IP={}, UserAgent={}",
+            shortCode,
+            request.getRemoteAddr(),
+            request.getHeader("User-Agent"));
+
         try {
             // 获取卡片信息
             CardLink cardLink = cardLinkService.getCardByShortCode(shortCode);
+            if (cardLink == null) {
+                logger.warn("卡片不存在: shortCode={}", shortCode);
+                handleError(response, "卡片不存在或已失效");
+                return;
+            }
+
             String longUrl = cardLinkService.getCardLongUrl(shortCode);
+            logger.info("获取到卡片信息: shortCode={}, longUrl={}, directJump={}",
+                shortCode, longUrl, cardLink.getDirectJump());
 
             // 记录访问
-            cardLinkService.recordCardAccess(shortCode);
+            try {
+                cardLinkService.recordCardAccess(shortCode);
+                logger.debug("访问记录成功: shortCode={}", shortCode);
+            } catch (Exception e) {
+                logger.error("记录访问失败（不影响主流程）: shortCode={}, 原因={}", shortCode, e.getMessage());
+            }
 
             // 判断是否直跳
             if (Boolean.TRUE.equals(cardLink.getDirectJump())) {
                 // 直跳模式：直接302重定向到目标URL
-                // 用户点击短链接或扫描二维码后，立即跳转到QQ群/微信/学习通等
-                logger.info("直跳模式，直接重定向到目标URL: {}", longUrl);
+                logger.info("✓ 直跳模式，重定向到: {}", longUrl);
                 response.sendRedirect(longUrl);
             } else {
                 // 卡片模式：显示精美的卡片页面
-                // 展示卡片信息、二维码、分享按钮等，用户点击"立即访问"后跳转
-                logger.info("卡片模式，显示卡片页面: shortCode={}", shortCode);
-                
+                logger.info("✓ 卡片模式，展示卡片页面: shortCode={}", shortCode);
+
                 // 生成HTML内容
                 String html = generateCardHtml(cardLink, longUrl, baseUrl);
                 
                 response.setContentType("text/html;charset=UTF-8");
+                response.setStatus(HttpServletResponse.SC_OK);
                 response.getWriter().write(html);
             }
 
         } catch (Exception e) {
-            logger.error("处理卡片跳转失败: shortCode={}, 原因={}", shortCode, e.getMessage());
-            handleError(response, "卡片不存在或已失效");
+            logger.error("❌ 处理卡片跳转失败: shortCode={}, 错误类型={}, 原因={}",
+                shortCode, e.getClass().getSimpleName(), e.getMessage(), e);
+            handleError(response, "卡片访问出错，请稍后重试");
         }
     }
 
@@ -83,8 +106,17 @@ public class CardViewController {
     private String generateCardHtml(CardLink cardLink, String longUrl, String baseUrl) {
         // 根据目标平台选择渐变色
         String gradientColors = getGradientByPlatform(cardLink.getTargetPlatform());
+        String gradientClass = getGradientClass(cardLink.getTargetPlatform());
+        String coverImageHtml = CardViewHelper.getCoverImageHtml(cardLink.getCoverImage(), cardLink.getTargetPlatform(), baseUrl);
+        String cardTypeName = getCardTypeName(cardLink.getCardType());
+        String createTime = cardLink.getCreateTime() != null ? cardLink.getCreateTime().toString().substring(0, 10) : "";
+        String subtitle = cardLink.getSubtitle() != null ?
+            "<p class=\"text-base sm:text-lg text-gray-600 mb-3\">" + cardLink.getSubtitle() + "</p>" : "";
+        String description = cardLink.getDescription() != null ?
+            "<p class=\"text-sm text-gray-500 leading-relaxed mb-4\">" + cardLink.getDescription() + "</p>" : "";
 
-        return """
+        // 使用 String.format 代替 formatted()，避免 %% 转义问题
+        return String.format("""
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -118,7 +150,6 @@ public class CardViewController {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
         }
         
-        /* 票券打孔效果 */
         .ticket-card {
             position: relative;
             animation: slideUp 0.6s ease-out;
@@ -145,7 +176,6 @@ public class CardViewController {
             transform: rotate(180deg);
         }
         
-        /* 侧边打孔 */
         .ticket-left-edge {
             background-image: radial-gradient(circle at 0 10px, transparent 8px, white 8px);
             background-size: 20px 40px;
@@ -160,7 +190,6 @@ public class CardViewController {
             background-position: right;
         }
         
-        /* 虚线分隔 */
         .dashed-divider {
             border-top: 2px dashed #e5e7eb;
             margin: 24px 0;
@@ -209,7 +238,6 @@ public class CardViewController {
             transform: translateY(0);
         }
         
-        /* 加载动画 */
         .loading {
             animation: pulse 2s infinite;
         }
@@ -217,14 +245,10 @@ public class CardViewController {
 </head>
 <body class="min-h-screen flex items-center justify-center p-4 sm:p-6">
     <div class="w-full max-w-md">
-        <!-- 票券样式卡片 -->
         <div class="ticket-card ticket-left-edge ticket-right-edge bg-white rounded-2xl shadow-2xl overflow-hidden hover-lift">
-            <!-- 封面图片区域 -->
             %s
             
-            <!-- 内容区域 -->
             <div class="p-6 sm:p-8">
-                <!-- 标签徽章 -->
                 <div class="flex items-center gap-2 mb-4">
                     <span class="inline-block px-4 py-1.5 bg-gradient-to-r %s text-white text-sm font-semibold rounded-full shadow-sm">
                         %s
@@ -234,32 +258,25 @@ public class CardViewController {
                     </span>
                 </div>
                 
-                <!-- 标题 -->
                 <h1 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-3 leading-tight">
                     %s
                 </h1>
                 
-                <!-- 副标题 -->
+                %s
                 %s
                 
-                <!-- 描述 -->
-                %s
-                
-                <!-- 虚线分隔 -->
                 <div class="dashed-divider"></div>
                 
-                <!-- 二维码区域 -->
                 <div class="text-center mb-6">
                     <div class="inline-block p-4 bg-gray-50 rounded-xl">
                         <img src="%s/api/cards/%s/qrcode" 
                              alt="二维码" 
                              class="w-32 h-32 sm:w-40 sm:h-40"
-                             onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"160\" height=\"160\"><rect width=\"160\" height=\"160\" fill=\"%%23f3f4f6\"/><text x=\"50%%\" y=\"50%%\" font-size=\"14\" fill=\"%%23999\" text-anchor=\"middle\" dy=\".3em\">二维码加载中...</text></svg>'">
+                             onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"160\" height=\"160\"><rect width=\"160\" height=\"160\" fill=\"#f3f4f6\"/><text x=\"50%%\" y=\"50%%\" font-size=\"14\" fill=\"#999\" text-anchor=\"middle\" dy=\".3em\">二维码加载中...</text></svg>'">
                     </div>
                     <p class="text-sm text-gray-500 mt-3">📱 扫码访问或分享</p>
                 </div>
                 
-                <!-- 访问按钮 -->
                 <a href="%s" 
                    class="block w-full py-4 text-center text-white text-lg font-bold rounded-xl btn-gradient mb-4"
                    onclick="recordClick()">
@@ -269,7 +286,6 @@ public class CardViewController {
                     </span>
                 </a>
                 
-                <!-- 分享按钮 -->
                 <div class="grid grid-cols-2 gap-3">
                     <button onclick="copyLink()" 
                             class="flex items-center justify-center gap-2 px-4 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition font-medium">
@@ -285,7 +301,6 @@ public class CardViewController {
             </div>
         </div>
         
-        <!-- 底部提示 -->
         <div class="text-center mt-4 text-white text-sm opacity-75">
             <p>💡 Powered by STAR·LINK</p>
         </div>
@@ -306,7 +321,6 @@ public class CardViewController {
             navigator.clipboard.writeText(link).then(() => {
                 showToast('✓ 链接已复制到剪贴板！');
             }).catch(() => {
-                // 降级方案
                 const textarea = document.createElement('textarea');
                 textarea.value = link;
                 document.body.appendChild(textarea);
@@ -351,7 +365,6 @@ public class CardViewController {
             }, 2000);
         }
         
-        // 图片加载失败处理
         document.addEventListener('DOMContentLoaded', () => {
             const coverImage = document.querySelector('.cover-image');
             if (coverImage) {
@@ -363,41 +376,46 @@ public class CardViewController {
     </script>
 </body>
 </html>
-                """.formatted(
+                """,
+            // 1. 标题
             cardLink.getTitle(),
+            // 2. body背景渐变
             gradientColors,
+            // 3. 虚线分隔圆点背景
             gradientColors,
+            // 4. 按钮背景渐变
             gradientColors,
-            // 封面图片 - 使用辅助类处理，支持jar包部署
-            CardViewHelper.getCoverImageHtml(cardLink.getCoverImage(), cardLink.getTargetPlatform(), baseUrl),
-            // 徽章渐变
-            CardViewHelper.getGradientClass(cardLink.getTargetPlatform()),
-            // 卡片类型
-            getCardTypeName(cardLink.getCardType()),
-            // 创建时间（格式化）
-            cardLink.getCreateTime() != null ?
-                cardLink.getCreateTime().toString().substring(0, 10) : "",
-            // 标题
+            // 5. 封面图片HTML
+            coverImageHtml,
+            // 6. 徽章渐变类
+            gradientClass,
+            // 7. 卡片类型
+            cardTypeName,
+            // 8. 创建时间
+            createTime,
+            // 9. 标题
             cardLink.getTitle(),
-            // 副标题
-            cardLink.getSubtitle() != null ?
-                "<p class=\"text-base sm:text-lg text-gray-600 mb-3\">" + cardLink.getSubtitle() + "</p>" : "",
-            // 描述
-            cardLink.getDescription() != null ?
-                "<p class=\"text-sm text-gray-500 leading-relaxed mb-4\">" + cardLink.getDescription() + "</p>" : "",
-            // 二维码
+            // 10. 副标题
+            subtitle,
+            // 11. 描述
+            description,
+            // 12. 二维码baseUrl
             baseUrl,
+            // 13. 二维码shortCode
             cardLink.getShortCode(),
-            // 访问按钮
+            // 14. 访问按钮链接
             longUrl,
-            // 记录分享
+            // 15. 记录分享baseUrl
             baseUrl,
+            // 16. 记录分享shortCode
             cardLink.getShortCode(),
-            // 复制链接
+            // 17. 复制链接baseUrl
             baseUrl,
+            // 18. 复制链接shortCode
             cardLink.getShortCode(),
-            // 分享数据
+            // 19. 分享标题
             cardLink.getTitle(),
+            // 20. 分享描述
             cardLink.getDescription() != null ? cardLink.getDescription() : cardLink.getTitle()
         );
     }

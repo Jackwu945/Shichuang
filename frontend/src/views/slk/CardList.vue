@@ -4,7 +4,7 @@ import { cardApi } from '../../api/card.js'
 import { useRouter } from 'vue-router'
 
 // 导入默认图片
-import generalCardImg from '../assets/images/default/generalCard.png'
+import generalCardImg from '../../assets/images/default/generalCard.png'
 // import recruitCardImg from '../assets/images/default/recruitCard.png'
 // import activityCardImg from '../assets/images/default/activityCard.png'
 
