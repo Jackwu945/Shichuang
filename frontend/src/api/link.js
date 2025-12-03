@@ -1,7 +1,5 @@
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
-
 // Helper function to get cookie
 const getCookie = (name) => {
     const value = `; ${document.cookie}`
@@ -12,7 +10,7 @@ const getCookie = (name) => {
 
 // 创建 axios 实例
 const apiClient = axios.create({
-    baseURL: API_BASE_URL,
+    baseURL: '/api',
     timeout: 10000,
     headers: {
         'Content-Type': 'application/json'
@@ -54,7 +52,7 @@ export const linkApi = {
      * POST /api/links
      */
     createLink: (data) => {
-        return apiClient.post('/api/links', data)
+        return apiClient.post('/links', data)
     },
 
     /**
@@ -62,7 +60,7 @@ export const linkApi = {
      * GET /api/links/user/me
      */
     getMyLinks: () => {
-        return apiClient.get('/api/links/user/me')
+        return apiClient.get('/links/user/me')
     },
 
     /**
@@ -70,7 +68,7 @@ export const linkApi = {
      * GET /api/links/{shortCode}
      */
     getLinkDetail: (shortCode) => {
-        return apiClient.get(`/api/links/${shortCode}`)
+        return apiClient.get(`/links/${shortCode}`)
     },
 
     /**
@@ -78,7 +76,7 @@ export const linkApi = {
      * PUT /api/links/{shortCode}
      */
     updateLink: (shortCode, data) => {
-        return apiClient.put(`/api/links/${shortCode}`, data)
+        return apiClient.put(`/links/${shortCode}`, data)
     },
 
     /**
@@ -86,29 +84,29 @@ export const linkApi = {
      * DELETE /api/links/{shortCode}
      */
     deleteLink: (shortCode) => {
-        return apiClient.delete(`/api/links/${shortCode}`)
+        return apiClient.delete(`/links/${shortCode}`)
     },
 
     /**
      * 生成二维码 URL（不需要额外传 token，浏览器会自动携带 Cookie）
      */
     generateQRCode: (shortCode) => {
-        return `${API_BASE_URL}/api/links/${shortCode}/qrcode`
+        return `/api/links/${shortCode}/qrcode`
     },
 
     /** 获取基础统计数据 GET /api/stats/{shortCode} */
     getBasicStats: (shortCode) => {
-        return apiClient.get(`/api/stats/${shortCode}`)
+        return apiClient.get(`/stats/${shortCode}`)
     },
 
     /** 获取访问趋势（7天） GET /api/stats/{shortCode}/trend/7days */
     get7DaysTrend: (shortCode) => {
-        return apiClient.get(`/api/stats/${shortCode}/trend/7days`)
+        return apiClient.get(`/stats/${shortCode}/trend/7days`)
     },
 
     /** 获取访问趋势（30天） GET /api/stats/{shortCode}/trend/30days */
     get30DaysTrend: (shortCode) => {
-        return apiClient.get(`/api/stats/${shortCode}/trend/30days`)
+        return apiClient.get(`/stats/${shortCode}/trend/30days`)
     },
 
     /**
@@ -116,7 +114,7 @@ export const linkApi = {
      * GET /api/stats/{shortCode}/browser
      */
     getBrowserStats: (shortCode) => {
-        return apiClient.get(`/api/stats/${shortCode}/browser`)
+        return apiClient.get(`/stats/${shortCode}/browser`)
     },
 
     /**
@@ -124,7 +122,7 @@ export const linkApi = {
      * GET /api/stats/{shortCode}/os
      */
     getOsStats: (shortCode) => {
-        return apiClient.get(`/api/stats/${shortCode}/os`)
+        return apiClient.get(`/stats/${shortCode}/os`)
     },
 
     /**
@@ -132,7 +130,7 @@ export const linkApi = {
      * GET /api/stats/{shortCode}/referer
      */
     getRefererStats: (shortCode) => {
-        return apiClient.get(`/api/stats/${shortCode}/referer`)
+        return apiClient.get(`/stats/${shortCode}/referer`)
     }
 }
 
@@ -142,7 +140,7 @@ export const cardApi = {
      * POST /api/cards
      */
     createCard: (data) => {
-        return apiClient.post('/api/cards', data)
+        return apiClient.post('/cards', data)
     },
 
     /**
@@ -150,7 +148,7 @@ export const cardApi = {
      * GET /api/cards/my
      */
     getMyCards: () => {
-        return apiClient.get('/api/cards/my')
+        return apiClient.get('/cards/my')
     },
 
     /**
@@ -158,7 +156,7 @@ export const cardApi = {
      * GET /api/cards/{shortCode}
      */
     getCardDetail: (shortCode) => {
-        return apiClient.get(`/api/cards/${shortCode}`)
+        return apiClient.get(`/cards/${shortCode}`)
     },
 
     /**
@@ -166,7 +164,7 @@ export const cardApi = {
      * DELETE /api/cards/{shortCode}
      */
     deleteCard: (shortCode) => {
-        return apiClient.delete(`/api/cards/${shortCode}`)
+        return apiClient.delete(`/cards/${shortCode}`)
     },
 
     /**
@@ -176,7 +174,7 @@ export const cardApi = {
     uploadImage: (file) => {
         const formData = new FormData()
         formData.append('file', file)
-        return apiClient.post('/api/cards/upload-image', formData, {
+        return apiClient.post('/cards/upload-image', formData, {
             headers: {
                 'Content-Type': 'multipart/form-data'
             }
@@ -187,7 +185,7 @@ export const cardApi = {
      * 生成卡片二维码 URL
      */
     getQRCodeUrl: (shortCode) => {
-        return `${API_BASE_URL}/api/cards/${shortCode}/qrcode`
+        return `/api/cards/${shortCode}/qrcode`
     },
 
     /**
@@ -195,6 +193,6 @@ export const cardApi = {
      * POST /api/cards/{shortCode}/share
      */
     recordShare: (shortCode) => {
-        return apiClient.post(`/api/cards/${shortCode}/share`)
+        return apiClient.post(`/cards/${shortCode}/share`)
     }
 }

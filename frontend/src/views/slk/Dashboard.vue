@@ -251,7 +251,7 @@ onMounted(() => {
             </div>
 
             <!-- 快捷导航 -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                 <button
                     @click="goToCards"
                     class="bg-gradient-to-r from-purple-600 to-pink-600 text-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition transform hover:scale-105"
@@ -267,14 +267,6 @@ onMounted(() => {
                     <div class="text-4xl mb-2">📱</div>
                     <div class="text-xl font-bold mb-1">二维码生成</div>
                     <div class="text-sm opacity-90">快速生成任何链接的二维码</div>
-                </button>
-                <button
-                    @click="router.push('/teams')"
-                    class="bg-gradient-to-r from-indigo-600 to-cyan-600 text-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition transform hover:scale-105"
-                >
-                    <div class="text-4xl mb-2">👥</div>
-                    <div class="text-xl font-bold mb-1">团队</div>
-                    <div class="text-sm opacity-90">协作管理，邀请成员加入团队</div>
                 </button>
             </div>
 

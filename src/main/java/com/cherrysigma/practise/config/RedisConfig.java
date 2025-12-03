@@ -10,7 +10,6 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
-import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.serializer.Jackson2JsonRedisSerializer;
 import org.springframework.data.redis.serializer.StringRedisSerializer;
@@ -19,22 +18,31 @@ import org.springframework.data.redis.serializer.StringRedisSerializer;
  * Redis 配置
  *
  * 作用：
- * 1. 提供 Redis 连接工厂（Lettuce）
+ * 1. 使用 Spring Boot 自动配置的 Redis 连接（从 application.properties 读取）
  * 2. 配置 RedisTemplate 支持 LocalDateTime 等 Java 时间类型
  * 3. 使用 JSON 序列化，便于调试和跨语言使用
+ *
+ * 注意：
+ * - 删除了手写的 redisConnectionFactory()，让 Spring Boot 自动从配置文件读取
+ * - 所有 Service 将使用统一的 Redis 连接配置（spring.redis.host / spring.redis.port）
  */
 @Configuration
 public class RedisConfig {
 
-    @Bean
-    public RedisConnectionFactory redisConnectionFactory() {
-        return new LettuceConnectionFactory();
-    }
-    public class CacheConstants {
+    /**
+     * 缓存键前缀常量
+     */
+    public static class CacheConstants {
         public static final String LINK_PREFIX = "link:";
         public static final String COUNT_PREFIX = "count:";
     }
 
+    /**
+     * 自定义 RedisTemplate 配置
+     *
+     * @param redisConnectionFactory Spring Boot 自动配置的连接工厂
+     * @return 配置好的 RedisTemplate
+     */
     @Bean
     public RedisTemplate<String, Object> redisTemplate(RedisConnectionFactory redisConnectionFactory) {
         RedisTemplate<String, Object> template = new RedisTemplate<>();
@@ -61,10 +69,10 @@ public class RedisConfig {
             ObjectMapper.DefaultTyping.NON_FINAL
         );
 
-        // 创建 JSON 序列化器并注入定制的 ObjectMapper（关键修复）
-        Jackson2JsonRedisSerializer<Object> jsonSerializer = new Jackson2JsonRedisSerializer<>(Object.class);
-        // 注入我们配置好的 objectMapper，确保序列化/反序列化使用相同配置，避免类型信息错乱
-        jsonSerializer.setObjectMapper(objectMapper);
+        // 创建 JSON 序列化器并注入定制的 ObjectMapper
+        // 使用新的构造函数方式，避免 deprecated 警告
+        Jackson2JsonRedisSerializer<Object> jsonSerializer =
+            new Jackson2JsonRedisSerializer<>(objectMapper, Object.class);
 
         // String 序列化器
         StringRedisSerializer stringSerializer = new StringRedisSerializer();

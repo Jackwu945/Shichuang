@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.dao.IncorrectResultSizeDataAccessException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -49,7 +50,7 @@ public class CardViewController {
             HttpServletRequest request,
             HttpServletResponse response,
             Model model) {
-        
+
         logger.info("收到卡片访问请求: shortCode={}, IP={}, UserAgent={}",
             shortCode,
             request.getRemoteAddr(),
@@ -93,6 +94,11 @@ public class CardViewController {
                 response.getWriter().write(html);
             }
 
+        } catch (IncorrectResultSizeDataAccessException e) {
+            // 特殊处理：shortCode 对应多条记录
+            logger.error("❌ 卡片数据异常：shortCode 对应多条记录，请检查数据库唯一约束. shortCode={}, message={}",
+                    shortCode, e.getMessage(), e);
+            handleError(response, "卡片配置异常：该短码存在多条记录，请联系管理员处理。");
         } catch (Exception e) {
             logger.error("❌ 处理卡片跳转失败: shortCode={}, 错误类型={}, 原因={}",
                 shortCode, e.getClass().getSimpleName(), e.getMessage(), e);
@@ -458,39 +464,185 @@ public class CardViewController {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>错误</title>
+    <title>STAR·LINK - 提示</title>
     <style>
+        :root {
+            color-scheme: light dark;
+        }
+        * {
+            box-sizing: border-box;
+        }
         body {
-            font-family: Arial, sans-serif;
-            background: #f5f5f5;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
             margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: radial-gradient(circle at top, #1f2937 0, #020617 55%, #000 100%);
+            color: #e5e7eb;
         }
-        .error-container {
-            text-align: center;
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        .card {
+            width: 100%;
+            max-width: 440px;
+            padding: 32px 28px 26px;
+            border-radius: 24px;
+            background: rgba(15, 23, 42, 0.9);
+            box-shadow:
+                0 22px 70px rgba(15, 23, 42, 0.85),
+                0 0 0 1px rgba(148, 163, 184, 0.12);
+            backdrop-filter: blur(18px);
+            position: relative;
+            overflow: hidden;
         }
-        .error-title {
-            font-size: 24px;
-            color: #e74c3c;
-            margin-bottom: 10px;
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background:
+                radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.28), transparent 55%),
+                radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.35), transparent 55%);
+            opacity: 0.55;
+            mix-blend-mode: screen;
+            pointer-events: none;
         }
-        .error-message {
-            font-size: 16px;
-            color: #666;
+        .card-inner {
+            position: relative;
+            z-index: 1;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: rgba(15, 23, 42, 0.75);
+            color: #bfdbfe;
+            border: 1px solid rgba(59, 130, 246, 0.5);
+        }
+        .badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: radial-gradient(circle at 30% 30%, #a5b4fc, #60a5fa);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
+        }
+        .title {
+            margin: 18px 0 8px;
+            font-size: 22px;
+            line-height: 1.25;
+            font-weight: 700;
+            color: #f9fafb;
+        }
+        .subtitle {
+            font-size: 13px;
+            color: #9ca3af;
+            margin-bottom: 22px;
+        }
+        .message-box {
+            padding: 14px 14px 14px 14px;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.45);
+            font-size: 14px;
+            line-height: 1.6;
+            color: #e5e7eb;
+        }
+        .message-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #f97373;
+        }
+        .message-title-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            background: radial-gradient(circle at 30% 30%, #fecaca, #f87171);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: #111827;
+        }
+        .message-body {
+            font-size: 13px;
+            color: #e5e7eb;
+        }
+        .footer {
+            margin-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: #6b7280;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .brand-mark {
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            background:
+                radial-gradient(circle at 30% 30%, #fcd34d, #fb7185),
+                radial-gradient(circle at 70% 70%, #38bdf8, #6366f1);
+            box-shadow: 0 0 18px rgba(129, 140, 248, 0.85);
+        }
+        .brand-text {
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+        .hint {
+            text-align: right;
+        }
+        @media (max-width: 480px) {
+            .card {
+                padding: 24px 18px 18px;
+                border-radius: 20px;
+            }
+            .title {
+                font-size: 19px;
+            }
+            .message-box {
+                font-size: 13px;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="error-container">
-        <div class="error-title">❌ 出错了</div>
-        <div class="error-message">%s</div>
+    <div class="card">
+        <div class="card-inner">
+            <div class="badge">
+                <span class="badge-dot"></span>
+                <span>Link Notice</span>
+            </div>
+            <h1 class="title">链接暂时无法访问</h1>
+            <div class="subtitle">我们检测到该卡片配置存在异常，暂时无法为你打开目标页面。</div>
+            <div class="message-box">
+                <div class="message-title">
+                    <span class="message-title-icon">!</span>
+                    <span>提示信息</span>
+                </div>
+                <div class="message-body">%s</div>
+            </div>
+            <div class="footer">
+                <div class="brand">
+                    <div class="brand-mark"></div>
+                    <div class="brand-text">Star·Link</div>
+                </div>
+                <div class="hint">
+                    <div>请稍后重试，或联系分享者/管理员</div>
+                </div>
+            </div>
+        </div>
     </div>
 </body>
 </html>

@@ -1,7 +1,5 @@
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
-
 // Helper function to get cookie
 const getCookie = (name) => {
     const value = `; ${document.cookie}`
@@ -12,7 +10,7 @@ const getCookie = (name) => {
 
 // 创建 axios 实例
 const apiClient = axios.create({
-    baseURL: API_BASE_URL,
+    baseURL: '/api',
     timeout: 10000,
     headers: {
         'Content-Type': 'application/json'
@@ -52,7 +50,7 @@ export const qrcodeApi = {
      * POST /api/cards
      */
     createCardLink: (data) => {
-        return apiClient.post('/api/cards', data)
+        return apiClient.post('/cards', data)
     },
 
     /**
@@ -61,6 +59,6 @@ export const qrcodeApi = {
      * @returns {string} 二维码图片URL
      */
     getCardQRCodeUrl(shortCode) {
-        return `${API_BASE_URL}/api/cards/${shortCode}/qrcode?t=${Date.now()}`
+        return `/api/cards/${shortCode}/qrcode?t=${Date.now()}`
     }
 }

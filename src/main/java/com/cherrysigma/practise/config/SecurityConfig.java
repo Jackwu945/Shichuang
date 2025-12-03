@@ -38,6 +38,7 @@ public class SecurityConfig {
                         // ========== 卡片链接公开访问（最高优先级）==========
                         // 卡片跳转页面 - 必须公开访问（扫码/点击短链接）
                         .requestMatchers("/c/**").permitAll()
+                        .requestMatchers("/r/**").permitAll()
                         // 卡片二维码图片 - 必须公开访问
                         .requestMatchers("/api/cards/*/qrcode").permitAll()
                         // 卡片分享统计 - 公开访问（无需认证）
@@ -68,7 +69,11 @@ public class SecurityConfig {
             "http://localhost:5174",
             "http://localhost:3000",
             "http://127.0.0.1:5173",
-            "http://127.0.0.1:5174"
+            "http://127.0.0.1:5174",
+            "https://practise.cherrysigma.com",
+            "http://practise.cherrysigma.com",
+                "https://tkg.su",
+                "http://tkg.su"
         ));
         configuration.setAllowedMethods(java.util.Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
         configuration.setAllowedHeaders(java.util.Arrays.asList("*"));
