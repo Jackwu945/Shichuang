@@ -16,7 +16,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/code")
 @CrossOrigin(origins = "*")
-public class CodeExecutionController {
+public class  CodeExecutionController {
 
     @Autowired
     private CodeExecutionService codeExecutionService;

@@ -128,7 +128,7 @@ public class CodeExecutionServiceImpl implements CodeExecutionService {
         Files.write(filePath, code.getBytes());
 
         try {
-            ProcessBuilder pb = new ProcessBuilder("python", filePath.toString());
+            ProcessBuilder pb = new ProcessBuilder("python3", filePath.toString());
             pb.directory(new File(tempDir));
             Process process = pb.start();
 

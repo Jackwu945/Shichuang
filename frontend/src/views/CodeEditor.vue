@@ -209,8 +209,8 @@
 <script setup>
 import * as monaco from 'monaco-editor'
 import { ElMessage } from 'element-plus'
-import {executeCode, getProblems, getProblemsByCourseId, getStudentCourses} from '../api/code'
-import { ref, onMounted, onUnmounted, watch, computed } from 'vue'
+import {executeCode, getProblemsByCourseId, getStudentCourses} from '../api/code'
+import { ref, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 // 响应式数据
@@ -234,7 +234,10 @@ const showLanguageDropdown = ref(false)
 
 // Check for CourseId parameter in URL
 const getInitialCourseId = () => {
-  const courseId = route.query.courseid
+  // 支持多种参数名称：courseId, CourseId, courseid
+  const courseId = route.query.courseId || route.query.CourseId || route.query.courseid
+  console.log('URL query params:', route.query)
+  console.log('Initial course ID from URL:', courseId)
   return courseId || 'free'
 }
 const selectedCourse = ref(getInitialCourseId()) // Default selected value
@@ -269,31 +272,6 @@ int main() {
         System.out.println("Hello, World!");
     }
 }`
-}
-
-// 加载题目列表
-const loadProblems = async () => {
-  loading.value = true
-  try {
-    const result = await getProblems()
-    problems.value = result.data.map(problem => {
-      try {
-        const examples = problem.examples ? JSON.parse(problem.examples) : []
-        return { ...problem, examples }
-      } catch (error) {
-        console.error(`Failed to parse examples for problem ${problem.id}:`, error)
-        return { ...problem, examples: [] }
-      }
-    })
-
-    if (problems.value.length > 0) {
-      selectedProblem.value = problems.value[0]
-    }
-  } catch (error) {
-    ElMessage.error('加载题目失败：' + error.message)
-  } finally {
-    loading.value = false
-  }
 }
 
 
@@ -410,15 +388,25 @@ const loadProblemsByCourse = async (courseId) => {
       selectedProblem.value = problems.value[0]
     } else {
       // Course mode - fetch problems for the selected course
+      console.log('Fetching problems for course ID:', courseId)
       const result = await getProblemsByCourseId(courseId)
+      console.log('API response:', result)
 
-      if (result && result.data) {
+      // 后端返回格式：{ code: 200, message: "...", data: [...] }
+      if (result && (result.success || result.code === 200) && result.data) {
         // Ensure we're processing the data correctly
         const problemList = Array.isArray(result.data) ? result.data : []
+        console.log('Problem list:', problemList)
 
         problems.value = problemList.map(problem => {
           try {
-            const examples = problem.examples ? JSON.parse(problem.examples) : []
+            // 检查 examples 是否已经是数组（可能已经被解析）
+            let examples = []
+            if (typeof problem.examples === 'string') {
+              examples = JSON.parse(problem.examples)
+            } else if (Array.isArray(problem.examples)) {
+              examples = problem.examples
+            }
             return { ...problem, examples }
           } catch (error) {
             console.error(`Failed to parse examples for problem ${problem.id}:`, error)
@@ -429,13 +417,16 @@ const loadProblemsByCourse = async (courseId) => {
         // Select the first problem if available
         if (problems.value.length > 0) {
           selectedProblem.value = problems.value[0]
+          console.log('Selected first problem:', selectedProblem.value)
         } else {
           selectedProblem.value = null
+          ElMessage.warning('该课程暂无题目，请联系教师添加题目')
         }
       } else {
         problems.value = []
         selectedProblem.value = null
         console.error('Invalid response format:', result)
+        ElMessage.warning('该课程暂无题目')
       }
     }
   } catch (error) {
@@ -449,7 +440,8 @@ const loadProblemsByCourse = async (courseId) => {
 }
 
 // Watch for course selection changes
-watch(selectedCourse, (newCourseId) => {
+watch(selectedCourse, (newCourseId, oldCourseId) => {
+  console.log('Course changed from', oldCourseId, 'to', newCourseId)
   loadProblemsByCourse(newCourseId);
 });
 
@@ -476,9 +468,12 @@ onMounted(async () => {
       courses.value = [{ label: '自由模式', value: 'free' }].concat(fetchedCourses)
 
       // Check if CourseId from URL exists in the fetched courses
-      const courseIdFromUrl = route.query.CourseId
+      const courseIdFromUrl = route.query.courseId || route.query.CourseId || route.query.courseid
+      console.log('Course ID from URL in onMounted:', courseIdFromUrl)
+
       if (courseIdFromUrl) {
         const matchingCourse = courses.value.find(c => c.value.toString() === courseIdFromUrl.toString())
+        console.log('Matching course found:', matchingCourse)
 
         if (matchingCourse) {
           // Valid course ID found
@@ -487,6 +482,7 @@ onMounted(async () => {
           showCourseDropdown.value = false
         } else {
           // Invalid course ID - default to free mode
+          console.warn('No matching course found for ID:', courseIdFromUrl)
           selectedCourse.value = 'free'
           showCourseDropdown.value = true
         }
@@ -499,7 +495,9 @@ onMounted(async () => {
   }
 
   // Load problems based on the initially selected course
+  console.log('About to load problems for course:', selectedCourse.value)
   await loadProblemsByCourse(selectedCourse.value)
+  console.log('Finished loading problems')
 
   // Initialize editor
   setTimeout(() => {

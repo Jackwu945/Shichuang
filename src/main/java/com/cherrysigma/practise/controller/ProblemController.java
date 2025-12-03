@@ -100,10 +100,18 @@ public class ProblemController {
     @GetMapping("/course/{courseId}")
     public ApiResponse<List<Problem>> getProblemsByCourse(@PathVariable Long courseId) {
         try {
+            System.out.println("Fetching problems for course ID: " + courseId);
             List<Problem> problems = problemService.getProblemsByCourse(courseId);
+            System.out.println("Found " + problems.size() + " problems for course ID: " + courseId);
+
+            if (problems.isEmpty()) {
+                System.out.println("Warning: No problems found for course ID: " + courseId);
+            }
+
             return ApiResponse.success(problems);
         } catch (Exception e) {
             e.printStackTrace();
+            System.err.println("Error fetching problems for course ID " + courseId + ": " + e.getMessage());
             return ApiResponse.error("获取课程题目失败: " + e.getMessage());
         }
     }
