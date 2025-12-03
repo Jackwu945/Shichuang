@@ -1,5 +1,6 @@
 package com.cherrysigma.practise.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -15,6 +16,7 @@ public class ProblemDTO {
     private String difficulty;
 
     // 使用 Object 来接收任意类型（字符串或数组）
+    // JsonProperty 用于反序列化时接收 "examples" 字段
     @JsonProperty("examples")
     private Object examplesRaw;
 
@@ -24,7 +26,14 @@ public class ProblemDTO {
     private LocalDateTime createTime;
     private LocalDateTime updateTime;
 
+    // 隐藏 Lombok 生成的 getExamplesRaw，避免与 getExamples 冲突
+    @JsonIgnore
+    public Object getExamplesRaw() {
+        return examplesRaw;
+    }
+
     // 获取 examples 的字符串形式
+    @JsonIgnore
     public String getExamples() {
         if (examplesRaw == null) {
             return null;
