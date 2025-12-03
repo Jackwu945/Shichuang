@@ -8,10 +8,8 @@
           <!-- 模式选择下拉框 -->
           <div class="relative mode-dropdown">
             <template v-if="showCourseDropdown">
-              <select
-                  v-model="selectedCourse"
-                  class="flex items-center gap-2 bg-white border border-gray-300 rounded px-4 py-2 text-gray-700 hover:bg-gray-50"
-              >
+              <select v-model="selectedCourse"
+                class="flex items-center gap-2 bg-white border border-gray-300 rounded px-4 py-2 text-gray-700 hover:bg-gray-50">
                 <option v-for="course in courses" :key="course.value" :value="course.value">
                   {{ course.label }}
                 </option>
@@ -26,39 +24,33 @@
 
           <!-- 语言选择下拉框 -->
           <div class="relative language-dropdown">
-            <button
-                @click="showLanguageDropdown = !showLanguageDropdown"
-                class="flex items-center gap-2 bg-white border border-gray-300 rounded px-4 py-2 text-gray-700 hover:bg-gray-50"
-            >
-              {{ languages.find(l => l.value === selectedLanguage)?.label }}
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <button @click="showLanguageDropdown = !showLanguageDropdown"
+              class="flex items-center gap-2 bg-white border border-gray-300 rounded px-4 py-2 text-gray-700 hover:bg-gray-50">
+              {{languages.find(l => l.value === selectedLanguage)?.label}}
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
 
             <!-- Dropdown menu -->
             <div v-if="showLanguageDropdown"
-                 class="absolute top-full left-0 mt-1 w-full bg-white border border-gray-200 rounded-md shadow-lg z-10">
-              <div
-                  v-for="lang in languages"
-                  :key="lang.value"
-                  @click="selectLanguage(lang.value)"
-                  class="px-4 py-2 hover:bg-blue-50 cursor-pointer"
-                  :class="{'bg-blue-50': selectedLanguage === lang.value}"
-              >
+              class="absolute top-full left-0 mt-1 w-full bg-white border border-gray-200 rounded-md shadow-lg z-10">
+              <div v-for="lang in languages" :key="lang.value" @click.stop="selectLanguage(lang.value, $event)"
+                class="px-4 py-2 hover:bg-blue-50 cursor-pointer"
+                :class="{ 'bg-blue-50': selectedLanguage === lang.value }">
                 {{ lang.label }}
               </div>
             </div>
           </div>
         </div>
-        <button
-            @click="runCode"
-            :disabled="isRunning"
-            class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded transition-colors"
-            :class="{'opacity-70 cursor-not-allowed': isRunning}"
-        >
+        <button @click="runCode" :disabled="isRunning"
+          class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded transition-colors"
+          :class="{ 'opacity-70 cursor-not-allowed': isRunning }">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+            <path fill-rule="evenodd"
+              d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"
+              clip-rule="evenodd" />
           </svg>
           {{ isRunning ? '运行中...' : '开始调试' }}
         </button>
@@ -77,9 +69,12 @@
           <div class="p-4">
             <div v-if="loading" class="text-center py-5">
               <div class="flex items-center justify-center">
-                <svg class="animate-spin h-5 w-5 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <svg class="animate-spin h-5 w-5 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none"
+                  viewBox="0 0 24 24">
                   <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  <path class="opacity-75" fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                  </path>
                 </svg>
                 <span class="ml-2 text-gray-600">加载题目中...</span>
               </div>
@@ -88,27 +83,19 @@
               暂无题目
             </div>
             <div v-else class="flex flex-col gap-2">
-              <div
-                  v-for="problem in problems"
-                  :key="problem.id"
-                  class="p-4 border border-gray-200 rounded-lg cursor-pointer transition-all duration-300 flex justify-between items-center hover:border-blue-500 hover:bg-blue-50"
-                  :class="{
-        'border-blue-500 bg-blue-500 text-white': selectedProblem?.id === problem.id,
-        'hover:border-blue-500 hover:bg-blue-50': selectedProblem?.id !== problem.id
-      }"
-                  @click="selectProblem(problem)"
-              >
+              <div v-for="problem in problems" :key="problem.id"
+                class="p-4 border border-gray-200 rounded-lg cursor-pointer transition-all duration-300 flex justify-between items-center hover:border-blue-500 hover:bg-blue-50"
+                :class="{
+                  'border-blue-500 bg-blue-500 text-white': selectedProblem?.id === problem.id,
+                  'hover:border-blue-500 hover:bg-blue-50': selectedProblem?.id !== problem.id
+                }" @click="selectProblem(problem)">
                 <div class="font-medium">{{ problem.title }}</div>
-                <div
-                    v-if="problem.id !== 'free'"
-                    class="px-2 py-1 rounded text-xs font-medium"
-                    :class="{
-          'bg-green-500 text-white': problem.difficulty.toLowerCase() === 'easy' && selectedProblem?.id !== problem.id,
-          'bg-yellow-500 text-white': problem.difficulty.toLowerCase() === 'medium' && selectedProblem?.id !== problem.id,
-          'bg-red-500 text-white': problem.difficulty.toLowerCase() === 'hard' && selectedProblem?.id !== problem.id,
-          'bg-white bg-opacity-30 text-blue-800': selectedProblem?.id === problem.id
-        }"
-                >
+                <div v-if="problem.id !== 'free'" class="px-2 py-1 rounded text-xs font-medium" :class="{
+                  'bg-green-500 text-white': problem.difficulty.toLowerCase() === 'easy' && selectedProblem?.id !== problem.id,
+                  'bg-yellow-500 text-white': problem.difficulty.toLowerCase() === 'medium' && selectedProblem?.id !== problem.id,
+                  'bg-red-500 text-white': problem.difficulty.toLowerCase() === 'hard' && selectedProblem?.id !== problem.id,
+                  'bg-white bg-opacity-30 text-blue-800': selectedProblem?.id === problem.id
+                }">
                   {{ problem.difficulty }}
                 </div>
               </div>
@@ -125,13 +112,11 @@
               <h4 class="text-blue-500 font-medium mb-2">问题描述：</h4>
               <p class="text-gray-700">{{ selectedProblem.description }}</p>
             </div>
-            <div v-if="selectedProblem.id !== 'free' && selectedProblem.examples && selectedProblem.examples.length > 0">
+            <div
+              v-if="selectedProblem.id !== 'free' && selectedProblem.examples && selectedProblem.examples.length > 0">
               <h4 class="text-blue-500 font-medium mb-2">示例：</h4>
-              <div
-                  v-for="(example, index) in selectedProblem.examples"
-                  :key="index"
-                  class="bg-gray-50 p-3 rounded mb-3 font-mono text-sm"
-              >
+              <div v-for="(example, index) in selectedProblem.examples" :key="index"
+                class="bg-gray-50 p-3 rounded mb-3 font-mono text-sm">
                 <div class="mb-1"><strong>输入：</strong>{{ example.input }}</div>
                 <div><strong>输出：</strong>{{ example.output }}</div>
               </div>
@@ -156,11 +141,8 @@
         <div class="bg-white rounded-lg shadow-sm border border-gray-200 flex-1 min-h-62 max-h-100 flex flex-col">
           <div class="px-4 py-3 border-b border-gray-200 flex justify-between items-center">
             <h3 class="text-lg font-medium text-gray-900">运行结果</h3>
-            <button
-                v-if="executionResult"
-                @click="clearResult"
-                class="px-3 py-1 text-sm bg-red-500 text-white rounded hover:bg-red-600 transition-colors"
-            >
+            <button v-if="executionResult" @click="clearResult"
+              class="px-3 py-1 text-sm bg-red-500 text-white rounded hover:bg-red-600 transition-colors">
               清除
             </button>
           </div>
@@ -169,30 +151,34 @@
               点击"开始调试"运行代码
             </div>
             <div v-else class="py-2">
-              <div
-                  class="flex items-center gap-2 mb-4 font-medium"
-                  :class="{
-            'text-green-500': executionResult.status === 'success',
-            'text-red-500': executionResult.status === 'error'
-          }"
-              >
-                <svg v-if="executionResult.status === 'success'" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+              <div class="flex items-center gap-2 mb-4 font-medium" :class="{
+                'text-green-500': executionResult.status === 'success',
+                'text-red-500': executionResult.status === 'error'
+              }">
+                <svg v-if="executionResult.status === 'success'" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5"
+                  viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd" />
                 </svg>
                 <svg v-else xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                  <path fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                    clip-rule="evenodd" />
                 </svg>
                 {{ executionResult.status === 'success' ? '运行成功' : '运行失败' }}
               </div>
 
               <div class="mb-4">
                 <h4 class="text-gray-600 font-medium mb-2">输出：</h4>
-                <pre class="bg-gray-50 p-3 rounded text-sm font-mono leading-relaxed whitespace-pre-wrap">{{ executionResult.output }}</pre>
+                <pre class="bg-gray-50 p-3 rounded text-sm font-mono leading-relaxed whitespace-pre-wrap">{{
+                  executionResult.output }}</pre>
               </div>
 
               <div v-if="executionResult.error" class="mb-4">
                 <h4 class="text-gray-600 font-medium mb-2">错误：</h4>
-                <pre class="bg-red-50 text-red-500 p-3 rounded text-sm font-mono leading-relaxed whitespace-pre-wrap">{{ executionResult.error }}</pre>
+                <pre class="bg-red-50 text-red-500 p-3 rounded text-sm font-mono leading-relaxed whitespace-pre-wrap">{{
+                  executionResult.error }}</pre>
               </div>
 
               <div class="text-gray-400 text-xs">
@@ -202,15 +188,15 @@
           </div>
         </div>
       </div>
-      </div>
     </div>
+  </div>
 </template>
 
 <script setup>
 import * as monaco from 'monaco-editor'
 import { ElMessage } from 'element-plus'
-import {executeCode, getProblems, getProblemsByCourseId, getStudentCourses} from '../api/code'
-import { ref, onMounted, onUnmounted, watch, computed } from 'vue'
+import { executeCode, getProblems, getProblemsByCourseId, getStudentCourses } from '../api/code'
+import { ref, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 // 响应式数据
@@ -231,6 +217,17 @@ const courseName = ref('自由模式') // For displaying course name when dropdo
 
 // For dropdown functionality
 const showLanguageDropdown = ref(false)
+const handleDocumentClick = (e) => {
+  const dropdown = document.querySelector('.language-dropdown')
+  if (dropdown && !dropdown.contains(e.target)) {
+    showLanguageDropdown.value = false
+  }
+}
+const handleResize = () => {
+  if (editor) {
+    editor.layout()
+  }
+}
 
 // Check for CourseId parameter in URL
 const getInitialCourseId = () => {
@@ -239,10 +236,12 @@ const getInitialCourseId = () => {
 }
 const selectedCourse = ref(getInitialCourseId()) // Default selected value
 // Method to select language and hide dropdown
-const selectLanguage = (lang) => {
+const selectLanguage = (lang, evt) => {
   selectedLanguage.value = lang
   showLanguageDropdown.value = false
-  event.stopPropagation() // Add this line
+  if (evt && typeof evt.stopPropagation === 'function') {
+    evt.stopPropagation()
+  }
 }
 
 
@@ -304,6 +303,18 @@ const selectProblem = (problem) => {
   executionResult.value = null
 }
 
+const getProblemIdPayload = () => {
+  const problem = selectedProblem.value
+  if (!problem || problem.id === undefined || problem.id === null) {
+    return null
+  }
+  if (problem.id === 'free') {
+    return null
+  }
+  const numericId = Number(problem.id)
+  return Number.isFinite(numericId) ? numericId : null
+}
+
 // 运行代码
 const runCode = async () => {
   if (!editor) {
@@ -319,11 +330,16 @@ const runCode = async () => {
 
   isRunning.value = true
   try {
-    const result = await executeCode({
+    const payload = {
       code,
-      language: selectedLanguage.value,
-      problemId: selectedProblem.value?.id
-    })
+      language: selectedLanguage.value
+    }
+    const problemId = getProblemIdPayload()
+    if (problemId !== null) {
+      payload.problemId = problemId
+    }
+
+    const result = await executeCode(payload)
 
     executionResult.value = result.data
     if (result.data.status === 'success') {
@@ -455,13 +471,7 @@ watch(selectedCourse, (newCourseId) => {
 
 // 生命周期
 onMounted(async () => {
-  // Add click handler for dropdown
-  document.addEventListener('click', (e) => {
-    const dropdown = document.querySelector('.language-dropdown')
-    if (dropdown && !dropdown.contains(e.target)) {
-      showLanguageDropdown.value = false
-    }
-  })
+  document.addEventListener('click', handleDocumentClick)
 
 
   // Fetch student courses
@@ -507,11 +517,12 @@ onMounted(async () => {
   }, 200)
 
   // Add resize handler
-  window.addEventListener('resize', () => {
-    if (editor) {
-      editor.layout()
-    }
-  })
+  window.addEventListener('resize', handleResize)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('click', handleDocumentClick)
+  window.removeEventListener('resize', handleResize)
 })
 </script>
 
@@ -519,26 +530,33 @@ onMounted(async () => {
 /* 自定义类用于特定的尺寸 */
 .w-87 {
   width: 350px;
-  max-height: 100%; /* Ensure it doesn't exceed the parent height */
+  max-height: 100%;
+  /* Ensure it doesn't exceed the parent height */
 }
 
 .problem-list {
-  max-height: 400px; /* Set a maximum height for the problem list */
-  overflow-y: auto; /* Enable vertical scrolling */
-  padding-right: 8px; /* Add padding for better scroll visibility */
+  max-height: 400px;
+  /* Set a maximum height for the problem list */
+  overflow-y: auto;
+  /* Enable vertical scrolling */
+  padding-right: 8px;
+  /* Add padding for better scroll visibility */
 }
 
 .problem-list::-webkit-scrollbar {
-  width: 6px; /* Customize scrollbar width */
+  width: 6px;
+  /* Customize scrollbar width */
 }
 
 .problem-list::-webkit-scrollbar-thumb {
-  background-color: #cbd5e0; /* Customize scrollbar color */
+  background-color: #cbd5e0;
+  /* Customize scrollbar color */
   border-radius: 3px;
 }
 
 .problem-list::-webkit-scrollbar-thumb:hover {
-  background-color: #a0aec0; /* Darker color on hover */
+  background-color: #a0aec0;
+  /* Darker color on hover */
 }
 
 .h-15 {
@@ -560,6 +578,7 @@ onMounted(async () => {
 .max-h-100 {
   max-height: 400px;
 }
+
 .flex {
   display: flex;
 }
@@ -569,6 +588,7 @@ onMounted(async () => {
 }
 
 .gap-4 {
-  gap: 1rem; /* Adjust spacing as needed */
+  gap: 1rem;
+  /* Adjust spacing as needed */
 }
 </style>
