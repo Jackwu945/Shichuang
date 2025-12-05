@@ -2,7 +2,7 @@ package com.cherrysigma.practise.controller;
 
 import com.cherrysigma.practise.dto.BookDTO;
 import com.cherrysigma.practise.service.BookService;
-import com.cherrysigma.practise.service.FileStorageService;
+import com.cherrysigma.practise.service.StorageService;
 import com.cherrysigma.practise.vo.ResultVO;
 import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,7 +11,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
 import java.util.List;
 
 @RestController
@@ -22,7 +21,7 @@ public class BookController {
     private BookService bookService;
 
     @Autowired
-    private FileStorageService fileStorageService;
+    private StorageService fileStorageService;
 
     @PostMapping("/add")
     public ResponseEntity<ResultVO<Integer>> addBook(
@@ -31,7 +30,7 @@ public class BookController {
             @RequestParam String isbn,
             @RequestParam(required = false) String publisher,
             @RequestParam Integer categoryId,
-            @RequestParam(required = false) MultipartFile image) throws IOException {
+            @RequestParam(required = false) MultipartFile image) {
 
         BookDTO bookDTO = new BookDTO();
         bookDTO.setTitle(title);

@@ -4,7 +4,7 @@ import { ref, onMounted } from 'vue';
 import axios from 'axios';
 import { useRouter } from 'vue-router';
 
-const isAdmin = ref(false);
+const isteacher = ref(false);
 const router = useRouter();
 
 onMounted(async () => {
@@ -16,14 +16,14 @@ onMounted(async () => {
       if (parts.length === 2) return parts.pop().split(';').shift();
     };
     const token = getCookie('token');
-    const res = await axios.get('http://localhost:8080/api/users/role', {
+    const res = await axios.get('/api/users/role', {
       headers: {
         Authorization: `${token}`
       }
     });
 
     if (res.data.success === true && res.data.data === "student") {
-      isAdmin.value = true;
+      isteacher.value = true;
     } else {
       alert("您没有权限访问此页面");
       await router.push('/');

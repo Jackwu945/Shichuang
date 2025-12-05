@@ -16,7 +16,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/code")
 @CrossOrigin(origins = "*")
-public class CodeExecutionController {
+public class  CodeExecutionController {
 
     @Autowired
     private CodeExecutionService codeExecutionService;
@@ -32,7 +32,7 @@ public class CodeExecutionController {
             return ApiResponse.error("代码执行失败: " + e.getMessage());
         }
     }
-    @GetMapping("/admin/getSubmissions")
+    @GetMapping("/teacher/getSubmissions")
     public ApiResponse<List<CodeExecution>> getAllSubmissions() {
         try {
             log.info("获取所有代码提交记录");

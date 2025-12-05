@@ -57,7 +57,7 @@ public class TicketController {
         String role = JwtUtil.getRoleFromToken(token);
 
         // Verify the user is a teacher/staff
-        if (!"admin".equals(role)) {
+        if (!"teacher".equals(role)) {
             return ResponseEntity.ok(ResultVO.fail("无权限访问"));
         }
 
@@ -93,7 +93,7 @@ public class TicketController {
         String role = JwtUtil.getRoleFromToken(token);
 
         // Verify the user is a teacher/staff
-        if (!"admin".equals(role)) {
+        if (!"teacher".equals(role)) {
             return ResponseEntity.ok(ResultVO.fail("无权限回复"));
         }
 
@@ -156,7 +156,7 @@ public class TicketController {
             @PathVariable Integer id,
             @RequestParam String status,
             @RequestHeader("Authorization") String token) {
-        // Only admin or staff can update status
+        // Only teacher or staff can update status
         String role = JwtUtil.getRoleFromToken(token);
 
         boolean updated = ticketService.updateTicketStatus(id, status, role);

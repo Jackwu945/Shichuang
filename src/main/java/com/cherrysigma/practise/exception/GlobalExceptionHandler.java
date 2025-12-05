@@ -1,6 +1,8 @@
 package com.cherrysigma.practise.exception;
 
 import com.cherrysigma.practise.vo.ResultVO;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -14,6 +16,8 @@ import java.util.Map;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    private static final Logger logger = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, String>> handleValidationExceptions(MethodArgumentNotValidException ex) {
@@ -40,9 +44,13 @@ public class GlobalExceptionHandler {
     // 可选：捕捉所有未处理异常，避免前端收到空响应
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, Object>> handleGeneric(Exception ex) {
+        // Log full stacktrace for debugging
+        logger.error("Unhandled exception caught by GlobalExceptionHandler", ex);
+
         Map<String, Object> body = new HashMap<>();
         body.put("code", 500);
-        body.put("message", "服务器内部错误：" + ex.getMessage());
+        // include exception type and message to help debugging (ok for dev)
+        body.put("message", "服务器内部错误：" + ex.getClass().getSimpleName() + ": " + ex.getMessage());
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(body);
     }
 

@@ -1,9 +1,7 @@
 package com.cherrysigma.practise.controller;
 
-import com.cherrysigma.practise.dto.CourseMaterialDto;
-import com.cherrysigma.practise.util.JwtUtil;
 import com.cherrysigma.practise.exception.BusinessException;
-import com.cherrysigma.practise.service.FileStorageService;
+import com.cherrysigma.practise.service.StorageService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,7 +11,7 @@ import org.springframework.web.multipart.MultipartFile;
 @RequestMapping("/api/files")
 public class FileUploadController {
     @Autowired
-    private FileStorageService fileStorageService;
+    private StorageService fileStorageService;
 
     @PostMapping("/upload/image")  // 图片上传：头像、课程封面等
     public ResponseEntity<String> uploadImage(@RequestParam("file") MultipartFile file) {

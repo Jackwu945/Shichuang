@@ -35,26 +35,26 @@ public class UserService {
 
     @Transactional
     public User register(RegistrationDTO registrationDTO) {
-        // Check if username already exists
+        // 查询是否已经存在
         if (userMapper.selectByUsername(registrationDTO.getUsername()) != null) {
             throw new BusinessException("用户名已存在");
         }
 
-        // 学生/老师身份验证
+        // 根据识别号进行身份验证
         User user_stat = userMapper.selectByIdentityCard(registrationDTO.getIdentityCard());
         if (user_stat == null) {
             throw new BusinessException("认证失败，请联系管理员");
         }
 
 
-        // Check if phone already exists
+        // 检查手机号
         if (registrationDTO.getPhone() != null && userMapper.selectByPhone(registrationDTO.getPhone()) != null) {
             throw new BusinessException("手机号已被注册");
         }
 
         System.out.println(registrationDTO.getIdentityCard());
 
-        // Create new user
+        // 创建新用户
         User user = new User();
         user.setUsername(registrationDTO.getUsername());
         user.setEmail(registrationDTO.getEmail());
@@ -68,15 +68,15 @@ public class UserService {
         user.setCreatedAt(LocalDateTime.now());
         user.setUpdatedAt(LocalDateTime.now());
 
-        // Generate salt and hash password
+        // 生成salt和哈希密码
         String salt = UUID.randomUUID().toString();
         user.setSalt(salt);
         user.setPassword(PasswordUtil.hash(registrationDTO.getPassword(), salt));
 
-        // Save user to database ！！！from here to check db
+        // 操作数据库，插入新用户
         userMapper.insert(user);
 
-        // Send verification emails and SMS
+        // 预留功能： 发送验证邮件和短信
         sendVerificationEmail(user);
         if (user.getPhone() != null) {
             sendVerificationSms(user);
@@ -110,13 +110,19 @@ public class UserService {
             throw new BusinessException("密码错误");
         }
 
-        // Update last login time and updatedAt
-        LocalDateTime now = LocalDateTime.now();
-        user.setLastLogin(now);
-        user.setUpdatedAt(now);  // Add this line to update the updated_at field
-        userMapper.updateById(user);
-        user.setLastLogin(LocalDateTime.now());
-        userMapper.updateById(user);
+        try {
+            // Update last login time and updatedAt
+            LocalDateTime now = LocalDateTime.now();
+            user.setLastLogin(now);
+            user.setUpdatedAt(now);  // Add this line to update the updated_at field
+            userMapper.updateById(user);
+            user.setLastLogin(LocalDateTime.now());
+            userMapper.updateById(user);
+        }
+        catch (Exception e) {
+            e.printStackTrace();
+            throw new BusinessException("更新登录时间失败");
+        }
 
 // Generate JWT token
         long expirationMillis = loginDTO.getRememberMe() != null && loginDTO.getRememberMe()
@@ -149,7 +155,8 @@ public class UserService {
         // Save to database
         userMapper.updateById(existingUser);
 
-        return existingUser;
+        // Return fresh copy from DB to ensure callers get persisted values
+        return userMapper.selectById(userId);
     }
 
     @Transactional

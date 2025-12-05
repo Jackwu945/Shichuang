@@ -17,22 +17,31 @@
                        class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium"
                        active-class="text-blue-600 font-bold border-b-2 border-blue-600">图书库</router-link>
 
+          <!-- StarLink 短链接入口 - 仅登录用户可见 -->
+          <router-link v-if="isLoggedIn" to="/starlink/dashboard"
+                       class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium"
+                       active-class="text-blue-600 font-bold border-b-2 border-blue-600">
+            <span class="flex items-center gap-1">
+              ⭐ StarLink
+            </span>
+          </router-link>
+
           <template v-if="!isLoggedIn">
             <router-link to="/login"
                          class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium"
                          active-class="text-blue-600 font-bold border-b-2 border-blue-600">登录</router-link>
           </template>
 
-          <template v-else-if="userRole === 'admin'">
-            <router-link to="/admin/announcements"
+          <template v-else-if="userRole === 'teacher'">
+            <router-link to="/teacher/announcements"
                          class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">公告管理</router-link>
-            <router-link to="/admin/center/courses"
+            <router-link to="/teacher/center/courses"
                          class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium"
                          active-class="text-blue-600 font-bold border-b-2 border-blue-600">课程管理</router-link>
-            <router-link to="/admin/books"
+            <router-link to="/teacher/books"
                          class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium"
                          active-class="text-blue-600 font-bold border-b-2 border-blue-600">图书管理</router-link>
-            <router-link to="/admin/center/codeInsight"
+            <router-link to="/teacher/center/codeInsight"
                          class="px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors duration-300 font-medium"
                          active-class="text-blue-600 font-bold border-b-2 border-blue-600">实训管理</router-link>
           </template>
@@ -60,8 +69,8 @@
             <!-- Dropdown menu -->
             <div class="dropdown-menu hidden group-hover:block">
               <router-link
-                  v-if="userRole === 'admin'"
-                  to="/admin/center"
+                  v-if="userRole === 'teacher'"
+                  to="/teacher/center"
                   class="block"
               >
                 管理员中心
@@ -109,15 +118,21 @@
         <router-link to="/code-editor"
                      class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">代码编辑器</router-link>
 
+        <!-- StarLink 移动端入口 -->
+        <router-link v-if="isLoggedIn" to="/starlink/dashboard"
+                     class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">
+          ⭐ StarLink 短链接
+        </router-link>
+
         <template v-if="!isLoggedIn">
           <router-link to="/login"
                        class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">登录</router-link>
         </template>
 
-        <template v-else-if="userRole === 'admin'">
-          <router-link to="/admin/announcements"
+        <template v-else-if="userRole === 'teacher'">
+          <router-link to="/teacher/announcements"
                        class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">公告管理</router-link>
-          <router-link to="/admin/books"
+          <router-link to="/teacher/books"
                        class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">图书管理</router-link>
         </template>
 
@@ -171,14 +186,14 @@ const checkLoginStatus = async () => {
     }
 
     // Get user role
-    const roleRes = await axios.get('http://localhost:8080/api/users/role', {
+    const roleRes = await axios.get('/api/users/role', {
       headers: {
         Authorization: `${token}`
       }
     });
 
     // Get user info including name
-    const userInfoRes = await axios.get('http://localhost:8080/api/users/info', {
+    const userInfoRes = await axios.get('/api/users/info', {
       headers: {
         Authorization: `${token}`
       }

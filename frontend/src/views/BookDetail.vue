@@ -10,13 +10,13 @@ const selectedBook = ref(null);
 
 // 添加图片URL生成方法
 const getBookImageUrl = (fileName) => {
-  return `http://localhost:8080/uploads/${fileName}`;
+  return `/uploads/${fileName}`;
 };
 
 const fetchBooks = async () => {
   try {
     loading.value = true;
-    const response = await axios.get('http://localhost:8080/api/books/all');
+    const response = await axios.get('/api/books/all');
     if (response.data.success) {
       books.value = response.data.data;
     } else {

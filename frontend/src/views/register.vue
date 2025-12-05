@@ -100,7 +100,7 @@
 
   const register = async () => {
     try {
-      const response = await axios.post('http://localhost:8080/api/users/register', form.value);
+      const response = await axios.post('/api/users/register', form.value);
       if (response.data.code === 200 || response.data.success) {
         alert('注册成功！请登录。');
         router.push('/login');

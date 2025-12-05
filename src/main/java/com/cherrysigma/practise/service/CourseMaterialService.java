@@ -10,10 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.core.io.Resource;
-import org.springframework.core.io.UrlResource;
 
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -25,7 +22,7 @@ public class CourseMaterialService {
     private CourseMaterialMapper courseMaterialMapper;
 
     @Autowired
-    private FileStorageService fileStorageService;
+    private StorageService fileStorageService;
 
     @Autowired
     private CourseService courseService;
@@ -155,7 +152,7 @@ public class CourseMaterialService {
 
         // Delete file from storage
         try {
-            Files.deleteIfExists(Paths.get(uploadDir).resolve(material.getFilePath()));
+            fileStorageService.deleteFile(material.getFilePath());
         } catch (Exception e) {
             // Log error but continue with database deletion
             System.err.println("Error deleting file: " + e.getMessage());
@@ -173,7 +170,7 @@ public class CourseMaterialService {
         // Delete each file from storage
         for (CourseMaterial material : materials) {
             try {
-                Files.deleteIfExists(Paths.get(uploadDir).resolve(material.getFilePath()));
+                fileStorageService.deleteFile(material.getFilePath());
             } catch (Exception e) {
                 // Log error but continue
                 System.err.println("Error deleting file: " + e.getMessage());
@@ -201,18 +198,7 @@ public class CourseMaterialService {
      * @return Resource object representing the file
      */
     public Resource loadFileAsResource(String filePath) {
-        try {
-            java.nio.file.Path path = java.nio.file.Paths.get(filePath).normalize();
-            Resource resource = new org.springframework.core.io.UrlResource(path.toUri());
-
-            if (resource.exists()) {
-                return resource;
-            } else {
-                throw new BusinessException("文件不存在: " + filePath);
-            }
-        } catch (Exception ex) {
-            throw new BusinessException("无法加载文件: " + filePath, ex);
-        }
+        return fileStorageService.loadAsResource(filePath);
     }
 
 }

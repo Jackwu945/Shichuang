@@ -8,7 +8,7 @@
 
     <insert id="insert" parameterType="com.cherrysigma.practise.entity.StudentCourse">
         INSERT INTO student_course (student_id, course_id, join_time, status, grade)
-        VALUES (#{student_id}, #{course_id}, #{joinTime}, #{status}, #{grade})
+        VALUES (#{studentId}, #{courseId}, #{joinTime}, #{status}, #{grade})
     </insert>
 
     <select id="selectById" resultType="com.cherrysigma.practise.entity.StudentCourse">

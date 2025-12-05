@@ -24,19 +24,18 @@ public class UserController {
     @PostMapping("/register")
     public ResponseEntity<ResultVO<User>> register(@Valid @RequestBody RegistrationDTO registrationDTO) {
         User user = userService.register(registrationDTO);
-        // Don't return sensitive information like password and salt
+        // 返回数据要脱敏
         user.setPassword(null);
         user.setSalt(null);
         return ResponseEntity.ok(ResultVO.success(user));
     }
+
     @GetMapping("/role")
     public ResponseEntity<ResultVO<String>> getUserRole(@RequestHeader("Authorization") String token) {
-        // Remove "Bearer " prefix if present
-        if (token.startsWith("Bearer ")) {
+        if (token != null && token.startsWith("Bearer ")) {
             token = token.substring(7);
         }
 
-        // Extract role from token
         String role;
         try {
             role = JwtUtil.getRoleFromToken(token);
@@ -46,28 +45,29 @@ public class UserController {
 
         return ResponseEntity.ok(ResultVO.success(role));
     }
-@PostMapping("/login")
-public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody LoginDTO loginDTO) {
-    String token = userService.login(loginDTO);  // Login successful
-    User user = userService.getUserByName(loginDTO.getLoginName());
 
-    // Remove sensitive information
-    user.setPassword(null);
-    user.setSalt(null);
+    @PostMapping("/login")
+    public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody LoginDTO loginDTO) {
+        String token = userService.login(loginDTO);  // Login successful
+        User user = userService.getUserByName(loginDTO.getLoginName());
 
-    // Prepare response data
-    Map<String, Object> result = new HashMap<>();
-    result.put("token", token);
-    result.put("user", user); // User will be serialized to JSON automatically
+        // Remove sensitive information
+        if (user != null) {
+            user.setPassword(null);
+            user.setSalt(null);
+        }
 
-    return ResponseEntity.ok(ResultVO.success(result));
-}
+        Map<String, Object> result = new HashMap<>();
+        result.put("token", token);
+        result.put("user", user);
+
+        return ResponseEntity.ok(ResultVO.success(result));
+    }
 
     @GetMapping("/{id}")
     public ResponseEntity<ResultVO<User>> getUserById(@PathVariable("id") Integer id) {
         User user = userService.getUserById(id);
         if (user != null) {
-            // Don't return sensitive information
             user.setPassword(null);
             user.setSalt(null);
             return ResponseEntity.ok(ResultVO.success(user));
@@ -75,14 +75,13 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
             return ResponseEntity.ok(ResultVO.fail("用户不存在"));
         }
     }
+
     @GetMapping("/my")
     public ResponseEntity<ResultVO<User>> getCurrentUser(@RequestHeader("Authorization") String token) {
-        // Remove "Bearer " prefix if present
-        if (token.startsWith("Bearer ")) {
+        if (token != null && token.startsWith("Bearer ")) {
             token = token.substring(7);
         }
 
-        // Extract user ID from token
         Integer userId;
         try {
             userId = JwtUtil.validateToken(token).getUserId();
@@ -91,9 +90,7 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
         }
 
         User user = userService.getUserById(userId);
-
         if (user != null) {
-            // Don't return sensitive information
             user.setPassword(null);
             user.setSalt(null);
             return ResponseEntity.ok(ResultVO.success(user));
@@ -101,14 +98,17 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
             return ResponseEntity.ok(ResultVO.fail("用户不存在"));
         }
     }
-    @PostMapping("/avatar")
-    public ResponseEntity<ResultVO<User>> updateUserAvatar(@RequestHeader("Authorization") String token,String avatarUrl) {
-        // Remove "Bearer " prefix if present
+
+    @RequestMapping(value = "/avatar", method = {RequestMethod.POST, RequestMethod.GET})
+    public ResponseEntity<ResultVO<User>> updateUserAvatar(@RequestHeader(value = "Authorization", required = false) String token,
+                                                            @RequestParam("avatarUrl") String avatarUrl) {
+        if (token == null || token.isEmpty()) {
+            return ResponseEntity.ok(ResultVO.fail("缺少 Authorization 头"));
+        }
         if (token.startsWith("Bearer ")) {
             token = token.substring(7);
         }
 
-        // Extract user ID from token
         Integer userId;
         try {
             userId = JwtUtil.validateToken(token).getUserId();
@@ -116,10 +116,8 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
             return ResponseEntity.ok(ResultVO.fail("无效的Token"));
         }
 
-        // Update user avatar
         User user = userService.updateUserAvatar(userId, avatarUrl);
         if (user != null) {
-            // Don't return sensitive information
             user.setPassword(null);
             user.setSalt(null);
             return ResponseEntity.ok(ResultVO.success(user));
@@ -127,16 +125,15 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
             return ResponseEntity.ok(ResultVO.fail("用户不存在或更新失败"));
         }
     }
+
     @PostMapping("/update")
     public ResponseEntity<ResultVO<String>> updateUser(
             @RequestHeader("Authorization") String token,
             @Valid @RequestBody User user) {
-        // Remove "Bearer " prefix if present
-        if (token.startsWith("Bearer ")) {
+        if (token != null && token.startsWith("Bearer ")) {
             token = token.substring(7);
         }
 
-        // Extract user ID from token
         Integer userId;
         try {
             userId = JwtUtil.validateToken(token).getUserId();
@@ -144,7 +141,6 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
             return ResponseEntity.ok(ResultVO.fail("无效的Token"));
         }
 
-        // Update user information
         userService.updateUser(userId, user);
         return ResponseEntity.ok(ResultVO.success("用户信息更新成功"));
     }
@@ -173,14 +169,13 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
         userService.verifyIdentity(userId, identityCard, name);
         return ResponseEntity.ok(ResultVO.success("身份验证成功"));
     }
+
     @GetMapping("/info")
     public ResponseEntity<ResultVO<User>> getUserInfo(@RequestHeader("Authorization") String token) {
-        // Remove "Bearer " prefix if present
-        if (token.startsWith("Bearer ")) {
+        if (token != null && token.startsWith("Bearer ")) {
             token = token.substring(7);
         }
 
-        // Extract user ID from token
         Integer userId;
         try {
             userId = JwtUtil.validateToken(token).getUserId();
@@ -191,7 +186,6 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
         User user = userService.getUserById(userId);
 
         if (user != null) {
-            // Don't return sensitive information
             user.setPassword(null);
             user.setSalt(null);
             return ResponseEntity.ok(ResultVO.success(user));
@@ -199,26 +193,25 @@ public ResponseEntity<ResultVO<Map<String, Object>>> login(@Valid @RequestBody L
             return ResponseEntity.ok(ResultVO.fail("用户不存在"));
         }
     }
+
     @PostMapping("/changePassword")
     public ResponseEntity<ResultVO<String>> changePassword(
             @RequestHeader("Authorization") String token,
             @RequestBody Map<String, String> request) {
-        // Remove "Bearer " prefix if present
-        if (token.startsWith("Bearer ")) {
+        if (token != null && token.startsWith("Bearer ")) {
             token = token.substring(7);
         }
-    
-        // Extract user ID from token
+
         Integer userId;
         try {
             userId = JwtUtil.validateToken(token).getUserId();
         } catch (Exception e) {
             return ResponseEntity.ok(ResultVO.fail("无效的Token"));
         }
-    
+
         String oldPassword = request.get("oldPassword");
         String newPassword = request.get("newPassword");
-        
+
         userService.changePassword(userId, oldPassword, newPassword);
         return ResponseEntity.ok(ResultVO.success("密码修改成功"));
     }

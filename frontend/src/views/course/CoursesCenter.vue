@@ -11,7 +11,7 @@ const fetchCourses = async () => {
   loading.value = true;
   try {
     // Using axios directly instead of the missing request utility
-    const response = await axios.get('http://localhost:8080/api/courses/all');
+    const response = await axios.get('/api/courses/all');
     if (response.data.success === true) {
       courses.value = response.data.data || [];
     }
@@ -34,7 +34,7 @@ const filteredCourses = computed(() => {
 });
 const getImageUrl = (imageUrl) => {
   if (!imageUrl) return '/images/default-course.jpg';
-  return `http://localhost:8080/uploads/${imageUrl}`;
+  return `/uploads/${imageUrl}`;
 };
 
 const viewCourseDetails = (courseId) => {

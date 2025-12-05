@@ -10,7 +10,7 @@ const getTokenFromCookies = () => {
 }
 
 const api = axios.create({
-    baseURL: 'http://localhost:8080/api/',
+    baseURL: '/api/',
     timeout: 30000,
     headers: {
         'Content-Type': 'application/json'
@@ -73,5 +73,12 @@ export const getProblemsByCourseId = async (courseId) => {
         throw new Error('Course ID is required');
     }
 
-    return await api.get(`/problems/course/${courseId}`);
+    console.log('API: Calling getProblemsByCourseId with courseId:', courseId);
+    const url = `/problems/course/${courseId}`;
+    console.log('API: Request URL:', url);
+
+    const result = await api.get(url);
+    console.log('API: Response:', result);
+
+    return result;
 }
