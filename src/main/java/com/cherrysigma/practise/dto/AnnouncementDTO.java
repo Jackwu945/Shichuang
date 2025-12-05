@@ -1,11 +1,11 @@
 package com.cherrysigma.practise.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
 @Data
@@ -21,6 +21,10 @@ public class AnnouncementDTO {
     private String content;
 
     private boolean active;
-    private LocalDateTime created_time;
-    private String creator_name;
+
+    @JsonProperty("created_time")
+    private LocalDateTime createdTime;
+
+    @JsonProperty("creator_name")
+    private String creatorName;
 }

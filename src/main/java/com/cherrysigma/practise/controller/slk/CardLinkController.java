@@ -181,7 +181,7 @@ public class CardLinkController {
      */
     @GetMapping("/{shortCode}/qrcode")
     public void getQRCode(
-            @PathVariable String shortCode,
+            @PathVariable("shortCode") String shortCode,
             HttpServletResponse response) {
         try {
             // 生成二维码内容

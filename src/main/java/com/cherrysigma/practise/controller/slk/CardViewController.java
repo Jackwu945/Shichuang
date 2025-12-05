@@ -278,7 +278,7 @@ public class CardViewController {
                         <img src="%s/api/cards/%s/qrcode" 
                              alt="二维码" 
                              class="w-32 h-32 sm:w-40 sm:h-40"
-                             onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"160\" height=\"160\"><rect width=\"160\" height=\"160\" fill=\"#f3f4f6\"/><text x=\"50%%\" y=\"50%%\" font-size=\"14\" fill=\"#999\" text-anchor=\"middle\" dy=\".3em\">二维码加载中...</text></svg>'">
+                             onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"160\" height=\"160\"><rect width=\"160\" height=\"160\" fill=\"#f3f4f6\"/><text x=\"50%%\" y=\"50%%\" font-size=\"14\" fill=\"#999\" text-anchor=\"middle\" dy=\".3em\"></text></svg>'">
                     </div>
                     <p class="text-sm text-gray-500 mt-3">📱 扫码访问或分享</p>
                 </div>

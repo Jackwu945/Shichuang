@@ -47,10 +47,10 @@ public class AnnouncementServiceImpl implements AnnouncementService {
 
         Announcement announcement = new Announcement();
         BeanUtils.copyProperties(announcementDTO, announcement);
-        announcement.setCreated_time(LocalDateTime.now());
+        announcement.setCreatedTime(LocalDateTime.now());
         announcement.setUpdatedTime(LocalDateTime.now());
         announcement.setCreatorId(user.getId());
-        announcement.setCreator_name(user.getUsername());
+        announcement.setCreatorName(user.getUsername());
 
         announcementMapper.insertAnnouncement(announcement);
         return announcement.getId();
@@ -71,9 +71,9 @@ public class AnnouncementServiceImpl implements AnnouncementService {
         announcement.setActive(announcementDTO.isActive());
 
         // Preserve these fields from the existing record
-        announcement.setCreated_time(existingAnnouncement.getCreated_time());
+        announcement.setCreatedTime(existingAnnouncement.getCreatedTime());
         announcement.setCreatorId(existingAnnouncement.getCreatorId());
-        announcement.setCreator_name(existingAnnouncement.getCreator_name());
+        announcement.setCreatorName(existingAnnouncement.getCreatorName());
         announcement.setUpdatedTime(LocalDateTime.now());
 
         return announcementMapper.updateAnnouncement(announcement) > 0;

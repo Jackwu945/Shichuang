@@ -201,7 +201,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 py-12 px-4">
+    <div class="page-wrapper bg-sky-50 min-h-screen py-12 px-4">
         <div class="max-w-3xl mx-auto">
             <!-- 导航栏 -->
             <div class="flex justify-between items-center mb-8">

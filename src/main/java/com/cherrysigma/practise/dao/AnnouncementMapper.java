@@ -14,7 +14,7 @@ package com.cherrysigma.practise.dao;
         Announcement selectAnnouncementById(@Param("id") Integer id);
 
         @Insert("INSERT INTO announcements (title, content, active, created_time, updated_time, creator_id, creator_name) " +
-                "VALUES (#{title}, #{content}, #{active}, #{created_time}, #{updatedTime}, #{creatorId}, #{creator_name})")
+                "VALUES (#{title}, #{content}, #{active}, #{createdTime}, #{updatedTime}, #{creatorId}, #{creatorName})")
         @Options(useGeneratedKeys = true, keyProperty = "id")
         int insertAnnouncement(Announcement announcement);
 

@@ -61,7 +61,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4">
+    <div class="page-wrapper bg-sky-50 min-h-screen py-12 px-4">
         <div class="max-w-7xl mx-auto">
             <!-- 返回按钮 -->
             <button
@@ -217,4 +217,3 @@ onMounted(() => {
 <style scoped>
 /* 可以添加额外的样式 */
 </style>
-
