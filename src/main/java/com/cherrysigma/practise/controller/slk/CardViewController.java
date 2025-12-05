@@ -30,7 +30,7 @@ public class CardViewController {
     @Autowired
     private CardLinkService cardLinkService;
 
-    @Value("${server.base-url:http://localhost:8080}")
+    @Value("${server.base-url:http://tkg.su}")
     private String baseUrl;
 
     /**

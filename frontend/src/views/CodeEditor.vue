@@ -283,6 +283,7 @@ const selectProblem = (problem) => {
 }
 
 // 运行代码
+// 运行代码
 const runCode = async () => {
   if (!editor) {
     ElMessage.error('编辑器未初始化')
@@ -297,11 +298,18 @@ const runCode = async () => {
 
   isRunning.value = true
   try {
-    const result = await executeCode({
+    // 构建请求数据
+    const requestData = {
       code,
-      language: selectedLanguage.value,
-      problemId: selectedProblem.value?.id
-    })
+      language: selectedLanguage.value
+    }
+
+    // 只在非自由模式下传递 problemId
+    if (selectedProblem.value?.id && selectedProblem.value.id !== 'free') {
+      requestData.problemId = selectedProblem.value.id
+    }
+
+    const result = await executeCode(requestData)
 
     executionResult.value = result.data
     if (result.data.status === 'success') {
@@ -310,7 +318,7 @@ const runCode = async () => {
       ElMessage.error('代码执行失败')
     }
   } catch (error) {
-    ElMessage.error('执行请求失败：' + error.message)
+    ElMessage.error('执行请求失败:' + error.message)
     executionResult.value = {
       status: 'error',
       error: error.message,
@@ -321,6 +329,7 @@ const runCode = async () => {
     isRunning.value = false
   }
 }
+
 
 // 清除结果
 const clearResult = () => {
