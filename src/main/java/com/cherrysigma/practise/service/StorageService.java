@@ -1,4 +1,4 @@
-package com.cherrysigma.practise.service;
+package src.main.java.com.cherrysigma.practise.service;
 
 import org.springframework.core.io.Resource;
 import org.springframework.web.multipart.MultipartFile;

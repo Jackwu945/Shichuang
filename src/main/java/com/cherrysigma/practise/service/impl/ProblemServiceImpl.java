@@ -1,10 +1,10 @@
-package com.cherrysigma.practise.service.impl;
+package src.main.java.com.cherrysigma.practise.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.cherrysigma.practise.entity.Problem;
-import com.cherrysigma.practise.dao.ProblemMapper;
-import com.cherrysigma.practise.service.ProblemService;
+import src.main.java.com.cherrysigma.practise.entity.Problem;
+import src.main.java.com.cherrysigma.practise.dao.ProblemMapper;
+import src.main.java.com.cherrysigma.practise.service.ProblemService;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 import java.util.List;

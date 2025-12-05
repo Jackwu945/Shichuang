@@ -1,6 +1,6 @@
-package com.cherrysigma.practise.controller.slk;
+package src.main.java.com.cherrysigma.practise.controller.slk;
 
-import com.cherrysigma.practise.dto.slk.ApiResponse;
+import src.main.java.com.cherrysigma.practise.dto.slk.ApiResponse;
 import com.cherrysigma.practise.service.slk.redirect.SimpleRedirectService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

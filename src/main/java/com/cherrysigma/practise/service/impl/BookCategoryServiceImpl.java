@@ -1,8 +1,8 @@
-package com.cherrysigma.practise.service.impl;
+package src.main.java.com.cherrysigma.practise.service.impl;
 
-import com.cherrysigma.practise.entity.BookCategory;
-import com.cherrysigma.practise.dao.BookCategoryMapper;
-import com.cherrysigma.practise.service.BookCategoryService;
+import src.main.java.com.cherrysigma.practise.entity.BookCategory;
+import src.main.java.com.cherrysigma.practise.dao.BookCategoryMapper;
+import src.main.java.com.cherrysigma.practise.service.BookCategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

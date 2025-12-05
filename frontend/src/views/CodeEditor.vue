@@ -209,7 +209,7 @@
 <script setup>
 import * as monaco from 'monaco-editor'
 import { ElMessage } from 'element-plus'
-import {executeCode, getProblemsByCourseId, getStudentCourses} from '../api/code'
+import {executeCode, getProblemsByCourseId, getStudentCourses} from '../api/code.js'
 import { ref, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
@@ -283,7 +283,6 @@ const selectProblem = (problem) => {
 }
 
 // 运行代码
-// 运行代码
 const runCode = async () => {
   if (!editor) {
     ElMessage.error('编辑器未初始化')
@@ -298,18 +297,11 @@ const runCode = async () => {
 
   isRunning.value = true
   try {
-    // 构建请求数据
-    const requestData = {
+    const result = await executeCode({
       code,
-      language: selectedLanguage.value
-    }
-
-    // 只在非自由模式下传递 problemId
-    if (selectedProblem.value?.id && selectedProblem.value.id !== 'free') {
-      requestData.problemId = selectedProblem.value.id
-    }
-
-    const result = await executeCode(requestData)
+      language: selectedLanguage.value,
+      problemId: selectedProblem.value?.id
+    })
 
     executionResult.value = result.data
     if (result.data.status === 'success') {
@@ -318,7 +310,7 @@ const runCode = async () => {
       ElMessage.error('代码执行失败')
     }
   } catch (error) {
-    ElMessage.error('执行请求失败:' + error.message)
+    ElMessage.error('执行请求失败：' + error.message)
     executionResult.value = {
       status: 'error',
       error: error.message,
@@ -329,7 +321,6 @@ const runCode = async () => {
     isRunning.value = false
   }
 }
-
 
 // 清除结果
 const clearResult = () => {

@@ -1,6 +1,6 @@
-package com.cherrysigma.practise.controller.slk;
+package src.main.java.com.cherrysigma.practise.controller.slk;
 
-import com.cherrysigma.practise.service.StorageService;
+import src.main.java.com.cherrysigma.practise.service.StorageService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;

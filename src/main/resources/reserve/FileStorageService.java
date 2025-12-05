@@ -1,6 +1,6 @@
-package com.cherrysigma.practise.service;
+package src.main.resources.reserve;
 
-import com.cherrysigma.practise.exception.FileStorageException;
+import src.main.java.com.cherrysigma.practise.exception.FileStorageException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
@@ -25,7 +25,7 @@ public class FileStorageService implements StorageService {
         String originalFileName = file.getOriginalFilename() == null ? "" : StringUtils.cleanPath(file.getOriginalFilename());
         String fileExtension = StringUtils.getFilenameExtension(originalFileName);
         String fileName = UUID.randomUUID().toString() +
-                (fileExtension != null ? "." + fileExtension : "");
+                (fileExtension != null ? "" + fileExtension : "");
         Path targetLocation = Paths.get(uploadDir).resolve(fileName);
         try {
             Files.copy(file.getInputStream(), targetLocation, StandardCopyOption.REPLACE_EXISTING);

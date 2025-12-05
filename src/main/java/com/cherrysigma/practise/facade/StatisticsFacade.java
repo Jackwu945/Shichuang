@@ -1,9 +1,9 @@
-package com.cherrysigma.practise.facade;
+package src.main.java.com.cherrysigma.practise.facade;
 
-import com.cherrysigma.practise.model.ClickLog;
-import com.cherrysigma.practise.model.Link;
-import com.cherrysigma.practise.repository.ClickLogRepository;
-import com.cherrysigma.practise.repository.LinkRepository;
+import src.main.java.com.cherrysigma.practise.model.ClickLog;
+import src.main.java.com.cherrysigma.practise.model.Link;
+import src.main.java.com.cherrysigma.practise.repository.ClickLogRepository;
+import src.main.java.com.cherrysigma.practise.repository.LinkRepository;
 import com.cherrysigma.practise.service.slk.redirect.StatisticsService;
 import com.cherrysigma.practise.service.slk.redirect.dto.*;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,7 +1,7 @@
-package com.cherrysigma.practise.dao;
+package src.main.java.com.cherrysigma.practise.dao;
 
-import com.cherrysigma.practise.dto.CourseDTO;
-import com.cherrysigma.practise.entity.StudentFavoriteCourse;
+import src.main.java.com.cherrysigma.practise.dto.CourseDTO;
+import src.main.java.com.cherrysigma.practise.entity.StudentFavoriteCourse;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 

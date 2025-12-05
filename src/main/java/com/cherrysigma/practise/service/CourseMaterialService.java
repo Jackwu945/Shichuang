@@ -1,9 +1,9 @@
-package com.cherrysigma.practise.service;
+package src.main.java.com.cherrysigma.practise.service;
 
-import com.cherrysigma.practise.dao.CourseMaterialMapper;
-import com.cherrysigma.practise.dto.CourseMaterialDto;
-import com.cherrysigma.practise.entity.CourseMaterial;
-import com.cherrysigma.practise.exception.BusinessException;
+import src.main.java.com.cherrysigma.practise.dao.CourseMaterialMapper;
+import src.main.java.com.cherrysigma.practise.dto.CourseMaterialDto;
+import src.main.java.com.cherrysigma.practise.entity.CourseMaterial;
+import src.main.java.com.cherrysigma.practise.exception.BusinessException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;

@@ -1,9 +1,7 @@
-package com.cherrysigma.practise.dto;
+package src.main.java.com.cherrysigma.practise.dto;
 
-import com.cherrysigma.practise.dto.deserializer.ProblemIdDeserializer;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
+import jakarta.validation.constraints.NotBlank;
 
 @Data
 public class CodeExecutionRequest {
@@ -14,6 +12,5 @@ public class CodeExecutionRequest {
     @NotBlank(message = "编程语言不能为空")
     private String language;
 
-    @JsonDeserialize(using = ProblemIdDeserializer.class)
     private Long problemId;
 }

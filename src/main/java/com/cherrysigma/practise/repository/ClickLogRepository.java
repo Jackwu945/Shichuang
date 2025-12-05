@@ -1,6 +1,6 @@
-package com.cherrysigma.practise.repository;
+package src.main.java.com.cherrysigma.practise.repository;
 
-import com.cherrysigma.practise.model.ClickLog;
+import src.main.java.com.cherrysigma.practise.model.ClickLog;
 import org.springframework.data.mongodb.repository.Aggregation;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;

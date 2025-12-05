@@ -1,6 +1,6 @@
-package com.cherrysigma.practise.exception;
+package src.main.java.com.cherrysigma.practise.exception;
 
-import com.cherrysigma.practise.vo.ResultVO;
+import src.main.java.com.cherrysigma.practise.vo.ResultVO;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;

@@ -1,13 +1,13 @@
-package com.cherrysigma.practise.controller.slk;
+package src.main.java.com.cherrysigma.practise.controller.slk;
 
-import com.cherrysigma.practise.dto.slk.ApiResponse;
-import com.cherrysigma.practise.dto.slk.CardLinkResponse;
-import com.cherrysigma.practise.dto.slk.CreateCardLinkRequest;
-import com.cherrysigma.practise.model.CardLink;
+import src.main.java.com.cherrysigma.practise.dto.slk.ApiResponse;
+import src.main.java.com.cherrysigma.practise.dto.slk.CardLinkResponse;
+import src.main.java.com.cherrysigma.practise.dto.slk.CreateCardLinkRequest;
+import src.main.java.com.cherrysigma.practise.model.CardLink;
 import com.cherrysigma.practise.service.slk.card.CardLinkService;
 import com.cherrysigma.practise.service.image.ImageUploadService;
 import com.cherrysigma.practise.service.qrcode.QRCodeService;
-import com.cherrysigma.practise.util.JwtUtil;
+import src.main.java.com.cherrysigma.practise.util.JwtUtil;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;

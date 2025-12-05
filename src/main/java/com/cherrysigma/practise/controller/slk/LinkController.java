@@ -1,10 +1,10 @@
-package com.cherrysigma.practise.controller.slk;
+package src.main.java.com.cherrysigma.practise.controller.slk;
 
 import com.cherrysigma.practise.dto.slk.*;
-import com.cherrysigma.practise.model.Link;
+import src.main.java.com.cherrysigma.practise.model.Link;
 import com.cherrysigma.practise.service.slk.impl.LinkServiceImpl;
 import com.cherrysigma.practise.service.qrcode.QRCodeService;
-import com.cherrysigma.practise.util.JwtUtil;
+import src.main.java.com.cherrysigma.practise.util.JwtUtil;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;

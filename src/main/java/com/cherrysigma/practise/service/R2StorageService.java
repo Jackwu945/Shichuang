@@ -1,6 +1,6 @@
-package com.cherrysigma.practise.service;
+package src.main.java.com.cherrysigma.practise.service;
 
-import com.cherrysigma.practise.exception.FileStorageException;
+import src.main.java.com.cherrysigma.practise.exception.FileStorageException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.io.InputStreamResource;
@@ -66,7 +66,7 @@ public class R2StorageService implements StorageService {
     public String storeFile(MultipartFile file) {
         String original = file.getOriginalFilename();
         String ext = null;
-        if (original != null && original.contains(".")) {
+        if (original != null && original.contains("")) {
             ext = original.substring(original.lastIndexOf('.'));
         }
         String key = UUID.randomUUID().toString() + (ext != null ? ext : "");

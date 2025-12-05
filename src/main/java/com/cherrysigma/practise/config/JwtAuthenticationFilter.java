@@ -1,8 +1,8 @@
-package com.cherrysigma.practise.config;
+package src.main.java.com.cherrysigma.practise.config;
 
-import com.cherrysigma.practise.util.JwtUtil;
+import src.main.java.com.cherrysigma.practise.util.JwtUtil;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.cherrysigma.practise.vo.ResultVO;
+import src.main.java.com.cherrysigma.practise.vo.ResultVO;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

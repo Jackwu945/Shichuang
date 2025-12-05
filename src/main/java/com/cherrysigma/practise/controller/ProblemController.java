@@ -1,9 +1,9 @@
-package com.cherrysigma.practise.controller;
+package src.main.java.com.cherrysigma.practise.controller;
 
-import com.cherrysigma.practise.dto.ProblemDTO;
-import com.cherrysigma.practise.entity.Problem;
-import com.cherrysigma.practise.service.ProblemService;
-import com.cherrysigma.practise.vo.ApiResponse;
+import src.main.java.com.cherrysigma.practise.dto.ProblemDTO;
+import src.main.java.com.cherrysigma.practise.entity.Problem;
+import src.main.java.com.cherrysigma.practise.service.ProblemService;
+import src.main.java.com.cherrysigma.practise.vo.ApiResponse;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;

@@ -1,16 +1,16 @@
-package com.cherrysigma.practise.service;
+package src.main.java.com.cherrysigma.practise.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.cherrysigma.practise.dao.DnsServerMapper;
-import com.cherrysigma.practise.dao.NetworkInterfaceMapper;
-import com.cherrysigma.practise.dao.SystemReportMapper;
-import com.cherrysigma.practise.dto.NetworkInterfaceDTO;
-import com.cherrysigma.practise.dto.SystemReportRequest;
-import com.cherrysigma.practise.dto.SystemReportResponse;
-import com.cherrysigma.practise.entity.DnsServer;
-import com.cherrysigma.practise.entity.NetworkInterface;
-import com.cherrysigma.practise.entity.SystemReport;
+import src.main.java.com.cherrysigma.practise.dao.DnsServerMapper;
+import src.main.java.com.cherrysigma.practise.dao.NetworkInterfaceMapper;
+import src.main.java.com.cherrysigma.practise.dao.SystemReportMapper;
+import src.main.java.com.cherrysigma.practise.dto.NetworkInterfaceDTO;
+import src.main.java.com.cherrysigma.practise.dto.SystemReportRequest;
+import src.main.java.com.cherrysigma.practise.dto.SystemReportResponse;
+import src.main.java.com.cherrysigma.practise.entity.DnsServer;
+import src.main.java.com.cherrysigma.practise.entity.NetworkInterface;
+import src.main.java.com.cherrysigma.practise.entity.SystemReport;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

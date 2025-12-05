@@ -1,6 +1,6 @@
-package com.cherrysigma.practise.dao;
+package src.main.java.com.cherrysigma.practise.dao;
 
-import com.cherrysigma.practise.entity.FileMaterial;
+import src.main.java.com.cherrysigma.practise.entity.FileMaterial;
 import org.apache.ibatis.annotations.Select;
 import org.springframework.stereotype.Repository;
 

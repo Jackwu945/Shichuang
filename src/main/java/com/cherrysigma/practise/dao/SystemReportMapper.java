@@ -1,7 +1,7 @@
-package com.cherrysigma.practise.dao;
+package src.main.java.com.cherrysigma.practise.dao;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.cherrysigma.practise.entity.SystemReport;
+import src.main.java.com.cherrysigma.practise.entity.SystemReport;
 import org.apache.ibatis.annotations.Mapper;
 
 @Mapper

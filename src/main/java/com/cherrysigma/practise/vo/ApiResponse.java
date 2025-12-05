@@ -1,4 +1,4 @@
-package com.cherrysigma.practise.vo;
+package src.main.java.com.cherrysigma.practise.vo;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

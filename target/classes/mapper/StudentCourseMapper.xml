@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- In StudentCourseMapper.xml -->
+<mapper namespace="com.cherrysigma.practise.dao.StudentCourseMapper">
+
+    <insert id="insert" parameterType="com.cherrysigma.practise.entity.StudentCourse">
+        INSERT INTO student_course (student_id, course_id, join_time, status, grade)
+        VALUES (#{studentId}, #{courseId}, #{joinTime}, #{status}, #{grade})
+    </insert>
+
+    <select id="selectById" resultType="com.cherrysigma.practise.entity.StudentCourse">
+        SELECT * FROM student_course WHERE id = #{id}
+    </select>
+
+    <select id="selectByStudentId" resultType="com.cherrysigma.practise.entity.StudentCourse">
+        SELECT * FROM student_course WHERE student_id = #{student_id}
+    </select>
+
+    <delete id="deleteById">
+        DELETE FROM student_course WHERE id = #{id}
+    </delete>
+
+    <select id="countStudentsByCourseId" resultType="int">
+        SELECT COUNT(*) FROM student_course WHERE course_id = #{courseId}
+    </select>
+    <select id="selectCoursesWithDetailsByStudentId" resultType="com.cherrysigma.practise.dto.CourseDTO">
+        SELECT  c.id, c.course_name as courseName, c.description, c.teacher_id as teacherId,
+                c.capacity as maxStudents,
+                c.imageUrl as imageUrl, u.username as teacherName,
+                true as enrolled
+        FROM student_course sc
+                 JOIN course c ON sc.course_id = c.id
+                 LEFT JOIN users u ON c.teacher_id = u.id
+        WHERE sc.student_id = #{studentId}
+    </select>
+
+</mapper>

@@ -1,11 +1,11 @@
-package com.cherrysigma.practise.controller;
+package src.main.java.com.cherrysigma.practise.controller;
 
-import com.cherrysigma.practise.dto.CourseMaterialDto;
-import com.cherrysigma.practise.exception.BusinessException;
-import com.cherrysigma.practise.service.CourseMaterialService;
-import com.cherrysigma.practise.service.CourseService;
-import com.cherrysigma.practise.util.JwtUtil;
-import com.cherrysigma.practise.vo.ResultVO;
+import src.main.java.com.cherrysigma.practise.dto.CourseMaterialDto;
+import src.main.java.com.cherrysigma.practise.exception.BusinessException;
+import src.main.java.com.cherrysigma.practise.service.CourseMaterialService;
+import src.main.java.com.cherrysigma.practise.service.CourseService;
+import src.main.java.com.cherrysigma.practise.util.JwtUtil;
+import src.main.java.com.cherrysigma.practise.vo.ResultVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;

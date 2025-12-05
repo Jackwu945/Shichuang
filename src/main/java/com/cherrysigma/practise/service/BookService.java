@@ -1,8 +1,8 @@
-package com.cherrysigma.practise.service;
+package src.main.java.com.cherrysigma.practise.service;
 
-import com.cherrysigma.practise.dto.BookDTO;
-import com.cherrysigma.practise.entity.Book;
-import com.cherrysigma.practise.dao.BookMapper;
+import src.main.java.com.cherrysigma.practise.dto.BookDTO;
+import src.main.java.com.cherrysigma.practise.entity.Book;
+import src.main.java.com.cherrysigma.practise.dao.BookMapper;
 import com.github.pagehelper.PageInfo;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;

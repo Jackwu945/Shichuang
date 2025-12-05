@@ -1,4 +1,4 @@
-package com.cherrysigma.practise.service;
+package src.main.java.com.cherrysigma.practise.service;
 
 import org.springframework.http.*;
 import org.springframework.stereotype.Component;

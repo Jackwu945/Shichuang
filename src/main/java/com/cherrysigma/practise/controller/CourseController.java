@@ -1,8 +1,8 @@
-package com.cherrysigma.practise.controller;
+package src.main.java.com.cherrysigma.practise.controller;
 
-import com.cherrysigma.practise.dto.CourseDTO;
-import com.cherrysigma.practise.vo.ResultVO;
-import com.cherrysigma.practise.service.CourseService;
+import src.main.java.com.cherrysigma.practise.dto.CourseDTO;
+import src.main.java.com.cherrysigma.practise.vo.ResultVO;
+import src.main.java.com.cherrysigma.practise.service.CourseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Optional;
 
-import static com.cherrysigma.practise.util.JwtUtil.getUserIdFromToken;
+import static src.main.java.com.cherrysigma.practise.util.JwtUtil.getUserIdFromToken;
 /***
  * * 课程控制器
  * * 处理与课程相关的请求，包括获取课程列表、添加课程、更新课程等。

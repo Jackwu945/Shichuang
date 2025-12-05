@@ -1,12 +1,12 @@
-package com.cherrysigma.practise.controller;
+package src.main.java.com.cherrysigma.practise.controller;
 
-import com.cherrysigma.practise.dto.CourseDTO;
-import com.cherrysigma.practise.entity.StudentCourse;
-import com.cherrysigma.practise.entity.StudentFavoriteCourse;
-import com.cherrysigma.practise.service.StudentCourseService;
-import com.cherrysigma.practise.service.StudentFavoriteService;
-import com.cherrysigma.practise.util.JwtUtil;
-import com.cherrysigma.practise.vo.ResultVO;
+import src.main.java.com.cherrysigma.practise.dto.CourseDTO;
+import src.main.java.com.cherrysigma.practise.entity.StudentCourse;
+import src.main.java.com.cherrysigma.practise.entity.StudentFavoriteCourse;
+import src.main.java.com.cherrysigma.practise.service.StudentCourseService;
+import src.main.java.com.cherrysigma.practise.service.StudentFavoriteService;
+import src.main.java.com.cherrysigma.practise.util.JwtUtil;
+import src.main.java.com.cherrysigma.practise.vo.ResultVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

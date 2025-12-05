@@ -1,11 +1,11 @@
-package com.cherrysigma.practise.controller;
+package src.main.java.com.cherrysigma.practise.controller;
 
-import com.cherrysigma.practise.dto.SystemReportRequest;
-import com.cherrysigma.practise.dto.SystemReportResponse;
-import com.cherrysigma.practise.entity.NetworkInterface;
-import com.cherrysigma.practise.entity.SystemReport;
-import com.cherrysigma.practise.service.SystemReportService;
-import com.cherrysigma.practise.vo.ApiResponse;
+import src.main.java.com.cherrysigma.practise.dto.SystemReportRequest;
+import src.main.java.com.cherrysigma.practise.dto.SystemReportResponse;
+import src.main.java.com.cherrysigma.practise.entity.NetworkInterface;
+import src.main.java.com.cherrysigma.practise.entity.SystemReport;
+import src.main.java.com.cherrysigma.practise.service.SystemReportService;
+import src.main.java.com.cherrysigma.practise.vo.ApiResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;

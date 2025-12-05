@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cherrysigma.practise.dao.ProblemMapper">
+
+    <resultMap id="BaseResultMap" type="com.cherrysigma.practise.entity.Problem">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="title" property="title" jdbcType="VARCHAR"/>
+        <result column="description" property="description" jdbcType="LONGVARCHAR"/>
+        <result column="difficulty" property="difficulty" jdbcType="VARCHAR"/>
+        <result column="examples" property="examples" jdbcType="LONGVARCHAR"/>
+        <result column="constraints" property="constraints" jdbcType="LONGVARCHAR"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+        <result column="deleted" property="deleted" jdbcType="INTEGER"/>
+        <result column="course_id" property="courseId" jdbcType="BIGINT"/>
+        <result column="teacher_id" property="teacherId" jdbcType="BIGINT"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, title, description, difficulty, examples, constraints, create_time, update_time, deleted, course_id, teacher_id
+    </sql>
+
+    <!-- Add this inside your mapper element -->
+    <insert id="insert" parameterType="com.cherrysigma.practise.entity.Problem" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO problems (
+            title, description, difficulty, examples, constraints,
+            create_time, update_time, deleted, course_id, teacher_id
+        )
+        VALUES (
+                   #{title}, #{description}, #{difficulty}, #{examples}, #{constraints},
+                   NOW(), NOW(), 0, #{courseId}, #{teacherId}
+               )
+    </insert>
+
+    <select id="selectProblemList" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM problems
+        WHERE deleted = 0
+        <if test="param.title != null and param.title != ''">
+            AND title LIKE CONCAT('%', #{param.title}, '%')
+        </if>
+        <if test="param.difficulty != null and param.difficulty != ''">
+            AND difficulty = #{param.difficulty}
+        </if>
+        <if test="param.courseId != null">
+            AND course_id = #{param.courseId}
+        </if>
+        <if test="param.teacherId != null">
+            AND teacher_id = #{param.teacherId}
+        </if>
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="getAllProblems" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM problems
+        WHERE deleted = 0
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="getProblemsByCourseId" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM problems
+        WHERE course_id = #{courseId} AND deleted = 0
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="getProblemsByTeacherId" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM problems
+        WHERE teacher_id = #{teacherId} AND deleted = 0
+        ORDER BY create_time DESC
+    </select>
+</mapper>

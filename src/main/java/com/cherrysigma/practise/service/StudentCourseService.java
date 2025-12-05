@@ -1,8 +1,8 @@
-package com.cherrysigma.practise.service;
+package src.main.java.com.cherrysigma.practise.service;
 
-    import com.cherrysigma.practise.dao.StudentCourseMapper;
-    import com.cherrysigma.practise.dto.CourseDTO;
-    import com.cherrysigma.practise.entity.StudentCourse;
+    import src.main.java.com.cherrysigma.practise.dao.StudentCourseMapper;
+    import src.main.java.com.cherrysigma.practise.dto.CourseDTO;
+    import src.main.java.com.cherrysigma.practise.entity.StudentCourse;
     import org.springframework.beans.factory.annotation.Autowired;
     import org.springframework.stereotype.Service;
 

@@ -1,6 +1,6 @@
-package com.cherrysigma.practise.service;
+package src.main.java.com.cherrysigma.practise.service;
 
-import com.cherrysigma.practise.entity.FileMaterial;
+import src.main.java.com.cherrysigma.practise.entity.FileMaterial;
 import org.springframework.core.io.Resource;
 
 import java.io.IOException;

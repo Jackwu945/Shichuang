@@ -1,6 +1,6 @@
-package com.cherrysigma.practise.dao;
+package src.main.java.com.cherrysigma.practise.dao;
 
-import com.cherrysigma.practise.entity.DnsServer;
+import src.main.java.com.cherrysigma.practise.entity.DnsServer;
 import org.apache.ibatis.annotations.*;
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package com.cherrysigma.practise.model;
+package src.main.java.com.cherrysigma.practise.model;
 
 import lombok.Data;
 import org.springframework.data.annotation.Id;

@@ -1,4 +1,4 @@
-package com.cherrysigma.practise.controller.slk;
+package src.main.java.com.cherrysigma.practise.controller.slk;
 
 /**
  * 卡片视图辅助类

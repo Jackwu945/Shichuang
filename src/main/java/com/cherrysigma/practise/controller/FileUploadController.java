@@ -1,7 +1,7 @@
-package com.cherrysigma.practise.controller;
+package src.main.java.com.cherrysigma.practise.controller;
 
-import com.cherrysigma.practise.exception.BusinessException;
-import com.cherrysigma.practise.service.StorageService;
+import src.main.java.com.cherrysigma.practise.exception.BusinessException;
+import src.main.java.com.cherrysigma.practise.service.StorageService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

@@ -1,7 +1,7 @@
-package com.cherrysigma.practise.controller.slk;
+package src.main.java.com.cherrysigma.practise.controller.slk;
 
-import com.cherrysigma.practise.dto.slk.ApiResponse;
-import com.cherrysigma.practise.facade.StatisticsFacade;
+import src.main.java.com.cherrysigma.practise.dto.slk.ApiResponse;
+import src.main.java.com.cherrysigma.practise.facade.StatisticsFacade;
 import com.cherrysigma.practise.service.slk.redirect.dto.ClickStatDTO;
 import com.cherrysigma.practise.service.slk.redirect.dto.RefererStatDTO;
 import com.cherrysigma.practise.service.slk.redirect.dto.TrendStatDTO;

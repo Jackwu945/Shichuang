@@ -1,9 +1,9 @@
-package com.cherrysigma.practise.controller;
+package src.main.java.com.cherrysigma.practise.controller;
             
-import com.cherrysigma.practise.dto.AnnouncementDTO;
-import com.cherrysigma.practise.service.AnnouncementService;
-import com.cherrysigma.practise.util.JwtUtil;
-import com.cherrysigma.practise.vo.ResultVO;
+import src.main.java.com.cherrysigma.practise.dto.AnnouncementDTO;
+import src.main.java.com.cherrysigma.practise.service.AnnouncementService;
+import src.main.java.com.cherrysigma.practise.util.JwtUtil;
+import src.main.java.com.cherrysigma.practise.vo.ResultVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -11,8 +11,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-import static com.cherrysigma.practise.util.JwtUtil.getUserIdFromToken;
-import static com.cherrysigma.practise.util.JwtUtil.getRoleFromToken;
+import static src.main.java.com.cherrysigma.practise.util.JwtUtil.getUserIdFromToken;
+import static src.main.java.com.cherrysigma.practise.util.JwtUtil.getRoleFromToken;
 
 @RestController
 @RequestMapping("/api/announcements")

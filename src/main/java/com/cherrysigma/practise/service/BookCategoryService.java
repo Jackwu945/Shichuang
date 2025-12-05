@@ -1,6 +1,6 @@
-package com.cherrysigma.practise.service;
+package src.main.java.com.cherrysigma.practise.service;
 
-import com.cherrysigma.practise.entity.BookCategory;
+import src.main.java.com.cherrysigma.practise.entity.BookCategory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

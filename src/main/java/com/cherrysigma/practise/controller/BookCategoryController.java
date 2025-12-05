@@ -1,8 +1,8 @@
-package com.cherrysigma.practise.controller;
+package src.main.java.com.cherrysigma.practise.controller;
 
-import com.cherrysigma.practise.entity.BookCategory;
-import com.cherrysigma.practise.service.BookCategoryService;
-import com.cherrysigma.practise.vo.ResultVO;
+import src.main.java.com.cherrysigma.practise.entity.BookCategory;
+import src.main.java.com.cherrysigma.practise.service.BookCategoryService;
+import src.main.java.com.cherrysigma.practise.vo.ResultVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

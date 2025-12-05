@@ -1,6 +1,6 @@
-package com.cherrysigma.practise.dto.slk;
+package src.main.java.com.cherrysigma.practise.dto.slk;
 
-import com.cherrysigma.practise.model.Link;
+import src.main.java.com.cherrysigma.practise.model.Link;
 import org.springframework.stereotype.Component;
 
 import java.util.List;

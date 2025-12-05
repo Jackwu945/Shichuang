@@ -1,6 +1,6 @@
-package com.cherrysigma.practise.repository;
+package src.main.java.com.cherrysigma.practise.repository;
 
-import com.cherrysigma.practise.model.Link;
+import src.main.java.com.cherrysigma.practise.model.Link;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.data.mongodb.repository.Query;
 import org.springframework.stereotype.Repository;

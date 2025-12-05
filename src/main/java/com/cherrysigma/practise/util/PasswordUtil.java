@@ -1,4 +1,4 @@
-package com.cherrysigma.practise.util;
+package src.main.java.com.cherrysigma.practise.util;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;

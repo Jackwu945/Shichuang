@@ -1,4 +1,4 @@
-package com.cherrysigma.practise.entity;
+package src.main.java.com.cherrysigma.practise.entity;
 
     public class Course {
         private Integer id; // Change type from Integer to Long

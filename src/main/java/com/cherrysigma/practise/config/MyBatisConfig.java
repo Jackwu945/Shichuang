@@ -1,4 +1,4 @@
-package com.cherrysigma.practise.config;
+package src.main.java.com.cherrysigma.practise.config;
 
 import com.baomidou.mybatisplus.extension.spring.MybatisSqlSessionFactoryBean;
 import org.apache.ibatis.session.SqlSessionFactory;

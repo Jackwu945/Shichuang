@@ -1,4 +1,4 @@
-package com.cherrysigma.practise.controller.slk;
+package src.main.java.com.cherrysigma.practise.controller.slk;
 
 import com.cherrysigma.practise.service.slk.redirect.RedirectException;
 import com.cherrysigma.practise.service.slk.redirect.SimpleRedirectService;

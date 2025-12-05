@@ -1,4 +1,4 @@
-package com.cherrysigma.practise.config;
+package src.main.java.com.cherrysigma.practise.config;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.PropertyAccessor;

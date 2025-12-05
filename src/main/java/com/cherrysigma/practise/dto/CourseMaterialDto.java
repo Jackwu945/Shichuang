@@ -1,6 +1,6 @@
-package com.cherrysigma.practise.dto;
+package src.main.java.com.cherrysigma.practise.dto;
 
-        import com.cherrysigma.practise.entity.CourseMaterial;
+        import src.main.java.com.cherrysigma.practise.entity.CourseMaterial;
         import lombok.AllArgsConstructor;
         import lombok.Data;
         import lombok.NoArgsConstructor;

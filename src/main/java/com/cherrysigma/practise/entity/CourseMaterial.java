@@ -1,4 +1,4 @@
-package com.cherrysigma.practise.entity;
+package src.main.java.com.cherrysigma.practise.entity;
 
 import java.time.LocalDateTime;
 import lombok.Data;

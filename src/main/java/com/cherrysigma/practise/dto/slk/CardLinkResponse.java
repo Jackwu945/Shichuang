@@ -1,6 +1,6 @@
-package com.cherrysigma.practise.dto.slk;
+package src.main.java.com.cherrysigma.practise.dto.slk;
 
-import com.cherrysigma.practise.model.CardLink;
+import src.main.java.com.cherrysigma.practise.model.CardLink;
 import lombok.Builder;
 import lombok.Data;
 

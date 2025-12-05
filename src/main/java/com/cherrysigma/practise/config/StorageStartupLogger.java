@@ -1,6 +1,6 @@
-package com.cherrysigma.practise.config;
+package src.main.java.com.cherrysigma.practise.config;
 
-import com.cherrysigma.practise.service.StorageService;
+import src.main.java.com.cherrysigma.practise.service.StorageService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;

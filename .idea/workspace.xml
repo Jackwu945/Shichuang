@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="b1823e85-48c7-4499-9321-0a9ac2a75a16" name="更改" comment="">
+      <change afterPath="$PROJECT_DIR$/Real_Practice/概要设计.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitattributes" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/1.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bash.exe.stackdump" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/expLog20250528" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/index.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/output.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/package-lock.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/public/vite.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/App.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/api/code.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/assets/images/bg1.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/assets/images/bg2.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/assets/images/bg3.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/assets/images/bg4.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/assets/main.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/assets/vue.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/main.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/output.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/router/index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/stores/user.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/style.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/views/AnnouncementDetail.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/views/AnnouncementList.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/views/BookDetail.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/views/ChangePassword.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/views/CodeEditor.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/views/HelloWorld.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/views/Home.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/views/NotFound.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/views/course/CourseDetail.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/views/course/CoursesCenter.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/views/login.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/views/register.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/views/student/CenterHome.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/views/student/StudentLayout.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/views/student/courses.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/views/student/myInfo.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/views/student/sidebar.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/views/student/studentIndex.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/views/student/ticketSt.vue" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/tailwind.config.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/vite.config.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/init_problems.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/mvnw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/mvnw.cmd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/npm" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sql/announcements.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sql/books.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sql/schools.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sql/user_identity.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sql/user_logs.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sql/user_notifications.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sql/user_profiles.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sql/user_relationships.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sql/user_roles.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sql/user_sessions.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sql/users.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/PractiseApplication.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/config/JwtAuthenticationFilter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/config/MyBatisConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/config/SecurityConfig.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/controller/AiController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/controller/AnnouncementController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/controller/BookCategoryController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/controller/BookController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/controller/CodeExecutionController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/controller/CourseController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/controller/CourseMaterialController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/controller/DownloadController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/controller/EnrollController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/controller/FileUploadController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/controller/ProblemController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/controller/TicketController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/controller/UserController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/controller/hello.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dao/AnnouncementMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dao/BookCategoryMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dao/BookMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dao/CodeExecutionMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dao/CourseMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dao/CourseMaterialMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dao/MaterialDAO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dao/ProblemMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dao/StudentCourseMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dao/StudentFavoriteCourseMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dao/TicketMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dao/TicketReplyMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dao/UserMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dto/AiDto.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dto/AnnouncementDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dto/BookDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dto/CodeExecutionRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dto/CodeExecutionResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dto/CourseDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dto/CourseMaterialDto.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dto/LoginDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dto/RegistrationDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dto/StudentCourseDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dto/StudentFavoriteCourseDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dto/TicketDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/dto/deserializer/ProblemIdDeserializer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/entity/Announcement.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/entity/Book.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/entity/BookCategory.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/entity/CodeExecution.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/entity/Course.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/entity/CourseMaterial.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/entity/FileMaterial.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/entity/PageBean.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/entity/Problem.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/entity/StudentCourse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/entity/StudentFavoriteCourse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/entity/Ticket.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/entity/TicketReply.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/entity/User.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/exception/BusinessException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/exception/FileStorageException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/exception/GlobalExceptionHandler.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/service/AiApiService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/service/AnnouncementService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/service/BookCategoryService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/service/BookService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/service/CodeExecutionService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/service/CodeExecutionServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/service/CourseMaterialService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/service/CourseService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/service/EmailService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/service/MaterialService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/service/ProblemService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/service/SmsService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/service/StudentCourseService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/service/StudentFavoriteService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/service/TicketService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/service/UserService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/service/impl/AnnouncementServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/service/impl/BookCategoryServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/service/impl/MaterialServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/service/impl/ProblemServiceImpl.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/util/JwtUtil.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/util/PasswordUtil.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/vo/ApiResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/cherrysigma/practise/vo/ResultVO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/mapper/AnnouncementMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/mapper/BookCategoryMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/mapper/BookMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/mapper/CodeExecutionMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/mapper/CourseMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/mapper/ProblemMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/mapper/StudentCourseMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/mapper/StudentFavoriteCourseMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/mapper/TicketReplyMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/mapper/UserMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/mapper/ticketMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/cherrysigma/practise/PractiseApplicationTests.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/协作提示.md" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "customColor": "",
+  "associatedIndex": 8
+}]]></component>
+  <component name="ProjectId" id="36P8xNAUeIBQ15S7bS5T7ymXPtl" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "fangwei-dev",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\35647\Desktop\Real_Practice" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="PractiseApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="practise" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.cherrysigma.practise.PractiseApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-fbdcb00ec9e3-intellij.indexing.shared.core-IU-251.26094.121" />
+        <option value="bundled-js-predefined-d6986cc7102b-b26f3e71634d-JavaScript-IU-251.26094.121" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="默认任务">
+      <changelist id="b1823e85-48c7-4499-9321-0a9ac2a75a16" name="更改" comment="" />
+      <created>1764897091754</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1764897091754</updated>
+      <workItem from="1764897093435" duration="314000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

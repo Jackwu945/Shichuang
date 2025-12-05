@@ -1,6 +1,6 @@
-package com.cherrysigma.practise.service;
+package src.main.java.com.cherrysigma.practise.service;
 
-    import com.cherrysigma.practise.dto.AnnouncementDTO;
+    import src.main.java.com.cherrysigma.practise.dto.AnnouncementDTO;
 
     import java.util.List;
 

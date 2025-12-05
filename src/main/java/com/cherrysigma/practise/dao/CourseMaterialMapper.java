@@ -1,6 +1,6 @@
-package com.cherrysigma.practise.dao;
+package src.main.java.com.cherrysigma.practise.dao;
 
-import com.cherrysigma.practise.entity.CourseMaterial;
+import src.main.java.com.cherrysigma.practise.entity.CourseMaterial;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;

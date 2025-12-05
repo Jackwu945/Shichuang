@@ -1,11 +1,11 @@
-package com.cherrysigma.practise.service.impl;
+package src.main.java.com.cherrysigma.practise.service.impl;
 
-import com.cherrysigma.practise.dto.AnnouncementDTO;
-import com.cherrysigma.practise.entity.Announcement;
-import com.cherrysigma.practise.entity.User;
-import com.cherrysigma.practise.dao.AnnouncementMapper;
-import com.cherrysigma.practise.dao.UserMapper;
-import com.cherrysigma.practise.service.AnnouncementService;
+import src.main.java.com.cherrysigma.practise.dto.AnnouncementDTO;
+import src.main.java.com.cherrysigma.practise.entity.Announcement;
+import src.main.java.com.cherrysigma.practise.entity.User;
+import src.main.java.com.cherrysigma.practise.dao.AnnouncementMapper;
+import src.main.java.com.cherrysigma.practise.dao.UserMapper;
+import src.main.java.com.cherrysigma.practise.service.AnnouncementService;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -88,6 +88,13 @@ public class AnnouncementServiceImpl implements AnnouncementService {
     private AnnouncementDTO convertToDTO(Announcement announcement) {
         AnnouncementDTO dto = new AnnouncementDTO();
         BeanUtils.copyProperties(announcement, dto);
+        // 补偿历史脏数据：若创建时间或创建人缺失，使用更新时间或占位符
+        if (dto.getCreated_time() == null) {
+            dto.setCreated_time(announcement.getUpdatedTime());
+        }
+        if (dto.getCreator_name() == null) {
+            dto.setCreator_name("系统");
+        }
         return dto;
     }
 }

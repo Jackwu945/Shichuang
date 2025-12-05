@@ -1,7 +1,7 @@
-package com.cherrysigma.practise.service;
+package src.main.java.com.cherrysigma.practise.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.cherrysigma.practise.entity.Problem;
+import src.main.java.com.cherrysigma.practise.entity.Problem;
 
 import java.util.List;
 import java.util.Map;

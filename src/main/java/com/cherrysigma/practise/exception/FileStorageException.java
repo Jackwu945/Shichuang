@@ -1,4 +1,4 @@
-package com.cherrysigma.practise.exception;
+package src.main.java.com.cherrysigma.practise.exception;
 
 public class FileStorageException extends RuntimeException {
     public FileStorageException(String message) {

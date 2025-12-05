@@ -1,9 +1,9 @@
-package com.cherrysigma.practise.controller;
+package src.main.java.com.cherrysigma.practise.controller;
 
-import com.cherrysigma.practise.dto.BookDTO;
-import com.cherrysigma.practise.service.BookService;
-import com.cherrysigma.practise.service.StorageService;
-import com.cherrysigma.practise.vo.ResultVO;
+import src.main.java.com.cherrysigma.practise.dto.BookDTO;
+import src.main.java.com.cherrysigma.practise.service.BookService;
+import src.main.java.com.cherrysigma.practise.service.StorageService;
+import src.main.java.com.cherrysigma.practise.vo.ResultVO;
 import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;

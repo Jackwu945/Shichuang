@@ -1,6 +1,6 @@
-package com.cherrysigma.practise.controller.slk;
+package src.main.java.com.cherrysigma.practise.controller.slk;
 
-import com.cherrysigma.practise.model.CardLink;
+import src.main.java.com.cherrysigma.practise.model.CardLink;
 import com.cherrysigma.practise.service.slk.card.CardLinkService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -30,7 +30,7 @@ public class CardViewController {
     @Autowired
     private CardLinkService cardLinkService;
 
-    @Value("${server.base-url:http://tkg.su}")
+    @Value("${server.base-url:http://localhost:8080}")
     private String baseUrl;
 
     /**

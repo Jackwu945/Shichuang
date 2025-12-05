@@ -1,4 +1,4 @@
-package com.cherrysigma.practise.entity;
+package src.main.java.com.cherrysigma.practise.entity;
 
     import lombok.AllArgsConstructor;
     import lombok.Data;

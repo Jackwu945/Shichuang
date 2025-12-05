@@ -1,10 +1,10 @@
-package com.cherrysigma.practise.controller;
+package src.main.java.com.cherrysigma.practise.controller;
 
-import com.cherrysigma.practise.dto.TicketDTO;
-import com.cherrysigma.practise.entity.Ticket;
-import com.cherrysigma.practise.service.TicketService;
-import com.cherrysigma.practise.util.JwtUtil;
-import com.cherrysigma.practise.vo.ResultVO;
+import src.main.java.com.cherrysigma.practise.dto.TicketDTO;
+import src.main.java.com.cherrysigma.practise.entity.Ticket;
+import src.main.java.com.cherrysigma.practise.service.TicketService;
+import src.main.java.com.cherrysigma.practise.util.JwtUtil;
+import src.main.java.com.cherrysigma.practise.vo.ResultVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

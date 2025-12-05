@@ -1,4 +1,4 @@
-package com.cherrysigma.practise.dto;
+package src.main.java.com.cherrysigma.practise.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

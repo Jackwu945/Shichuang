@@ -1,4 +1,4 @@
-package com.cherrysigma.practise.config;
+package src.main.java.com.cherrysigma.practise.config;
 import org.springframework.security.config.annotation.web.builders.WebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
 import org.springframework.security.web.firewall.HttpFirewall;

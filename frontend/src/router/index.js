@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Home from '../views/Home.vue'
-import Login from '../views/Login.vue'
+import Login from '../views/login.vue'
 import AnnouncementList from '../views/AnnouncementList.vue'
 import AnnouncementDetail from '../views/AnnouncementDetail.vue'
 import AnnouncementManagement from '../views/teacher/AnnouncementManagement.vue'

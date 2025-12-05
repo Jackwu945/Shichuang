@@ -1,12 +1,12 @@
-package com.cherrysigma.practise.service;
+package src.main.java.com.cherrysigma.practise.service;
 
-import com.cherrysigma.practise.dao.UserMapper;
-import com.cherrysigma.practise.dto.LoginDTO;
-import com.cherrysigma.practise.dto.RegistrationDTO;
-import com.cherrysigma.practise.entity.User;
-import com.cherrysigma.practise.exception.BusinessException;
-import com.cherrysigma.practise.util.JwtUtil;
-import com.cherrysigma.practise.util.PasswordUtil;
+import src.main.java.com.cherrysigma.practise.dao.UserMapper;
+import src.main.java.com.cherrysigma.practise.dto.LoginDTO;
+import src.main.java.com.cherrysigma.practise.dto.RegistrationDTO;
+import src.main.java.com.cherrysigma.practise.entity.User;
+import src.main.java.com.cherrysigma.practise.exception.BusinessException;
+import src.main.java.com.cherrysigma.practise.util.JwtUtil;
+import src.main.java.com.cherrysigma.practise.util.PasswordUtil;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

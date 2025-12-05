@@ -1,4 +1,4 @@
-package com.cherrysigma.practise.controller;
+package src.main.java.com.cherrysigma.practise.controller;
 
 public class adminController {
 }

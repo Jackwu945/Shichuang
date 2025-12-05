@@ -1,10 +1,10 @@
-package com.cherrysigma.practise.controller;
+package src.main.java.com.cherrysigma.practise.controller;
 
-import com.cherrysigma.practise.entity.CodeExecution;
-import com.cherrysigma.practise.vo.ApiResponse;
-import com.cherrysigma.practise.dto.CodeExecutionRequest;
-import com.cherrysigma.practise.dto.CodeExecutionResponse;
-import com.cherrysigma.practise.service.CodeExecutionService;
+import src.main.java.com.cherrysigma.practise.entity.CodeExecution;
+import src.main.java.com.cherrysigma.practise.vo.ApiResponse;
+import src.main.java.com.cherrysigma.practise.dto.CodeExecutionRequest;
+import src.main.java.com.cherrysigma.practise.dto.CodeExecutionResponse;
+import src.main.java.com.cherrysigma.practise.service.CodeExecutionService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;

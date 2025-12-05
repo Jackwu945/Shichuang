@@ -1,5 +1,5 @@
 <script setup>
-import Sidebar from './Sidebar.vue'
+import Sidebar from './sidebar.vue'
 import { ref, onMounted } from 'vue';
 import axios from 'axios';
 import { useRouter } from 'vue-router';

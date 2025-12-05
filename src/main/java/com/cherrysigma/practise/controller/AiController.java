@@ -1,8 +1,8 @@
-package com.cherrysigma.practise.controller;
+package src.main.java.com.cherrysigma.practise.controller;
 
-import com.cherrysigma.practise.dto.AiDto;
-import com.cherrysigma.practise.service.AiApiService;
-import com.cherrysigma.practise.vo.ResultVO;
+import src.main.java.com.cherrysigma.practise.dto.AiDto;
+import src.main.java.com.cherrysigma.practise.service.AiApiService;
+import src.main.java.com.cherrysigma.practise.vo.ResultVO;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;

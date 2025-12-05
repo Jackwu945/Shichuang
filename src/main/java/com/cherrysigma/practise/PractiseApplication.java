@@ -1,4 +1,4 @@
-package com.cherrysigma.practise;
+package src.main.java.com.cherrysigma.practise;
 
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;

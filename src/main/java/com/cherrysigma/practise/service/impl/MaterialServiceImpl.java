@@ -1,8 +1,8 @@
-package com.cherrysigma.practise.service.impl;
+package src.main.java.com.cherrysigma.practise.service.impl;
 
-import com.cherrysigma.practise.dao.MaterialDAO;
-import com.cherrysigma.practise.entity.FileMaterial;
-import com.cherrysigma.practise.service.MaterialService;
+import src.main.java.com.cherrysigma.practise.dao.MaterialDAO;
+import src.main.java.com.cherrysigma.practise.entity.FileMaterial;
+import src.main.java.com.cherrysigma.practise.service.MaterialService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;

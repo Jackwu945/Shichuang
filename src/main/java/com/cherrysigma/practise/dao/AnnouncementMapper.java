@@ -1,5 +1,5 @@
-package com.cherrysigma.practise.dao;
-    import com.cherrysigma.practise.entity.Announcement;
+package src.main.java.com.cherrysigma.practise.dao;
+    import src.main.java.com.cherrysigma.practise.entity.Announcement;
     import org.apache.ibatis.annotations.*;
 
     import java.util.List;
@@ -7,10 +7,18 @@ package com.cherrysigma.practise.dao;
     @Mapper
     public interface AnnouncementMapper {
 
-        @Select("SELECT * FROM announcements ORDER BY created_time DESC")
+    @Select("SELECT id, title, content, active, " +
+            "COALESCE(created_time, updated_time) AS created_time, " +
+            "creator_id, COALESCE(creator_name, '系统') AS creator_name, " +
+            "updated_time " +
+            "FROM announcements ORDER BY created_time DESC")
         List<Announcement> selectAllAnnouncements();
 
-        @Select("SELECT * FROM announcements WHERE id = #{id}")
+    @Select("SELECT id, title, content, active, " +
+            "COALESCE(created_time, updated_time) AS created_time, " +
+            "creator_id, COALESCE(creator_name, '系统') AS creator_name, " +
+            "updated_time " +
+            "FROM announcements WHERE id = #{id}")
         Announcement selectAnnouncementById(@Param("id") Integer id);
 
         @Insert("INSERT INTO announcements (title, content, active, created_time, updated_time, creator_id, creator_name) " +

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cherrysigma.practise.dao.UserMapper">
+    <select id="selectById" parameterType="int" resultType="com.cherrysigma.practise.entity.User">
+        SELECT * FROM users WHERE id = #{id}
+    </select>
+
+    <select id="selectByUsername" parameterType="string" resultType="com.cherrysigma.practise.entity.User">
+        SELECT * FROM users WHERE username = #{username}
+    </select>
+
+    <select id="selectByEmail" parameterType="string" resultType="com.cherrysigma.practise.entity.User">
+        SELECT * FROM users WHERE email = #{email}
+    </select>
+
+    <select id="selectByIdentityCard" parameterType="string" resultType="com.cherrysigma.practise.entity.User">
+        SELECT * FROM user_identity WHERE identityCard = #{identityCard}
+    </select>
+
+    <select id="selectByPhone" parameterType="string" resultType="com.cherrysigma.practise.entity.User">
+        SELECT * FROM users WHERE phone = #{phone}
+    </select>
+
+    <insert id="insert" parameterType="com.cherrysigma.practise.entity.User" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO users (username, email, phone, password, salt, identityCard, email_verified,
+                           phone_verified, identity_verified, role, created_at, updated_at, enabled)
+        VALUES (#{username}, #{email}, #{phone}, #{password}, #{salt}, #{identityCard}, #{emailVerified},
+                #{phoneVerified}, #{identityVerified}, #{role}, #{createdAt}, #{updatedAt}, #{enabled})
+    </insert>
+
+    <update id="updateById" parameterType="com.cherrysigma.practise.entity.User">
+        UPDATE users
+        SET username = #{username},
+            email = #{email},
+            phone = #{phone},
+            password = #{password},
+            salt = #{salt},
+            identitycard = #{identityCard},
+            email_verified = #{emailVerified},
+            phone_verified = #{phoneVerified},
+            identity_verified = #{identityVerified},
+            role = #{role},
+            last_login = #{lastLogin},
+            updated_at = #{updatedAt},
+            enabled = #{enabled},
+            avatar_url = #{avatar_Url}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateEmailVerified">
+        UPDATE users SET email_verified = #{verified} WHERE id = #{userId}
+    </update>
+
+    <update id="updatePhoneVerified">
+        UPDATE users SET phone_verified = #{verified} WHERE id = #{userId}
+    </update>
+
+    <update id="updateIdentityVerified">
+        UPDATE users SET identity_verified = #{verified} WHERE id = #{userId}
+    </update>
+
+    <select id="selectNameById" resultType="String" parameterType="Integer">
+        SELECT username
+        FROM users
+        WHERE id = #{userId}
+    </select>
+    <select id="findNameById" resultType="java.lang.String"></select>
+</mapper>

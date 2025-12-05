@@ -1,6 +1,6 @@
-package com.cherrysigma.practise.util;
+package src.main.java.com.cherrysigma.practise.util;
 
-import com.cherrysigma.practise.exception.BusinessException;
+import src.main.java.com.cherrysigma.practise.exception.BusinessException;
 import io.jsonwebtoken.JwtParser;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
